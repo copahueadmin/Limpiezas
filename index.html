@@ -1084,7 +1084,11 @@ body.dark .btn.av-btn{color:var(--avc)!important}
 body.dark .ord-nota-btn.has{background:#4a3a14;border-color:#b8860b}
 .btn-hc.hc-on{outline:2px solid currentColor;outline-offset:-2px}
 .btn-dnd{font-size:14px;line-height:1}
-.btn-dnd.dnd-on{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}
+.btn-dnd.dnd-on,body.dnd .topbar .btn-dnd,body.dnd .btn-dnd{background:#b91c1c!important;background-image:none!important;color:#fff!important;border-color:#7f1212!important;box-shadow:0 0 0 2px rgba(185,28,28,.35),inset 0 0 0 1px rgba(255,255,255,.25)!important}
+.btn-dnd .dnd-ic{display:block;margin:auto}
+.btn-dnd .dnd-sl{stroke:#d32f2f;stroke-width:2.8}
+.btn-dnd.dnd-on .dnd-ic,body.dnd .btn-dnd .dnd-ic{color:#fff!important}
+.btn-dnd.dnd-on .dnd-sl,body.dnd .btn-dnd .dnd-sl{stroke:#fff}
 body.dnd #ntfHub,body.dnd .done-toast-stack,body.dnd .area-ntf-stack,body.dnd #habToastBox,body.dnd .ntf-ov{display:none!important}
 @media (max-width:860px){.hc-hdr860{display:none!important}}
 /* (Tanda 191) Fila de 3 columnas de Inicio (etiquetas / notas generales / notas en habitaciones) */
@@ -2837,8 +2841,8 @@ body.dark #cjTbl td:not(.cj-ek):not(.cj-tc) .cj-in{color:#a9b4c2!important}
 .cj-tbl td.cj-gap{background:transparent}
 .cj-tbl .cj-stk0,.cj-tbl .cj-stk1,.cj-tbl .cj-stk2{position:sticky;z-index:2;background:var(--cj-sticky)}
 .cj-tbl .cj-stk0{left:0;width:54px;min-width:54px;max-width:54px}
-.cj-tbl .cj-stk1{left:54px;width:64px;min-width:64px;max-width:64px}
-.cj-tbl .cj-stk2{left:118px;width:1%}
+.cj-tbl .cj-stk1{left:54px;width:96px;min-width:96px;max-width:96px}
+.cj-tbl .cj-stk2{left:150px;width:1%}
 .cj-tbl th.cj-stk0,.cj-tbl th.cj-stk1,.cj-tbl th.cj-stk2{z-index:5;background:linear-gradient(135deg,#1a6a5c,#1f8a76)}
 .cj-tbl .cj-date{text-align:center;vertical-align:middle;line-height:1.25;padding:4px 2px}
 .cj-tbl .cj-date span{font-size:10px;color:var(--text3)}
@@ -2851,6 +2855,20 @@ body.dark .cj-tbl tr.cj-today .cj-date{background:#17423a}
 body.dark .cj-tbl td.cj-c-manana{background:#4a3c12;color:#f5d27a}
 body.dark .cj-tbl td.cj-c-tarde{background:#4b2b19;color:#f6b98c}
 body.dark .cj-tbl td.cj-c-noche{background:#1f2a4f;color:#a9bdf5}
+.cj-tbl td.cj-c-x{background:#e3dcf5;color:#4b3590}
+body.dark .cj-tbl td.cj-c-x{background:#2c2550;color:#c8b9f5}
+.cj-tbl tr.cj-x td.cj-ek,.cj-tbl tr.cj-x td:not(.cj-stk0):not(.cj-stk1):not(.cj-stk2){background:rgba(120,90,200,.07)}
+.cj-xplus{position:fixed;z-index:60;display:none;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--teal2,#13a08f);color:#fff;font:800 16px/16px system-ui,sans-serif;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);text-align:center}
+.cj-xplus:hover{filter:brightness(1.15);transform:scale(1.1)}
+.cj-tbl td.cj-xm{text-align:center;padding:0 4px}
+.cj-xsel{width:100%;max-width:150px;font:inherit;font-size:12px;font-weight:700;border:1px solid var(--border);border-radius:6px;background:var(--white,#fff);color:var(--text);padding:3px 4px}
+.cj-tbl td.cj-xn{position:relative}
+.cj-tbl .cj-in.cj-note{text-transform:none;font-weight:500;text-align:left;color:var(--text)!important}
+.cj-tbl td.cj-xtn .cj-in{padding:0 22px 0 6px!important;font-size:9.5px;font-weight:700;text-transform:uppercase;color:inherit!important}
+.cj-tbl td.cj-xtn .cj-mir{font-size:9.5px;padding:9px 22px 9px 6px;min-width:0}
+.cj-xdel.ask{width:auto;border-radius:9px;padding:0 6px;background:#b3261e;color:#fff;opacity:1;font-size:9px}
+.cj-xdel{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:16px;height:16px;border:0;border-radius:50%;background:rgba(0,0,0,.12);color:inherit;font-size:9px;line-height:16px;padding:0;cursor:pointer;opacity:.6}
+.cj-xdel:hover{opacity:1;background:#b3261e;color:#fff}
 .cj-tbl tr.cj-gs td{border-top:2px solid var(--cj-line)}
 /* (Tanda 572) Ver todos los meses: renglón separador de cada mes */
 .cj-tbl tr.cj-mh td{background:var(--cj-foot);border-top:3px solid var(--cj-sepc);padding:7px 0;font-size:13px;color:var(--text)}
@@ -2879,8 +2897,12 @@ body.dark .cj-tbl tr.cj-pend td.cj-ek{background:#3b2020}
 .cj-tbl tfoot td.cj-gap{background:var(--cj-foot);border-top:2px solid var(--cj-line)}
 .cj-tbl tfoot td.cj-stk0{z-index:5;text-align:left;width:auto;max-width:none;min-width:0}
 #cjTbl tfoot td{height:32px;box-sizing:border-box}
-#cjTbl tfoot tr.cj-tf1 td{bottom:32px;height:52px}
+#cjTbl tfoot tr.cj-tf1 td{bottom:0;height:52px}
 #cjTbl tfoot tr.cj-tf2 td{background:var(--cj-foot);color:var(--text3);font-size:12px;font-weight:700}
+#cjTbl tfoot tr.cj-tf1 td.cj-efc{vertical-align:top;padding-top:6px;padding-bottom:0;line-height:1.2}
+#cjTbl tfoot td.cj-efh{z-index:4}
+.cj-efsum{position:absolute;left:8px;bottom:5px;height:20px;width:calc(100% - 16px);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#15564b;white-space:nowrap;pointer-events:auto}
+body.dark .cj-efsum{color:#9be3c8}
 #cjTbl tfoot tr.cj-tf2 td.cj-stk0{font-size:11px;letter-spacing:.3px}
 #cjTbl tfoot tr.cj-tf2 td.cj-efec{font-size:12.5px;text-align:center}
 /* Total entregado: el numero mas destacado de la planilla */
@@ -3044,6 +3066,13 @@ html.pane .topbar:not(:has(.rec-ctx>*)){display:none!important}
 html.pane #ntfHub,html.pane .done-toast-stack,html.pane .area-ntf-stack,html.pane #habToastBox,html.pane .ntf-ov,html.pane .wl-ov,html.pane .shift-ov,html.pane #sess-pop{display:none!important}
 body.spl-on .main .content{margin:var(--spl-mt,32px) var(--spl-mr,0) 0 var(--spl-ml,0)}
 body.spl-aoff .main .content{visibility:hidden}
+/* (Tanda 624) En pantalla dividida: el menú lateral expandido queda por encima de las dos ventanas; la barra de arriba (modo oscuro, etc.) siempre visible; sin 2ª ventana no hay barra de títulos */
+body.spl-on .area-shell{z-index:61}
+@media (min-width:861px){
+  body.spl-on.embed-full .topbar{animation:none!important;height:50px!important;min-height:50px!important;opacity:1!important;overflow:visible!important;pointer-events:auto!important;padding-top:0!important;padding-bottom:0!important;border-bottom-width:1px!important}
+  body.spl-on.embed-full .fac-desay{height:calc((100vh - 68px)/var(--fz,1))!important}
+}
+.spl-root:not(.a-on) .spl-strip{display:none}
 .spl-root{position:fixed;z-index:60;pointer-events:none;font-family:inherit}
 .spl-strip{position:absolute;left:0;right:0;top:0;height:32px;pointer-events:none}
 .spl-cl{position:absolute;top:0;height:32px;display:flex;align-items:center;gap:6px;padding:0 8px 0 10px;box-sizing:border-box;pointer-events:auto;background:var(--white);border-bottom:2px solid var(--border);color:var(--text);font-size:12.5px;overflow:hidden}
@@ -3222,6 +3251,38 @@ body.dark .cc-main tbody tr.cc-t-ok td{background:rgba(46,158,91,.20)}body.dark 
 body.dark .cc-main tbody tr.cc-t-pend td{background:rgba(220,38,38,.22)}body.dark .cc-main tbody tr.cc-t-pend:hover td{background:rgba(220,38,38,.32)}
 body.dark .cc-main tbody tr.cc-t-ctl td{background:rgba(249,115,22,.22)}body.dark .cc-main tbody tr.cc-t-ctl:hover td{background:rgba(249,115,22,.32)}
 body.dark .cc-main tbody tr.cc-t-des td{background:rgba(56,189,248,.16)}body.dark .cc-main tbody tr.cc-t-des:hover td{background:rgba(56,189,248,.26)}
+/* (Tanda 623) Informe de ocupación: tarjeta de habitación con datos de la reserva, no-show y comentario */
+.infrm{border:1px solid var(--border);border-radius:7px;background:#fff;overflow:hidden}
+.infrm-blk{background:var(--sand2);padding:0}
+.infr-top{display:flex;align-items:center;gap:6px;padding:5px 7px}
+.infr-det{display:flex;flex-wrap:wrap;gap:4px;padding:0 7px 5px}
+.infr-det label{display:flex;flex-direction:column;gap:1px;min-width:0}
+.infr-det label>span{font-size:7.5px;font-weight:700;text-transform:uppercase;color:var(--text3);letter-spacing:.3px}
+.infr-det label>span:empty{display:none}
+.infr-det input,.infcm textarea{width:100%;box-sizing:border-box;font-size:10px;border:1px solid var(--border);border-radius:5px;padding:2px 4px;font-family:inherit;background:#fff;color:#15151f}
+.infcm textarea{resize:none;overflow:hidden;line-height:1.35;font-style:italic;font-size:9.5px;background:rgba(255,255,255,.85)}
+.inf-p{flex:1 1 100%}.inf-s{flex:0 0 32px}.inf-n{flex:0 0 38px}.inf-d{flex:1 1 62px}.inf-t{flex:1 1 84px}.inf-a{flex:1 1 90px}
+.infn{font-size:10px;font-weight:700;text-align:center;padding:3px 0;color:#15151f}
+.infcm{position:relative;margin:0 7px 6px 16px;padding-left:10px;border-left:2px solid #c4784a}
+.infcm:before{content:"";position:absolute;left:-2px;top:-6px;height:6px;border-left:2px solid #c4784a}
+.infcm>label{display:block;width:100%}
+.infrm-ns .infcm,.infrm-ns .infcm:before{border-color:#dc2626}
+.infimp-t{width:100%;border-collapse:collapse;font-size:11px}
+.infimp-t th{background:#1c2f24;color:#fff;font-size:9.5px;text-transform:uppercase;padding:6px 8px;text-align:left;position:sticky;top:0}
+.infimp-t td{padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:top;white-space:nowrap}
+.infr-click{cursor:pointer}
+.infr-chev{font-size:10px;color:var(--text3);flex-shrink:0;width:10px;text-align:center}
+.infr-rva{width:72px;height:28px;box-sizing:border-box;flex-shrink:0;font-size:11px;font-weight:700;border:1px solid var(--border);border-radius:8px;padding:2px 5px;font-family:inherit;background:#fff;text-align:center;color:#15151f}
+.infrm-open .infr-top{padding:6px 8px}
+.inf-nsl{margin:0 7px 4px;padding:3px 8px;border-radius:6px;background:#dc2626;color:#fff;font-size:10px;font-weight:700;letter-spacing:.2px}
+.inf-nsl b{letter-spacing:.5px}
+.inf-tile{display:flex;align-items:center;gap:12px;flex:1;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--border);background:var(--white);color:var(--text);font:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+.inf-tile:hover{border-color:var(--teal2);box-shadow:0 6px 16px rgba(0,0,0,.1);transform:translateY(-1px)}
+.inf-tile-ic{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:rgba(29,122,107,.14);color:var(--teal2);display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.inf-tile-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.inf-tile-tx b{font-size:14px;font-weight:800}
+.inf-tile-tx small{font-size:10.5px;color:var(--text3)}
+.inf-tile-go{font-size:22px;color:var(--text3);line-height:1}
 /* (Tanda 620) Estado «Programado» (pago diferido con echeq/cheque) */
 .cc-sel.cc-e-prog{background-color:#7c5cd6!important;color:#fff!important;border-color:#6444c0!important}
 .cc-chip.cc-e-prog{background:#7c5cd6;border-color:#6444c0}
@@ -3495,6 +3556,12 @@ body.dark .notif-pop{background:linear-gradient(150deg,rgba(44,46,58,.66),rgba(2
 .wl-box{position:relative;z-index:1}
 .wl-ov .wl-svg{filter:drop-shadow(-1px -1px 6px rgba(255,236,170,.48)) drop-shadow(1px 1px 6px rgba(150,255,235,.40))}
 .wl-pen{transition:opacity .45s ease}
+/* (Tanda 625) Bienvenida: letra manuscrita gruesa con degradé de colores, sobre fondo claro esmerilado */
+.wl-ov.wl-rb{background:transparent;-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+.wl-ov.wl-rb::before{content:"";position:absolute;inset:0;background:#fff;opacity:1;animation:wlWhiteOut 2.8s ease-in .7s forwards}
+.wl-ov.wl-rb.wl-dark::before{background:#0d1311}
+@keyframes wlWhiteOut{from{opacity:1}to{opacity:0}}
+.wl-ov.wl-rb .wl-svg{filter:drop-shadow(0 5px 12px rgba(40,50,80,.16))}
 /* (Tanda 283) Avisos del Inicio (Gerencia/Administracion/Coordinacion): mas bajos y en 2 columnas. Los envoltorios de cada aviso pasan a display:contents para que las tarjetas .ibn fluyan en una misma grilla. */
 .awc{max-width:1180px;margin:18px auto 14px;display:flex;align-items:center;gap:18px;padding:20px 26px;background:var(--white);border:1px solid var(--border);border-left:5px solid var(--teal2);border-radius:var(--r2);box-shadow:0 4px 16px rgba(0,0,0,.06)}
 /* (Tanda 301) Sin avisos: la bienvenida queda centrada, grande y mas vistosa */
@@ -3798,6 +3865,7 @@ function scan(){
   });
   try{
     if((ROLE==="admin"||ROLE==="ger")&&typeof FIN_SUBS!=="undefined")FIN_SUBS.forEach(function(f){
+      if(typeof finBuiltinOn==="function"&&!finBuiltinOn(f[0]))return;
       var code="finSubGo('"+f[0]+"')";if(seen[code])return;seen[code]=1;out.push({ic:f[1],lbl:f[2],code:code});map[slug(f[2])]=f[2];
     });
   }catch(e){}
@@ -3869,7 +3937,7 @@ function layout(g){
   var st=r.style;st.left=g.x+"px";st.top=g.y+"px";st.width=g.w+"px";st.height=g.h+"px";
   var ca=r.querySelector('.spl-cl[data-s="a"]'),cb=r.querySelector('.spl-cl[data-s="b"]'),bb=r.querySelector("#splB"),dv=r.querySelector("#splD");
   ca.style.left=ax+"px";ca.style.width=aw+"px";cb.style.left=bx+"px";cb.style.width=bw+"px";
-  bb.style.left=bx+"px";bb.style.width=bw+"px";bb.style.top=STRIP+"px";bb.style.height=(g.h-STRIP)+"px";
+  bb.style.left=bx+"px";bb.style.width=bw+"px";var stp=S.aOn?STRIP:0;bb.style.top=stp+"px";bb.style.height=(g.h-stp)+"px";
   dv.style.left=(S.flip?bw:aw)+"px";dv.style.width=GAP+"px";dv.style.transform="";
   var z=zf(),b=document.body.style;
   b.setProperty("--spl-mt",(STRIP/z)+"px");
@@ -3984,6 +4052,85 @@ function hook(){
   var _r=window.render;
   window.render=function(){var v=_r.apply(this,arguments);if(S){if(!document.querySelector(".main .content")){exit(false);}else{layout();watch();upd();}}return v;};
   window.addEventListener("resize",function(){if(!S)return;if(window.innerWidth<=860){exit(false);return;}sched();});
+  // (Tanda 630) Arrastrar un botón del menú lateral y soltarlo sobre una de las ventanas: abre esa sección en la ventana donde se soltó.
+  var DR=null,noClickUntil=0;
+  var SKIP=/sbGrpToggle|finNavClick|toggleSb|miCuenta|exitRole|toggleDnd/;
+  function zonaA(){var c=document.querySelector(".main .content");return c?c.getBoundingClientRect():null;}
+  function zonaB(){var b=document.getElementById("splB");return b?b.getBoundingClientRect():null;}
+  function dentro(r,x,y){return !!r&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}
+  function zonaEn(x,y){
+    if(!S)return null;
+    if(dentro(zonaB(),x,y))return "b";
+    if(S.aOn&&dentro(zonaA(),x,y))return "a";
+    return null;
+  }
+  function drMark(z){
+    if(!DR)return;
+    [["a",DR.za],["b",DR.zb]].forEach(function(p){
+      if(!p[1])return;var on=p[0]===z;
+      p[1].style.background=on?"rgba(19,160,143,.28)":"rgba(19,160,143,.08)";
+      p[1].style.borderColor=on?"#13a08f":"rgba(19,160,143,.45)";
+      p[1].firstChild.style.opacity=on?"1":".7";
+    });
+  }
+  function drZone(r,txt){
+    var d=document.createElement("div");
+    d.style.cssText="position:fixed;left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;box-sizing:border-box;border:3px dashed rgba(19,160,143,.45);border-radius:14px;background:rgba(19,160,143,.08);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:background .15s,border-color .15s";
+    d.innerHTML='<span style="background:#13a08f;color:#fff;font:700 14px Outfit,system-ui,sans-serif;padding:8px 16px;border-radius:999px;opacity:.7;transition:opacity .15s;box-shadow:0 4px 14px rgba(0,0,0,.25)">'+txt+'</span>';
+    return d;
+  }
+  function drEnd(e,ok){
+    if(!DR)return;
+    document.removeEventListener("pointermove",drMove,true);document.removeEventListener("pointerup",drUp,true);document.removeEventListener("pointercancel",drCancel,true);document.removeEventListener("keydown",drKey,true);
+    var d=DR;DR=null;
+    if(d.on){
+      noClickUntil=Date.now()+400;
+      if(d.ov&&d.ov.parentNode)d.ov.parentNode.removeChild(d.ov);
+      if(d.ghost&&d.ghost.parentNode)d.ghost.parentNode.removeChild(d.ghost);
+      document.body.style.userSelect=d.us||"";
+      if(ok&&S){
+        var z=zonaEn(e.clientX,e.clientY);
+        if(z==="b"){runB(d.code,d.lbl);}
+        else if(z==="a"){S.active="a";upd();try{window.eval(d.code);}catch(er){console.warn("split",er);}}
+      }
+    }
+  }
+  function drUp(e){drEnd(e,true);}
+  function drCancel(e){drEnd(e,false);}
+  function drKey(e){if(e.key==="Escape")drEnd(e,false);}
+  function drMove(e){
+    if(!DR)return;
+    if(!DR.on){
+      if(Math.abs(e.clientX-DR.x0)+Math.abs(e.clientY-DR.y0)<10)return;
+      if(!S){DR=null;return;}
+      DR.on=true;
+      var ov=document.createElement("div");ov.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:99998;cursor:grabbing;background:rgba(0,0,0,.04)";
+      var ra=zonaA(),rb=zonaB();
+      if(S.aOn&&ra){DR.za=drZone(ra,"Soltar para abrir acá");ov.appendChild(DR.za);}
+      if(rb){DR.zb=drZone(rb,"Soltar para abrir acá");ov.appendChild(DR.zb);}
+      document.body.appendChild(ov);DR.ov=ov;
+      var g=document.createElement("div");
+      g.style.cssText="position:fixed;z-index:99999;pointer-events:none;background:#fff;color:#222;border:2px solid #13a08f;border-radius:10px;padding:8px 14px;font:700 13px Outfit,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap;transform:translate(14px,14px)";
+      g.textContent=(DR.ic?DR.ic+" ":"")+DR.lbl;
+      document.body.appendChild(g);DR.ghost=g;
+      DR.us=document.body.style.userSelect;document.body.style.userSelect="none";
+      try{getSelection().removeAllRanges();}catch(er){}
+    }
+    DR.ghost.style.left=e.clientX+"px";DR.ghost.style.top=e.clientY+"px";
+    drMark(zonaEn(e.clientX,e.clientY));
+    e.preventDefault();
+  }
+  document.addEventListener("pointerdown",function(e){
+    if(!S||e.button!==0||DR)return;
+    var nb=e.target.closest&&e.target.closest(".sb .nb[onclick]");if(!nb)return;
+    var code=nb.getAttribute("onclick")||"";if(SKIP.test(code))return;
+    var lb=nb.querySelector(".nb-lbl"),ic=nb.querySelector(".nb-ico");
+    DR={x0:e.clientX,y0:e.clientY,on:false,code:code,lbl:((lb||nb).textContent||"").replace(/\s+/g," ").trim(),ic:ic?ic.textContent.trim():""};
+    document.addEventListener("pointermove",drMove,true);document.addEventListener("pointerup",drUp,true);document.addEventListener("pointercancel",drCancel,true);document.addEventListener("keydown",drKey,true);
+  },true);
+  document.addEventListener("click",function(e){
+    if(Date.now()<noClickUntil){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+  },true);
   // el menú lateral manda la sección a la ventana B cuando es la ventana activa
   document.addEventListener("click",function(e){
     if(!S||S.active!=="b")return;
@@ -11971,6 +12118,7 @@ const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}
 let SAVE_ERROR=false;
 function lsSAttempt(k,v){
   try{
+    if(k===K.rooms&&Array.isArray(v)){try{infSweepRooms(v)}catch(e){}}
     v=guardUsers(k,v); // (Tanda 253) un guardado nunca puede quitar usuarios (salvo lápida del admin)
     const json=JSON.stringify(v);
     localStorage.setItem(k,json);
@@ -14732,6 +14880,7 @@ function nsItem(e,num){const a=(e.rep&&e.rep.items&&e.rep.items[num])||{};const 
 function nsPuedeEditar(){return ROLE==="ger"||ROLE==="admin"||ROLE==="coord";}
 function nsValFmt(k,v){v=String(v==null?"":v);if(!v)return"—";if(k==="fecha")return nsFecha(v);return v;}
 window.nsEdit=(dk,num,k,v,rerender)=>{
+  if(k==="res")v=String(v==null?"":v).replace(/\D/g,"");
   if(!nsPuedeEditar())return;
   const e=nsAll()[dk];if(!e)return;
   const cur=String(nsItem(e,num)[k]||"");v=String(v==null?"":v);
@@ -14811,6 +14960,7 @@ function nsPatch(id,html){
   el.replaceWith(n);
 }
 window.nsSet=(num,k,v,persist,rerender)=>{
+  if(k==="res")v=String(v==null?"":v).replace(/\D/g,"");
   const e=nsAll()[UI.nsDk];if(!e)return;
   const d=nsDraft(e);d.items[num]=d.items[num]||{};d.items[num][k]=v;
   if(persist)nsSave();
@@ -14855,7 +15005,7 @@ function nsRepCard(e,x){
         ${ex?`<button class="btn btn-sm" onclick="nsExcl('${num}',false)">Volver a incluir</button>`:`<button class="btn btn-sm" onclick="nsExcl('${num}',true)" title="Si la habitación sí se presentó o no corresponde a un no-show">No es un no-show</button>`}
       </div>
       ${ex?"":`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
-        ${inp(num,"res","Nº de reserva","text","Ej: 123456")}
+        ${inp(num,"res","Nº de reserva","text","Ej: 123456","data-numonly=\"1\" inputmode=\"numeric\" maxlength=\"8\"")}
         ${inp(num,"tel","Teléfono","tel","Con código de área")}
         ${sel(num,"medio","Medio por el cual reservó",NS_MEDIOS,"medioOtro")}
         ${inp(num,"nom","Nombre y apellido","text","")}
@@ -14995,7 +15145,7 @@ function nsViewCard(e,x){
   const dato=(l,v)=>`<div><div class="fl" style="margin-bottom:2px">${l}</div><div style="font-size:13px;font-weight:700">${val(v)}</div></div>`;
     const num=x.num,it=nsItem(e,num);
     const edit=nsPuedeEditar();
-    const einp=(k,lbl,type,ph)=>`<div><label class="fl">${lbl}</label><input class="fc" type="${type||"text"}" value="${cnEsc(it[k]||"")}" placeholder="${cnEsc(ph||"")}" onchange="nsEdit('${e.dk}','${num}','${k}',this.value,false)"></div>`;
+    const einp=(k,lbl,type,ph)=>`<div><label class="fl">${lbl}</label><input class="fc" ${k==="res"?'data-numonly="1" inputmode="numeric" maxlength="8" ':""}type="${type||"text"}" value="${cnEsc(it[k]||"")}" placeholder="${cnEsc(ph||"")}" onchange="nsEdit('${e.dk}','${num}','${k}',this.value,false)"></div>`;
     const esel=(k,lbl,opts,otroK)=>{const v=it[k]||"";return `<div><label class="fl">${lbl}</label><select class="fc" onchange="nsEdit('${e.dk}','${num}','${k}',this.value,true)"><option value="">— Sin completar —</option>${opts.map(o=>`<option value="${cnEsc(o)}"${v===o?" selected":""}>${cnEsc(o)}</option>`).join("")}${v&&v!=="Otro"&&!opts.includes(v)?`<option value="${cnEsc(v)}" selected>${cnEsc(v)}</option>`:""}<option value="Otro"${v==="Otro"?" selected":""}>Otro</option></select>${v==="Otro"?`<input class="fc" style="margin-top:5px" type="text" value="${cnEsc(it[otroK]||"")}" placeholder="Especificar" onchange="nsEdit('${e.dk}','${num}','${otroK}',this.value,false)">`:""}</div>`;};
     const consOpts=D.users.filter(u=>u.area==="rec").map(u=>nombreMostrar(u)).filter(Boolean);
     const medio=it.medio==="Otro"?(it.medioOtro||"Otro"):it.medio;
@@ -15970,6 +16120,7 @@ function _renderOverlays(){
   if(UI.mod==="ntfSnz"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modNtfSnz());}
   if(UI.mod==="tpPosp"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modTpPosp());}
   if(UI.mod==="ccBulk"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modCcBulk());}
+  if(UI.mod==="infImp"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modInfImp());}
   if(UI.mod==="ccVer"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modCcVer());}
   if(UI.mod==="ccCli"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modCcCli());}
   if(UI.mod==="ccDel"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modCcDel());}
@@ -17504,6 +17655,8 @@ function rAreaShell(role,titulo,emoji,navItems,bodyHtml){
   });
   // (Tanda 318) Administración: "Presupuestos" ahora está dentro de Finanzas -- si había un acceso personalizado con ese nombre, se oculta del sidebar
   if(role==="admin")((D.customLinks&&D.customLinks.admin)||[]).forEach(l=>{if(/presupuest/i.test(l.label||"")){delete itemHtmlByKeyDesktop["cl:"+l.id];delete itemHtmlByKeyMobile["cl:"+l.id];}});
+  // (Tanda 630) accesos que el usuario sumó dentro de Finanzas (ver finEffKeys())
+  if(itemHtmlByKeyDesktop["facturacion"]!==undefined)itemHtmlByKeyDesktop["facturacion"]=itemHtmlByKeyDesktop["facturacion"].replace(/<!--FINX:([^>]*?)-->/g,(m,k)=>(k!=="facturacion"&&itemHtmlByKeyDesktop[k])?itemHtmlByKeyDesktop[k].replace(/^<div class="nb /,'<div class="nb nb-subitem '):"");
   const sbLayout=sidebarLayoutFor(role,RID);
   const sidebarSectionsHtml=renderSidebarLayout(sbLayout,itemHtmlByKeyDesktop,"sb-grp");
   const areaMenuSectionsHtml=renderSidebarLayout(sbLayout,itemHtmlByKeyMobile,"area-menu-grp");
@@ -17633,6 +17786,20 @@ window.areaNavGo=(role,key)=>{UI.areaSec=UI.areaSec||{};
 // elegir una la abre en ventana completa (sin la botonera) y minimiza el sidebar (se reabre a mano con el logo);
 // volver a apretar "Finanzas" lleva al inicio de Finanzas (los cuadros de siempre, que abren sus paneles debajo).
 const FIN_SUBS=[["fac","📑","Facturación mensual"],["alq","🏠","Alquiler de Hotel"],["deveng","📈","Devengamiento"],["tarifas","💲","Tarifario"],["cajas","🧮","Recaudaciones"],["ctacte","🧾","Cuentas corrientes"],["presup","📋","Presupuestos"],["desay","🥐","Desayunos mensuales"]];
+// (Tanda 630) Finanzas es un grupo "de fábrica" (FIN_SUBS) pero cada usuario puede sacar opciones, volver a sumarlas, sumar otros accesos
+// del sidebar o enlaces externos propios y reordenar todo -- D.sidebarPrefs[RID].fin={items:["fs:<sub>"|<itemKey>,...],rm:[<sub>,...]}.
+// "fs:<sub>" = opción de fábrica; cualquier otra clave = acceso del sidebar ("ol:", "cl:", nativo). Sin configuración = las de fábrica.
+function spFinCfg(){return (D.sidebarPrefs&&D.sidebarPrefs[RID]&&D.sidebarPrefs[RID].fin)||null;}
+function finEffKeys(){
+  const c=spFinCfg();
+  if(!c||!Array.isArray(c.items))return FIN_SUBS.map(o=>"fs:"+o[0]);
+  const rm=new Set(c.rm||[]);
+  const out=c.items.filter(k=>k.indexOf("fs:")!==0||(FIN_SUBS.some(o=>"fs:"+o[0]===k)&&!rm.has(k.slice(3))));
+  FIN_SUBS.forEach(o=>{const k="fs:"+o[0];if(!rm.has(o[0])&&out.indexOf(k)===-1)out.push(k);});
+  return out;
+}
+function finBuiltinOn(sub){return finEffKeys().indexOf("fs:"+sub)!==-1;}
+function finExtraKeys(){let ok=false;try{ok=(ROLE==="ger"||ROLE==="admin")&&alqCan();}catch(e){}return ok?finEffKeys().filter(k=>k.indexOf("fs:")!==0&&k!=="facturacion"&&k.indexOf("g:")!==0):[];}
 // Minimiza el sidebar con la misma animación de ancho de siempre (.sb tiene transition:width), sin volver a dibujar todo.
 function finSbCollapseSmooth(){
   if(UI.sbCollapsed||window.innerWidth<=860)return;
@@ -17672,7 +17839,10 @@ function finSubMenuHtml(){
   const act=((UI.areaSec&&UI.areaSec[ROLE])==="facturacion")?UI.finSub:null;
   // (Tanda 333) Si el desplegable esta cerrado igual se dibuja (oculto): al pasar el cursor sobre Finanzas (.fin-wrap) se muestra y
   // queda abierto hasta que el cursor salga de toda la seccion (boton + ultimo item del desplegable).
-  return `<div class="nb-sub${UI.finMenuOpen?"":" nb-sub-h"}">${FIN_SUBS.map(o=>`<div class="nb nb-subitem ${act===o[0]?"on":""}" onclick="finSubGo('${o[0]}')"><span class="nb-ico">${o[1]}</span><span class="nb-lbl">${o[2]}</span></div>`).join("")}</div>`;
+  return `<div class="nb-sub${UI.finMenuOpen?"":" nb-sub-h"}">${finEffKeys().map(k=>{
+    if(k.indexOf("fs:")!==0)return `<!--FINX:${k}-->`; // (Tanda 630) acceso sumado a Finanzas: se completa con el markup real al armar el sidebar
+    const o=FIN_SUBS.find(x=>x[0]===k.slice(3));if(!o)return"";
+    return `<div class="nb nb-subitem ${act===o[0]?"on":""}" onclick="finSubGo('${o[0]}')"><span class="nb-ico">${o[1]}</span><span class="nb-lbl">${o[2]}</span></div>`;}).join("")}</div>`;
 }
 function finSubBodyHtml(k){
   const _in=UI._finSubIntro;UI._finSubIntro=false;
@@ -22594,6 +22764,163 @@ function vInf(){
   </div>
   </div>`;
 }
+// ══ (Tanda 623) Carga del listado «Huéspedes en el hotel» (Winpax): PDF, Excel o CSV. El archivo NO se guarda, solo se leen sus datos. ══
+// Toma por habitación: reserva, pasajero (titular), ad / me, llegada, salida, tarifa, agente y comentario de la reserva.
+// Los acompañantes se ignoran (solo cuenta el titular de cada habitación). Todo queda editable en el informe.
+const INF_IMP_H=[["adme",/^(ad\W*\/\W*(me|men)|a\W*\/\W*m)\b/],["hab",/^(n\W*|nro\W*|num\W*)?(hab|habitacion|room)/],["res",/^(n\W*|nro\W*|num\W*)?(reserva|rva|res)\b/],["nom",/(pasajero|huesped|nombre|apellido|titular)/],["ad",/^(ad|adu|adul|adultos?)$/],["me",/^(me|men|meno|menores?|nino|ninos)$/],["lleg",/(llegada|ingreso|check\W*in|arribo|^desde)/],["sal",/(salida|egreso|check\W*out|partida|^hasta)/],["tar",/^(tarifa|tarif|precio)/],["agente",/(agente|agencia|empresa)/],["com",/(coment|observ|obs\b|nota)/],["tipo",/^(tipo|acomp|rol)/]];
+const INF_IMP_LBL={hab:"Habitación",res:"Reserva",nom:"Pasajero",adme:"Ad / Me (juntos)",ad:"Adultos",me:"Menores",lleg:"Llegada",sal:"Salida",tar:"Tarifa",agente:"Agente",com:"Comentario",tipo:"Tipo (titular / acompañante)",x:"— no usar —"};
+function infImpKey(t,used){const n=ccPdfNorm(t);if(!n)return"x";for(const [k,re] of INF_IMP_H){if(re.test(n)&&!used[k]){used[k]=1;return k;}}return"x";}
+function infImpDetect(imp){
+  const mat=imp.mat||[];imp.h=-1;imp.cols=[];
+  for(let i=0;i<Math.min(mat.length,30);i++){
+    const used={},ks=(mat[i]||[]).map(c=>infImpKey(c,used));
+    const sc=ks.filter(k=>k!=="x").length;
+    if(sc>=3&&(ks.includes("hab")||sc>=4)){imp.h=i;imp.cols=ks;return;}
+  }
+  const w=Math.max(0,...mat.slice(0,30).map(r=>(r||[]).length));imp.cols=new Array(w).fill("x");
+}
+function infImpDate(v){
+  if(v==null||v==="")return"";
+  if(v instanceof Date){if(isNaN(v))return"";const t=new Date(v.getTime()+60000);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");}
+  if(typeof v==="number"&&v>20000&&v<80000){const t=new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5);return t.getUTCFullYear()+"-"+String(t.getUTCMonth()+1).padStart(2,"0")+"-"+String(t.getUTCDate()).padStart(2,"0");}
+  return infFechaParse(String(v));
+}
+function infImpBuild(imp){
+  const mat=imp.mat||[],cols=imp.cols||[],rows=[],seen={};let prev=null;
+  const idx=k=>cols.indexOf(k);
+  const cell=(r,k)=>{const i=idx(k);if(i<0)return"";const v=r[i];return v==null?"":v;};
+  const txt=(r,k)=>String(cell(r,k)).replace(/\s+/g," ").trim();
+  if(idx("hab")<0){imp.rows=[];imp.sel={};imp.err="Indicá qué columna es la habitación.";return;}
+  imp.err="";
+  mat.slice(imp.h+1).forEach(r=>{
+    if(!r||!r.some(c=>String(c==null?"":c).trim()))return;
+    const habS=String(cell(r,"hab")).trim().replace(/\.0+$/,"");
+    const num=/^\d{3}$/.test(habS)?habS:"";
+    const tipo=ccPdfNorm(txt(r,"tipo"));
+    if(tipo&&/acomp/.test(tipo))return; // acompañante: se ignora
+    if(!num||!RD[num]){
+      // renglón sin habitación: continuación del comentario de la reserva anterior (el resto, p. ej. acompañantes, se ignora)
+      const c=txt(r,"com");
+      if(prev&&c&&!txt(r,"nom")&&!habS)prev.com=(prev.com?prev.com+" ":"")+c;
+      else if(habS&&/^\d{3}$/.test(habS)&&!RD[habS])rows.push({num:habS,known:false});
+      return;
+    }
+    if(seen[num]){ // otra línea de la misma habitación = acompañante (se ignora); solo suma si es un comentario suelto
+      const c=txt(r,"com");if(c&&!txt(r,"nom")&&!txt(r,"res"))seen[num].com=(seen[num].com?seen[num].com+" ":"")+c;
+      return;
+    }
+    let ad=0,me=0,has=false;
+    if(idx("adme")>=0){const m=String(cell(r,"adme")).match(/(\d+)\D+(\d+)/)||String(cell(r,"adme")).match(/(\d+)/);if(m){ad=+m[1];me=+(m[2]||0);has=true;}}
+    else{const a=parseInt(String(cell(r,"ad")).replace(/\D/g,""),10),b=parseInt(String(cell(r,"me")).replace(/\D/g,""),10);if(!isNaN(a)||!isNaN(b)){ad=isNaN(a)?0:a;me=isNaN(b)?0:b;has=true;}}
+    const ag=txt(r,"agente"),tar=cjParseAmount(cell(r,"tar"));
+    const x={num,known:true,res:txt(r,"res").replace(/\D/g,""),nom:txt(r,"nom"),ad,me,has,lleg:infImpDate(cell(r,"lleg")),sal:infImpDate(cell(r,"sal")),tar:tar>0?tar:0,agente:/^(particular(es)?|part\.?)$/i.test(ag)?"":ag.slice(0,40),com:txt(r,"com")};
+    seen[num]=x;prev=x;rows.push(x);
+  });
+  imp.rows=rows;imp.sel={};
+  rows.forEach(x=>{if(!x.known)return;const r=D.rooms.find(q=>String(q.num)===x.num);x.cur=!!(r&&infHasStay(r));imp.sel[x.num]=x.cur;});
+}
+function infImpClusters(row){const cells=[];row.it.forEach(i=>{const c=cells[cells.length-1];if(c&&i.x-c.x1<7){c.x1=Math.max(c.x1,i.x+i.w);c.t+=" "+i.s;c.its.push(i);}else cells.push({x0:i.x,x1:i.x+i.w,t:i.s,its:[i]});});return cells;}
+async function infImpMat(file){
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  if(ext==="pdf"){
+    const pages=await ccPdfPaginas(await file.arrayBuffer());
+    const all=[];pages.forEach(p=>p.forEach(r=>all.push(r)));
+    let hdr=null,hi=-1;
+    for(let i=0;i<Math.min(all.length,40);i++){const used={},cl=infImpClusters(all[i]),ks=cl.map(c=>infImpKey(c.t,used));if(ks.filter(k=>k!=="x").length>=3){hdr=cl;hi=i;break;}}
+    if(!hdr)return all.map(r=>infImpClusters(r).map(c=>c.t));
+    const cols=hdr.map(c=>({x0:c.x0,x1:c.x1,xc:(c.x0+c.x1)/2}));
+    const mat=[hdr.map(c=>c.t)];
+    all.slice(hi+1).forEach(r=>{
+      const buckets=cols.map(()=>[]);
+      r.it.forEach(it=>{let b=0,bd=1e9;cols.forEach((c,i)=>{const d=Math.min(Math.abs(it.x-c.x0),Math.abs(it.x+it.w-c.x1),Math.abs(it.x+it.w/2-c.xc));if(d<bd){bd=d;b=i;}});buckets[b].push(it);});
+      mat.push(buckets.map(b=>ccPdfJoin(b)));
+    });
+    return mat;
+  }
+  if(ext==="xlsx"||ext==="xls"||ext==="xlsm"){
+    await cjLoadXlsx();
+    const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:true});
+    for(const n of wb.SheetNames){const m=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:""});if(m.length>1)return m;}
+    return [];
+  }
+  const buf=await file.arrayBuffer();let t=new TextDecoder("utf-8").decode(buf);if(t.includes("�"))t=new TextDecoder("windows-1252").decode(buf);
+  const first=t.split(/\r?\n/).slice(0,5).join("\n");
+  const d=[";","\t",","].map(c=>[c,(first.match(new RegExp(c==="\t"?"\\t":"\\"+c,"g"))||[]).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const out=[];let row=[],cur="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===d){row.push(cur);cur="";}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(cur);cur="";out.push(row);row=[];}
+    else cur+=ch;}
+  if(cur||row.length){row.push(cur);out.push(row);}
+  return out;
+}
+window.infImpOpen=()=>{UI.infImp={};UI.mod="infImp";render();};
+window.infImpClose=()=>{UI.mod=null;UI.infImp=null;render();};
+window.infImpPick=()=>{const i=document.getElementById("infImpIn");if(i)i.click();};
+window.infImpDrop=e=>{e.preventDefault();e.currentTarget.classList.remove("over");const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)infImpFile(f);};
+window.infImpFile=async f=>{
+  if(!f)return;
+  UI.infImp={name:f.name,busy:true};render();
+  try{
+    const mat=await infImpMat(f);
+    const imp={name:f.name,mat};
+    if(!mat.length)throw new Error("El archivo está vacío.");
+    infImpDetect(imp);infImpBuild(imp);UI.infImp=imp;
+  }catch(e){UI.infImp={name:f.name,err:"No pude leer el archivo: "+(e&&e.message?e.message:e)};}
+  render();
+};
+window.infImpMap=(i,k)=>{const imp=UI.infImp;if(!imp||!imp.cols)return;if(k!=="x")imp.cols=imp.cols.map(c=>c===k?"x":c);imp.cols[i]=k;if(imp.h<0)imp.h=0;infImpBuild(imp);render();};
+window.infImpSel=(n,v)=>{if(UI.infImp&&UI.infImp.sel){UI.infImp.sel[n]=!!v;}render();};
+window.infImpAll=v=>{const imp=UI.infImp;if(!imp||!imp.rows)return;imp.rows.forEach(x=>{if(x.known)imp.sel[x.num]=!!v;});render();};
+window.infImpApply=()=>{
+  const imp=UI.infImp;if(!imp||!imp.rows)return;
+  const by={};imp.rows.forEach(x=>{if(x.known&&imp.sel[x.num])by[x.num]=x;});
+  const ts=Date.now();let n=0;
+  D.rooms=D.rooms.map(r=>{
+    const x=by[String(r.num)];if(!x)return r;n++;
+    const p={reserva:x.res||undefined,huesped:x.nom||undefined,llegada:x.lleg||undefined,salida:x.sal||undefined,tarifa:x.tar>0?x.tar:undefined,agente:x.agente||undefined,impTs:ts};
+    if(x.has&&x.ad+x.me>0){p.ad=undefined;p.me=undefined;if(r.pax!=="ECI"&&r.pax!=="LCO")p.pax=x.ad+x.me;} // adultos + menores = un único total de pax
+    if(x.com)p.infCom=x.com.slice(0,INF_COM_MAX);
+    return {...r,...p};
+  });
+  lsS(K.rooms,D.rooms);
+  try{logChange(`Informe: cargado el listado «Huéspedes en el hotel» (${n} habitaciones)`);}catch(e){}
+  UI.mod=null;UI.infImp=null;render();
+};
+function modInfImp(){
+  const imp=UI.infImp||{};
+  const known=(imp.rows||[]).filter(x=>x.known),nSel=known.filter(x=>imp.sel[x.num]).length;
+  const optsFor=cur=>Object.keys(INF_IMP_LBL).map(k=>`<option value="${k}"${k===cur?" selected":""}>${INF_IMP_LBL[k]}</option>`).join("");
+  const fmt=x=>{const n=infNoches({llegada:x.lleg,salida:x.sal});return {n,t:infMoney(x.tar)};};
+  const tbl=imp.rows&&imp.rows.length?`<div style="overflow:auto;border:1px solid var(--border);border-radius:8px;margin-top:10px"><table class="infimp-t"><thead><tr><th></th><th>Hab</th><th>Reserva</th><th>Pasajero</th><th>Pax</th><th>Llegada</th><th>Salida</th><th>Noches</th><th>Tarifa</th><th>Agente</th><th>Comentario</th><th>Estado</th></tr></thead><tbody>${imp.rows.map(x=>{
+    if(!x.known)return `<tr style="opacity:.55"><td></td><td><b>${cnEsc(x.num)}</b></td><td colspan="10">Esa habitación no existe en el sistema: se ignora.</td></tr>`;
+    const f=fmt(x);
+    return `<tr><td><input type="checkbox" ${imp.sel[x.num]?"checked":""} onchange="infImpSel('${x.num}',this.checked)"></td><td><b>${x.num}</b></td><td>${cnEsc(x.res)||"-"}</td><td>${cnEsc(x.nom)||"-"}</td><td>${x.has?x.ad+x.me:"-"}</td><td>${infFechaTxt(x.lleg)||"-"}</td><td>${infFechaTxt(x.sal)||"-"}</td><td>${f.n||"-"}</td><td>${f.t||"-"}</td><td>${cnEsc(x.agente)||""}</td><td style="max-width:260px;white-space:normal">${cnEsc(x.com)}</td><td style="font-size:10px;color:${x.cur?"#15803d":"#b45309"}">${x.cur?"Actualiza":"Sin huésped en el sistema"}</td></tr>`;}).join("")}</tbody></table></div>`:"";
+  const maps=imp.cols&&imp.cols.length?`<details style="margin-top:10px" ${imp.h<0||(imp.err)?"open":""}><summary style="cursor:pointer;font-size:12px;font-weight:700">Columnas del archivo (revisá que estén bien asignadas)</summary><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${imp.cols.map((k,i)=>`<label style="font-size:10px;color:var(--text3);display:flex;flex-direction:column;gap:2px;min-width:130px"><span style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${cnEsc(String((imp.mat[imp.h>=0?imp.h:0]||[])[i]==null?"":(imp.mat[imp.h>=0?imp.h:0]||[])[i]).slice(0,26))||("Col. "+(i+1))}</span><select class="fc" onchange="infImpMap(${i},this.value)">${optsFor(k)}</select></label>`).join("")}</div></details>`:"";
+  return `<div class="ov" onclick="closeMod(event)"><div class="mod" onclick="event.stopPropagation()" style="max-width:1150px;width:calc(97vw/var(--fz,1))">
+    <div class="mh"><h2>Cargar listado de ocupación</h2><button class="btn btn-g btn-sm mh-x" onclick="infImpClose()" aria-label="Cerrar"><i class="ti ti-x"></i></button></div>
+    <div class="mc" style="max-height:calc(78vh/var(--fz,1));overflow:auto">
+      <div class="cc-pdfbar" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="infImpDrop(event)">
+        <button type="button" class="btn btn-p btn-sm cc-pdfbtn" onclick="infImpPick()"><i class="ti ti-upload"></i> Subir listado «Huéspedes en el hotel»</button>
+        <input type="file" id="infImpIn" accept=".pdf,.xlsx,.xls,.csv,.txt,application/pdf" style="display:none" onchange="infImpFile(this.files[0])">
+        <span class="cn-help" style="margin:0;flex:1;min-width:200px">Subí el listado de Winpax (PDF, Excel o CSV). Se toman reserva, número de habitación, nombre del pasajero titular, adultos y menores (se suman en un único total de pax), llegada, salida (con eso se calculan las noches), tarifa, agente (en blanco si es particular) y el comentario de la reserva. Los acompañantes se ignoran. El archivo no se guarda.</span>
+      </div>
+      ${imp.busy?`<div style="padding:14px;font-size:12px;color:var(--text3)">Leyendo ${cnEsc(imp.name||"")}…</div>`:""}
+      ${imp.err?`<div style="margin-top:10px;padding:9px 12px;background:#fcebeb;border:1px solid #f09595;border-radius:8px;font-size:12px;color:#a32d2d">${cnEsc(imp.err)}</div>`:""}
+      ${imp.name&&!imp.busy?`<div style="margin-top:10px;font-size:12px"><b>${cnEsc(imp.name)}</b> · ${known.length} habitaciones reconocidas${imp.rows&&imp.rows.length>known.length?` · ${imp.rows.length-known.length} no existen`:""}</div>`:""}
+      ${maps}${tbl}
+      <div class="mf" style="margin-top:12px;gap:8px;flex-wrap:wrap">
+        ${known.length?`<button class="btn btn-g btn-sm" onclick="infImpAll(true)">Marcar todas</button><button class="btn btn-g btn-sm" onclick="infImpAll(false)">Desmarcar todas</button>`:""}
+        <span style="flex:1"></span>
+        <button class="btn btn-sm" onclick="infImpClose()">Cancelar</button>
+        <button class="btn btn-p btn-sm" ${nSel?"":"disabled"} onclick="infImpApply()">Cargar datos en ${nSel} habitación${nSel===1?"":"es"}</button>
+      </div>
+      <div class="cn-help" style="margin-top:6px">Las habitaciones sin huésped cargado en el sistema quedan sin marcar; si las marcás, también se carga su cantidad de pasajeros.</div>
+    </div></div></div>`;
+}
+
 function vBlancos(){
   const act=D.bl.filter(b=>b.estado!=="completado");
   const done=D.bl.filter(b=>b.estado==="completado").slice(0,8);
@@ -23989,7 +24316,7 @@ body.dark .ac2-done{background:rgba(34,197,94,.18)!important;color:#4ade80!impor
     try{const blob=new Blob([html],{type:"text/html"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="informe-diario.html";a.click();}catch(_){}
   }},800);
 };
-window.saveReservaLive=(id,val)=>{D.rooms=D.rooms.map(r=>r.id===id?{...r,reserva:val.trim()}:r);lsS(K.rooms,D.rooms);};
+window.saveReservaLive=(id,val)=>{const v=String(val==null?"":val).replace(/\D/g,"");D.rooms=D.rooms.map(r=>r.id===id?{...r,reserva:v}:r);lsS(K.rooms,D.rooms);};
 window.saveReserva=(id,val,e)=>{if(e)e.stopPropagation();const _rr=D.rooms.find(r=>r.id===id);D.rooms=D.rooms.map(r=>r.id===id?{...r,reserva:val.trim()}:r);lsS(K.rooms,D.rooms);if(_rr&&val.trim())logChange("Hab "+_rr.num+": reserva N° "+val.trim());};
 window.togPlanPanel=(which)=>{
   // (Tanda 29) Ahora que check-outs/áreas/referencias son desplegables flotantes en una fila
@@ -24601,13 +24928,133 @@ function vDet(){
     </div>
   </div>`;
 }
+// ══ (Tanda 623) INFORME DE OCUPACIÓN: categorías, datos de la reserva (editables), no-show y carga del listado «Huéspedes en el hotel» (Winpax) ══
+// Datos que se guardan en cada habitación con huésped/reserva (D.rooms[i]): reserva, huesped, ad, me, llegada, salida (AAAA-MM-DD), tarifa, agente, infCom.
+// Noches = salida − llegada (se calcula, no se guarda). Al quedar la habitación sin huésped ni reserva esos datos se limpian solos (infSweepRooms, en lsSAttempt).
+const INF_FAM=["210","212","310","312"]; // Suite Familiar (en Suite quedan 101, 114 y 201)
+const INF_CAT_ORDER=["SUITE","FAMILIAR","STD","MINI","ECO","DEPTO"];
+const INF_CAT_LBL={SUITE:"Suite",FAMILIAR:"Suite Familiar",STD:"Standard",MINI:"Std Mini",ECO:"Económica",DEPTO:"Depto"};
+const INF_COM_MAX=600; // comentario de la reserva: puede ocupar más de un renglón (no se recorta)
+function infCatOf(num){num=String(num);if(INF_FAM.includes(num))return"FAMILIAR";const d=RD[num];return d?d.cat:"";}
+// Habitaciones y pax por categoría. Cada habitación cuenta UNA vez (los 4 deptos 318, 319, 320 y 321 suman 4 habitaciones distintas).
+function infCatStats(){
+  const rooms={},pax={};INF_CAT_ORDER.forEach(c=>{rooms[c]=0;pax[c]=0;});
+  (D.rooms||[]).forEach(r=>{const c=infCatOf(r.num);if(c&&infHosp(r)){rooms[c]=(rooms[c]||0)+1;pax[c]=(pax[c]||0)+(typeof r.pax==="number"?r.pax:0);}});
+  return {rooms,pax};
+}
+function infHasStay(r){return !!(r&&((typeof r.pax==="number"&&r.pax>0)||r.pax==="ECI"||r.pax==="LCO"||infHosp(r)));}
+const INF_STAY_FIELDS=["reserva","huesped","ad","me","llegada","salida","tarifa","agente","infCom","impTs"];
+function infSweepRooms(arr){(arr||[]).forEach(r=>{if(!r||infHasStay(r))return;INF_STAY_FIELDS.forEach(k=>{if(r[k]!==undefined&&r[k]!==""&&r[k]!==null)delete r[k];});});}
+const infIsoOk=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+function infFechaTxt(iso){return infIsoOk(iso)?iso.slice(8,10)+"/"+iso.slice(5,7)+"/"+iso.slice(2,4):"";}
+function infFechaParse(t){
+  t=String(t==null?"":t).trim();
+  if(/^\d{4}-\d{2}-\d{2}/.test(t))return t.slice(0,10);
+  const m=t.match(/(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?/);if(!m)return"";
+  const d=+m[1],mo=+m[2];let y=m[3]?+m[3]:null;
+  if(mo<1||mo>12||d<1||d>31)return"";
+  const hoy=new Date();
+  if(y==null){let best=null;[hoy.getFullYear()-1,hoy.getFullYear(),hoy.getFullYear()+1].forEach(yy=>{const df=Math.abs(new Date(yy,mo-1,d)-hoy);if(best===null||df<best.df)best={yy,df};});y=best.yy;}
+  else if(y<100)y+=2000;
+  const dt=new Date(y,mo-1,d);if(dt.getMonth()!==mo-1)return"";
+  return y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+}
+function infNoches(r){
+  if(!r||!infIsoOk(r.llegada)||!infIsoOk(r.salida))return 0;
+  const U=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+  const n=Math.round((U(r.salida)-U(r.llegada))/864e5);return n>0?n:0;
+}
+function infMoney(v){
+  if(v==null||v==="")return"";const n=Number(v);if(!isFinite(n)||n===0)return"";
+  const a=Math.abs(n);let ent=Math.floor(a),dec=Math.round((a-ent)*100);if(dec>=100){ent+=1;dec=0;}
+  return (n<0?"-":"")+"$"+String(ent).replace(/\B(?=(\d{3})+(?!\d))/g,".")+(dec?","+String(dec).padStart(2,"0"):"");
+}
+function infAdMe(r){const pax=typeof r.pax==="number"?r.pax:0,ad=+r.ad||0,me=+r.me||0;return (pax>0&&ad+me===pax)?{ad,me}:{ad:pax,me:0};}
+function infTaskTxt(r){const ad=r.tasks&&r.tasks.L&&r.tasks.R&&r.tasks.C;if(ad)return"Listo";if(r.tarea&&r.tarea!=="blancos")return{limpiar:"Limpieza",repasar:"Repaso",controlar:"Control"}[r.tarea]||r.tarea;if(["sucio","reservado"].includes(r.estado))return"Limpieza";if(r.estado==="en-proceso")return"Repaso";return"Control";}
+// Habitaciones NO SHOW: solo en el informe de la noche (a partir de las 5:00 y hasta el mediodía): reservas con pax que todavía no llegaron.
+function infNoShowSet(){
+  try{
+    const h=new Date().getHours();if(h<5||h>=12)return new Set();
+    const dk=isoDate(new Date(Date.now()-86400000)),e=nsAll()[dk];
+    if(e){if(e.st==="none"||e.ninguna)return new Set();return new Set(nsActive(e).map(x=>String(x.num)));}
+    return new Set(nsCandidates(dk).map(r=>String(r.num)));
+  }catch(err){return new Set();}
+}
+function infNsDet(m){return ["NO SHOW",m.reserva&&m.reserva!=="-"?"Rva "+m.reserva:"",m.pax?m.pax+" pax":"",m.huesped&&m.huesped!=="-"?m.huesped:"",m.llegada&&m.llegada!=="-"?"llegada "+m.llegada:"",m.salida&&m.salida!=="-"?"salida "+m.salida:"",m.noches&&m.noches!=="-"?m.noches+" noche"+(m.noches>1?"s":""):"",m.tarifa&&m.tarifa!=="-"?"tarifa "+m.tarifa:"",m.agente&&m.agente!=="-"?"agente "+m.agente:""].filter(Boolean).join(" · ");}
+// Modelo único del detalle de habitaciones (lo usan el PDF por mail y el PDF imprimible)
+function infRoomsModel(){
+  const ns=infNoShowSet();
+  return (D.rooms||[]).map(r=>{
+    const blocked=!!roomMantBlockFor(r),stay=infHasStay(r);
+    const pax=typeof r.pax==="number"&&r.pax>0?r.pax:((r.pax==="ECI"||r.pax==="LCO")?r.pax:0);
+    const am=infAdMe(r),rt=(D.roomTags||[]).find(t=>(t.rooms||[]).includes(r.num))||null,m=muO(r.mucId);
+    return {r,num:String(r.num),blocked,stay,noshow:!blocked&&ns.has(String(r.num)),tarea:blocked?"":infTaskTxt(r),muc:m?m.nombre:"",pax,
+      paxTxt:pax?String(pax):"-",adme:(typeof pax==="number"&&pax>0)?am.ad+" / "+am.me:"-",
+      huesped:stay?(r.huesped||"-"):"",reserva:stay?(r.reserva||"-"):"",llegada:stay?(infFechaTxt(r.llegada)||"-"):"",salida:stay?(infFechaTxt(r.salida)||"-"):"",
+      noches:stay?(infNoches(r)||"-"):"",tarifa:stay?(infMoney(r.tarifa)||"-"):"",agente:stay?(r.agente||""):"",com:stay?(r.infCom||""):"",rt};
+  });
+}
+// ── edición desde el informe ──
+window.saveReservaLive=(id,val)=>{const v=String(val==null?"":val).replace(/\D/g,"");D.rooms=D.rooms.map(r=>r.id===id?{...r,reserva:v}:r);lsS(K.rooms,D.rooms);};
+function infFieldVal(r,k){
+  if(k==="tarifa")return infMoney(r.tarifa);
+  if(k==="llegada"||k==="salida")return infFechaTxt(r[k]);
+  if(k==="ad"||k==="me"){const a=infAdMe(r);return String(a[k]||(typeof r.pax==="number"&&r.pax>0?0:""));}
+  return String(r[k]==null?"":r[k]);
+}
+window.saveInfField=(id,k,val)=>{
+  const r0=D.rooms.find(x=>x.id===id);if(!r0)return;
+  let v=String(val==null?"":val).trim();const p={};
+  if(k==="reserva")p.reserva=v.replace(/\D/g,"")||undefined;
+  else if(k==="tarifa"){const n=cjParseAmount(v);p.tarifa=(n!=null&&n>0)?n:undefined;}
+  else if(k==="llegada"||k==="salida")p[k]=infFechaParse(v)||undefined;
+  else if(k==="ad"||k==="me"){
+    const cur=infAdMe(r0),n=parseInt(v.replace(/\D/g,""),10),nv=isNaN(n)?0:Math.min(30,n);
+    const ad=k==="ad"?nv:cur.ad,me=k==="me"?nv:cur.me;
+    if(ad+me>0){p.ad=ad;p.me=me;if(typeof r0.pax==="number")p.pax=ad+me;}else{p.ad=undefined;p.me=undefined;}
+  }
+  else if(k==="agente"){v=v.replace(/\s+/g," ").slice(0,40);p.agente=(/^(particular(es)?|part\.?)$/i.test(v)||!v)?undefined:v;}
+  else if(k==="huesped")p.huesped=v.replace(/\s+/g," ").slice(0,48)||undefined;
+  else if(k==="infCom")p.infCom=v.replace(/[ \t]+/g," ").replace(/\s*\n\s*/g," ").slice(0,INF_COM_MAX)||undefined;
+  else return;
+  D.rooms=D.rooms.map(r=>r.id===id?{...r,...p}:r);lsS(K.rooms,D.rooms);
+  infRowRefresh(id);
+};
+// Reformatea los campos de la tarjeta (sin redibujar toda la pantalla): importes, fechas, noches y pax
+function infRowRefresh(id){
+  const r=D.rooms.find(x=>x.id===id);if(!r)return;
+  document.querySelectorAll('[data-inf-id="'+id+'"]').forEach(el=>{if(document.activeElement===el)return;el.value=infFieldVal(r,el.getAttribute("data-inf-k"));});
+  const n=document.getElementById("infn_"+id);if(n)n.textContent=infNoches(r)||"—";
+  const px=document.getElementById("infpx_"+id);if(px&&typeof r.pax==="number"&&r.pax>0)px.textContent=r.pax;
+}
+function infFld(r,k,cls,lbl,ph,extra){
+  if(k==="infCom")return `<label class="${cls}"><span>${lbl}</span><textarea rows="${Math.max(1,Math.ceil(String(r.infCom||"").length/46))}" data-live-field="1" data-inf-id="${r.id}" data-inf-k="infCom" maxlength="${INF_COM_MAX}" placeholder="${ph||""}" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" onchange="saveInfField('${r.id}','infCom',this.value)" onclick="event.stopPropagation()">${cnEsc(infFieldVal(r,k))}</textarea></label>`;
+  return `<label class="${cls}"><span>${lbl}</span><input type="text" data-live-field="1" data-inf-id="${r.id}" data-inf-k="${k}" ${extra||""} value="${cnEsc(infFieldVal(r,k))}" placeholder="${ph||""}" onchange="saveInfField('${r.id}','${k}',this.value);this.value=infFieldVal(D.rooms.find(x=>x.id==='${r.id}'),'${k}')" onclick="event.stopPropagation()"></label>`;
+}
+
+// Leyenda al pie del informe: solo si se cargó el listado «Huéspedes en el hotel» y todavía quedan datos de esa carga (impTs se guarda en cada habitación).
+function infImpInfo(){
+  let ts=0;(D.rooms||[]).forEach(r=>{if(r&&r.impTs&&infHasStay(r)&&r.impTs>ts)ts=r.impTs;});
+  if(!ts)return"";const d=new Date(ts),p=n=>String(n).padStart(2,"0");
+  return "Información basada en el listado de huéspedes en el hotel del "+p(d.getDate())+"/"+p(d.getMonth()+1)+" "+p(d.getHours())+":"+p(d.getMinutes())+"hs";
+}
+
+function infIsOpen(r){return !!(UI.infAll||(UI.infOpen&&UI.infOpen[r.id]));}
+window.infToggle=id=>{
+  if(UI.infAll){UI.infAll=false;UI.infOpen={};D.rooms.forEach(r=>{if(infHasStay(r)&&r.id!==id)UI.infOpen[r.id]=true;});}
+  else{UI.infOpen=UI.infOpen||{};if(UI.infOpen[id])delete UI.infOpen[id];else UI.infOpen[id]=true;}
+  render();
+};
+window.infAllToggle=()=>{
+  if(UI.infAll){UI.infAll=false;UI.infOpen={};}else{UI.infAll=true;UI.infOpen={};}
+  render();
+};
 function rcCardInf(r){
-  // (Tanda 29) Ver la misma nota en rcCard: habitación bloqueada por mantenimiento -> renglón
-  // reducido a solo el número, también en el Informe.
+  // (Tanda 29) Habitación bloqueada por mantenimiento -> renglón reducido. (Tanda 623) «Bloqueada», sin ningún otro dato.
   const mantBlkInf=roomMantBlockFor(r);
-  if(mantBlkInf)return `<div style="background:var(--sand2);border:1px solid var(--border);border-radius:6px;padding:5px 7px;display:flex;align-items:center;gap:6px" title="${(mantBlkInf.mantBloqComentario||"En mantenimiento").replace(/"/g,"&quot;")}">
-    <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:13px;color:#111827;width:28px;flex-shrink:0;box-sizing:border-box;text-align:center">${r.num}</div>
-    <div style="flex:1;font-size:9px;color:#4b5563;font-weight:800;font-style:italic;text-transform:uppercase;text-align:right">En mantenimiento</div>
+  if(mantBlkInf)return `<div class="infrm infrm-blk" title="${(mantBlkInf.mantBloqComentario||"Bloqueada por mantenimiento").replace(/"/g,"&quot;")}">
+    <div class="infr-top"><div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:13px;color:#111827;width:28px;flex-shrink:0;text-align:center">${r.num}</div>
+    <div style="flex:1;font-size:9px;color:#4b5563;font-weight:800;font-style:italic;text-transform:uppercase;text-align:right">Bloqueada</div></div>
   </div>`;
   const m=muO(r.mucId),allDone=r.tasks.L&&r.tasks.R&&r.tasks.C;
   let tl,tlC;
@@ -24619,28 +25066,44 @@ function rcCardInf(r){
   else if(tl==="Limpieza"){bg="rgba(92,10,20,.06)";lb="3px solid #5c0a14";}
   else if(tl==="Repaso"){bg="rgba(192,57,43,.06)";lb="3px solid #c0392b";}
   else{bg="rgba(196,120,74,.07)";lb="3px solid #c4784a";}
-  // Etiquetas de colores (contingentes/grupos, ver "General"): en el Informe se rellena el fondo
-  // igual que en Limpiezas/General, y además se agrega un chip visible con el nombre de la etiqueta.
   const rTagInf=roomTagFor(r.num);
   if(rTagInf)bg=hexToRgba(rTagInf.color,.4);
-  const ocupada=r.ocupada||r.paxCheckin||(r.audit==="ocup-cont");
-  const reservada=r.estado==="reservado"||(r.pax>0&&!r.paxCheckin);
-  const mostrarReserva=r.pax>0;
-  const sC=ocupada?"#475569":"#27ae60";const sL=ocupada?"Ocupada":"Libre";
+  const ns=!!(window._infNs&&window._infNs.has(String(r.num)));
+  if(ns){bg="rgba(220,38,38,.14)";lb="3px solid #dc2626";}
+  const stay=infHasStay(r),open=stay&&infIsOpen(r);
   const pb=r.pax>0?(r.paxCheckin?"#dcfce7":"#fee2e2"):"#f9fafb";const pbd=r.pax>0?(r.paxCheckin?"#22c55e":"#ef4444"):"#e5e7eb";const pc2=r.pax>0?(r.paxCheckin?"#15803d":"#dc2626"):"#d1d5db";
-  return `<div style="background:${bg};border:1px solid var(--border);border-left:${lb};border-radius:6px;padding:5px 7px;display:flex;align-items:center;gap:6px">
-    <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:13px;color:#111827;width:28px;flex-shrink:0">${r.num}</div>
-    <div style="display:inline-flex;width:104px;flex-shrink:0">
-      <div style="flex:1;background:${tlC};color:#fff;font-size:8px;font-weight:700;padding:1px 3px;border-radius:20px 0 0 20px;text-align:center">${tl}</div>
-      <div style="flex:1;background:${sC};color:#fff;font-size:8px;font-weight:700;padding:1px 3px;border-radius:0 20px 20px 0;text-align:center">${sL}</div>
+  const com=r.infCom||"";
+  // Cerrada: renglón compacto. Abierta (click en el flotante, o «Expandir todas»): el estado y la reserva quedan del mismo tamaño que en Inicio.
+  const pill=open
+    ?`<div class="rc-est" style="width:70px;height:28px;box-sizing:border-box;flex-shrink:0;font-size:11px;padding:3px 6px;border-radius:20px;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;${rcPillEstadoCss(allDone?"Lista":tl)}">${allDone?"Lista":tl}</div>`
+    :`<div style="width:60px;flex-shrink:0;background:${tlC};color:#fff;font-size:8px;font-weight:700;padding:1px 3px;border-radius:20px;text-align:center">${tl}</div>`;
+  const resInp=stay?(open
+    ?`<input type="text" data-live-field="1" inputmode="numeric" pattern="[0-9]*" maxlength="8" value="${cnEsc(r.reserva||"")}" placeholder="Reserva" class="infr-rva" oninput="this.value=this.value.replace(/\\D/g,'');saveReservaLive('${r.id}',this.value)" onclick="event.stopPropagation()">`
+    :`<input type="text" data-live-field="1" inputmode="numeric" pattern="[0-9]*" maxlength="8" value="${cnEsc(r.reserva||"")}" placeholder="Reserva" style="width:62px;flex-shrink:0;font-size:9px;border:1px solid var(--border);border-radius:6px;padding:2px 4px;font-family:inherit;background:#fff;text-align:center;color:#15151f" oninput="this.value=this.value.replace(/\\D/g,'');saveReservaLive('${r.id}',this.value)" onclick="event.stopPropagation()">`)
+    :`<div style="width:${open?72:62}px;flex-shrink:0"></div>`;
+  return `<div class="infrm${ns?" infrm-ns":""}${open?" infrm-open":""}" style="background:${bg};border-left:${lb}">
+    <div class="infr-top${stay?" infr-click":""}"${stay?` onclick="infToggle('${r.id}')" title="${open?"Cerrar el detalle":"Abrir el detalle de la reserva"}"`:""}>
+      <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:${open?16:13}px;color:#111827;width:${open?34:28}px;flex-shrink:0">${r.num}</div>
+      ${pill}
+      <div style="flex:1;font-size:${open?10:9}px;color:#3a4456;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0">${m?m.nombre:"—"}${rTagInf?` <span style="display:inline-block;background:${rTagInf.color};color:#fff;font-size:8px;font-weight:800;padding:1px 6px;border-radius:9px;margin-left:4px;vertical-align:middle">${rTagInf.name}</span>`:""}</div>
+      ${resInp}
+      ${r.noQuisoRepaso?`<div style="font-size:7.5px;font-weight:800;color:#1c0a00!important;background:#b45309;text-shadow:0 1px 0 rgba(255,214,150,.3);letter-spacing:.2px;padding:2px 5px;border-radius:6px;white-space:nowrap;flex-shrink:0" title="El pasajero pidió que no se entre a la habitación (no se le repasa)">NO ENTRAR</div>`:""}
+      <div id="infpx_${r.id}" class="pax-view ${paxStCls(pb)}" style="background:${pb};border:1.5px solid ${pbd};color:${pc2};flex-shrink:0">${r.pax>0?r.pax:'<span style="color:#4b5563;font-size:11px">👤︎</span>'}</div>
+      ${stay?`<span class="infr-chev">${open?"▴":"▾"}</span>`:""}
     </div>
-    <div style="flex:1;font-size:9px;color:#3a4456;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0">${m?m.nombre:"—"}${rTagInf?` <span style="display:inline-block;background:${rTagInf.color};color:#fff;font-size:8px;font-weight:800;padding:1px 6px;border-radius:9px;margin-left:4px;vertical-align:middle">${rTagInf.name}</span>`:""}</div>
-    ${mostrarReserva?`<input type="text" data-live-field="1" inputmode="numeric" maxlength="5" value="${r.reserva||''}" placeholder="Reserva" style="width:54px;flex-shrink:0;font-size:9px;border:1px solid var(--border);border-radius:6px;padding:2px 4px;font-family:inherit;background:#fff;text-align:center;color:#15151f" oninput="saveReservaLive('${r.id}',this.value)" onclick="event.stopPropagation()">`:`<div style="width:54px;flex-shrink:0"></div>`}
-    ${r.noQuisoRepaso?`<div style="font-size:7.5px;font-weight:800;color:#1c0a00!important;background:#b45309;text-shadow:0 1px 0 rgba(255,214,150,.3);letter-spacing:.2px;padding:2px 5px;border-radius:6px;white-space:nowrap;flex-shrink:0" title="El pasajero pidió que no se entre a la habitación (no se le repasa)">NO ENTRAR</div>`:""}
-    <div class="pax-view ${paxStCls(pb)}" style="background:${pb};border:1.5px solid ${pbd};color:${pc2};flex-shrink:0">${r.pax>0?r.pax:'<span style="color:#4b5563;font-size:11px">👤︎</span>'}</div>
+    ${open?`${ns?`<div class="inf-nsl"><b>NO SHOW</b>${r.reserva?` · Rva ${cnEsc(r.reserva)}`:""}${typeof r.pax==="number"&&r.pax>0?` · ${r.pax} pax`:""}</div>`:""}<div class="infr-det">
+      ${infFld(r,"huesped","inf-p","Pasajero","Nombre del pasajero")}
+      ${infFld(r,"llegada","inf-d","Llegada","dd/mm/aa")}
+      ${infFld(r,"salida","inf-d","Salida","dd/mm/aa")}
+      <label class="inf-n"><span>Noches</span><div class="infn" id="infn_${r.id}">${infNoches(r)||"—"}</div></label>
+      ${infFld(r,"tarifa","inf-t","Tarifa diaria","$","inputmode=\"decimal\"")}
+      ${infFld(r,"agente","inf-a","Agente","Particular")}
+    </div>
+    <div class="infcm">${infFld(r,"infCom","inf-c","","Comentario de la reserva…")}</div>`:""}
   </div>`;
 }
 function vInf(){
+  window._infNs=infNoShowSet();
   const _now=new Date();
   const fd=_now.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   const hora=_now.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
@@ -24653,12 +25116,8 @@ function vInf(){
   const llegPax=D.rooms.filter(r=>r.paxCheckin).reduce((a,r)=>a+(typeof r.pax==="number"?r.pax:0),0);
   const resRooms=infPorLlegar().length;
   const resPax=infPorLlegar().filter(r=>typeof r.pax==="number"&&r.pax>0).reduce((a,r)=>a+r.pax,0);
-  // Categories: rooms + pax
-  const catOrder=["SUITE","STD","MINI","ECO","DEPTO"];
-  const catLbl={SUITE:"Suite",STD:"Standard",MINI:"Std Mini",ECO:"Económica",DEPTO:"Depto"};
-  const catRooms={},catPax={};
-  catOrder.forEach(c=>{catRooms[c]=0;catPax[c]=0;});
-  D.rooms.forEach(r=>{const d=RD[r.num];if(d&&occ(r)){catRooms[d.cat]=(catRooms[d.cat]||0)+1;catPax[d.cat]=(catPax[d.cat]||0)+(typeof r.pax==="number"?r.pax:0);}});
+  // Categorías (Suite Familiar aparte; cada depto cuenta como una habitación)
+  const catOrder=INF_CAT_ORDER,catLbl=INF_CAT_LBL;const _cs=infCatStats(),catRooms=_cs.rooms,catPax=_cs.pax;
   // Áreas comunes hechas
   const areasHechas=D.areas.filter(a=>a.tasks&&(a.tasks.done||a.estado==="hecho"));
   const lobbyPatio=D.areas.filter(a=>/lobby|patio/i.test(a.nombre));
@@ -24697,6 +25156,7 @@ function vInf(){
       <div><div style="font-size:18px;font-family:'Playfair Display',serif">Informe de ocupación</div><div style="display:flex;align-items:center;gap:10px;margin-top:3px;flex-wrap:wrap"><div style="font-size:11px;color:#3a4456;text-transform:capitalize">${fd} · emitido ${hora} hs</div><div style="display:inline-flex;align-items:center;gap:5px;background:#1c2f24;color:#fff;border-radius:14px;padding:3px 11px;font-size:11px;font-weight:600">${turno.ic} ${turno.l} · ${turno.h}</div></div></div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <button class="btn" onclick="infImpOpen()" title="Cargar el listado «Huéspedes en el hotel» de Winpax: reserva, pasajero, pax, llegada, salida, tarifa, agente y comentario">Cargar listado de ocupación</button>
           <button class="btn" onclick="descargarInformePDF()">Descargar PDF</button>
           ${hotelVacio()?`<span style="font-size:11px;font-weight:700;color:#1d7a6b;align-self:center;max-width:200px;text-align:right">Sin huéspedes en el hotel: no hace falta enviar el informe</span>`:`<button class="btn btn-p" style="font-weight:800;font-size:12px;padding:9px 18px;box-shadow:0 4px 14px rgba(29,122,107,.45)" onclick="enviarInforme()">Enviar informe</button>`}
         </div>
@@ -24722,22 +25182,21 @@ function vInf(){
     </div>
     <div style="margin-top:12px">
       <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Ocupación por categoría</div>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px">
         ${catOrder.map(c=>`<div class="catbox" style="background:#f8f5f0;border:1px solid var(--border);border-radius:8px;padding:8px 4px;text-align:center">
           <div class="catbox-title" style="font-size:10px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px">${catLbl[c]}</div>
           <div style="display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:4px">
-            <div><span style="font-size:17px;font-family:'Playfair Display',serif;color:#1c2f24;line-height:1">${catRooms[c]||0}</span><span style="font-size:8px;color:#5e6b7e;margin-left:2px">hab</span></div>
+            <div><span style="font-size:17px;font-family:'Playfair Display',serif;color:#1c2f24;line-height:1">${catRooms[c]||"-"}</span><span style="font-size:8px;color:#5e6b7e;margin-left:2px">hab</span></div>
             <div style="width:1px;height:14px;background:#d0c8ba"></div>
-            <div><span style="font-size:17px;font-weight:700;color:#854f0b">${catPax[c]||0}</span><span style="font-size:8px;color:#5e6b7e;margin-left:2px">pax</span></div>
+            <div><span style="font-size:17px;font-weight:700;color:#854f0b">${catPax[c]||"-"}</span><span style="font-size:8px;color:#5e6b7e;margin-left:2px">pax</span></div>
           </div>
         </div>`).join("")}
       </div>
     </div>
   </div>
-  <div class="card" style="flex:0 0 auto;align-self:flex-start;padding:14px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin-bottom:0">
-    <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px">Otro informe</div>
-    <button class="btn" onclick="blRepOpen()" title="Cargar y consultar lo que entregó el lavadero cada noche -- reporte aparte del informe diario">Blancos entregados</button>
-    ${cochRepActiva()?`<button class="btn" onclick="cochRepOpen()" title="Listado nocturno (23 a 07 hs) de habitaciones que ocupan cocheras, para cargar en Winpax">Ocupación de cocheras</button>`:""}
+  <div style="flex:0 0 auto;align-self:stretch;display:flex;flex-direction:column;gap:10px;min-width:210px">
+    <button type="button" class="inf-tile" onclick="blRepOpen()" title="Cargar y consultar lo que entregó el lavadero cada noche"><span class="inf-tile-ic"><i class="ti ti-shirt"></i></span><span class="inf-tile-tx"><b>Blancos entregados</b><small>Lo que entregó el lavadero</small></span><span class="inf-tile-go">›</span></button>
+    ${cochRepActiva()?`<button type="button" class="inf-tile" onclick="cochRepOpen()" title="Listado nocturno (23 a 07 hs) de habitaciones que ocupan cocheras, para cargar en Winpax"><span class="inf-tile-ic"><i class="ti ti-car"></i></span><span class="inf-tile-tx"><b>Ocupación de cocheras</b><small>Listado para cargar en Winpax</small></span><span class="inf-tile-go">›</span></button>`:""}
   </div>
   </div>
   <div class="card" style="margin-bottom:12px">
@@ -24747,29 +25206,12 @@ function vInf(){
       <tbody>${muActRows.map(({mu,asig,habsListas,tareasHechas,detalle})=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 8px;font-weight:800;font-family:'Outfit',sans-serif">${mu.cod}</td><td style="padding:6px 8px">${mu.nombre}</td><td style="text-align:center;padding:6px">${asig}</td><td style="text-align:center;padding:6px;font-weight:700;color:#15803d">${habsListas}</td><td style="text-align:center;padding:6px">${tareasHechas}</td></tr><tr style="border-bottom:1px solid var(--border)"><td></td><td colspan="4" style="padding:2px 8px 8px;font-size:9.5px;color:var(--text3);line-height:1.5">${detalle.limpiezas.length?`<strong style="color:#5c0a14">Limpiezas:</strong> ${detalle.limpiezas.join(", ")}<br>`:""}${detalle.repasos.length?`<strong style="color:#c0392b">Repasos:</strong> ${detalle.repasos.join(", ")}<br>`:""}${detalle.controles.length?`<strong style="color:#c4784a">Controles:</strong> ${detalle.controles.join(", ")}<br>`:""}${detalle.areas.length?`<strong>Áreas comunes:</strong> ${detalle.areas.join(", ")}`:""}</td></tr>`).join("")}</tbody>
     </table>
     ${!D.mu.length?`<div style="text-align:center;padding:14px;color:var(--text3);font-size:11px">Sin mucamas cargadas</div>`:""}
-  </div>
-  ${lobbyPatio.length?`<div class="card" style="margin-bottom:12px;padding:10px 14px">
-    <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Áreas fijas del día</div>
+    ${lobbyPatio.length?`<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Áreas fijas del día</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">${lobbyPatio.map(a=>{const m=muO(a.mucId);const done=a.tasks&&a.tasks.done;return `<div style="display:flex;align-items:center;gap:5px;background:${done?'rgba(39,174,96,.1)':'#f8f5f0'};border:1px solid ${done?'#86efac':'var(--border)'};border-radius:8px;padding:5px 10px;font-size:11px"><span style="font-weight:700">${a.nombre}</span><span style="color:var(--text3)">${done?'✓ '+(m?m.nombre:'hecho'):'pendiente'}</span></div>`;}).join("")}</div>
   </div>`:""}
-  ${(()=>{
-    // (Tanda 38, ítem 6) Si hay habitaciones bloqueadas por mantenimiento, el motivo indicado
-    // (mantBloqComentario) antes solo se veía al pasar el mouse sobre la tarjeta (title="..."), algo
-    // que no se ve ni en el informe impreso ni en el PDF adjunto por mail. Se agrega acá un bloque
-    // explícito, visible siempre, que lista cada habitación bloqueada junto a su motivo -- ver también
-    // el mismo agregado en descargarInformePDF() y buildInformePDF() para que quede igual en las tres
-    // versiones del informe (pantalla, impreso y PDF por mail).
-    const bloqueadas=D.rooms.filter(r=>roomMantBlockFor(r));
-    if(!bloqueadas.length)return"";
-    return `<div class="card" style="margin-bottom:12px;padding:10px 14px">
-      <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Habitaciones en mantenimiento — motivo del bloqueo</div>
-      <div style="display:flex;flex-direction:column;gap:5px">
-        ${bloqueadas.map(r=>{const blk=roomMantBlockFor(r);return `<div style="display:flex;gap:8px;align-items:flex-start;font-size:11px"><span style="font-weight:800;font-family:'Outfit',sans-serif;flex-shrink:0;width:32px">${r.num}</span><span style="color:var(--text2)">${(blk.mantBloqComentario||"Sin motivo especificado").replace(/</g,"&lt;")}</span></div>`;}).join("")}
-      </div>
-    </div>`;
-  })()}
-  <div class="fl-lbl" style="margin-bottom:8px">Estado de habitaciones</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:start;margin-bottom:14px">
+  </div>
+  <div class="fl-lbl" style="margin-bottom:8px;display:flex;align-items:center;gap:12px">Estado de habitaciones<button type="button" class="btn btn-g btn-sm" style="font-size:10px;text-transform:none;letter-spacing:0;font-weight:700" onclick="infAllToggle()">${UI.infAll?"Contraer todas":"Expandir todas"}</button></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px;align-items:start;margin-bottom:14px">
     <div><div class="fl-lbl">Piso 1</div><div style="display:flex;flex-direction:column;gap:5px">${D.rooms.filter(r=>fl1(r.num)).map(rcCardInf).join("")}</div></div>
     <div><div class="fl-lbl">Piso 2</div><div style="display:flex;flex-direction:column;gap:5px">${D.rooms.filter(r=>fl2(r.num)).map(rcCardInf).join("")}</div></div>
     <div><div class="fl-lbl">Piso 3</div><div style="display:flex;flex-direction:column;gap:5px">${renderRoomsWithLinkFrame(D.rooms.filter(r=>fl3(r.num)),rcCardInf)}</div></div>
@@ -30912,7 +31354,12 @@ const cjPrevYm=ym=>{const [y,m]=ym.split("-").map(Number);return m===1?(y-1)+"-1
 const cjIsoLbl=iso=>{const p=iso.split("-");return p[2]+"/"+p[1];};
 const cjIsoFull=iso=>{const p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];};
 const cjDow=iso=>["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"][new Date(iso+"T00:00:00").getDay()];
-const cjTurnoLbl=t=>(CJ_TURNOS.find(x=>x[0]===t)||[0,t])[1];
+// (Tanda 636) Filas de «ingreso extra»: las suma Administración entre turnos (D.cajas[iso]["x<id>"]={x:1,a:<turno debajo del cual va>,o:<orden>,c,e,k,p}).
+const cjIsX=t=>String(t||"").charAt(0)==="x";
+const cjBaseT=(iso,t)=>cjIsX(t)?(((((D.cajas||{})[iso]||{})[t])||{}).a||"tarde"):t;
+const cjTKeys=iso=>["manana","tarde","noche"].concat(Object.keys((D.cajas||{})[iso]||{}).filter(cjIsX));
+const cjXArea=rec=>(rec&&rec.u)||"Administración"; // (Tanda 636) en un ingreso extra la columna Turno muestra el área que ingresa (editable)
+const cjTurnoLbl=t=>cjIsX(t)?"Extra":(CJ_TURNOS.find(x=>x[0]===t)||[0,t])[1];
 function cjDefaultYm(){
   const n=new Date(),ym=n.getFullYear()+"-"+cjPad(n.getMonth()+1);
   const last=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
@@ -30920,19 +31367,29 @@ function cjDefaultYm(){
 }
 // Mes de control al que pertenece un turno: la NOCHE del último día de un mes ya cuenta para el mes siguiente.
 function cjMonthOf(iso,t){
+  t=cjBaseT(iso,t);
   const [y,m,d]=iso.split("-").map(Number);
   if(t==="noche"&&d===new Date(y,m,0).getDate())return cjNextYm(y+"-"+cjPad(m));
   return iso.slice(0,7);
 }
 // Filas del mes: [{iso,ts:[turnos]}] -- 1ra fecha = último día del mes anterior (solo Noche), última = último día (Mañana y Tarde).
-function cjShifts(ym){
+function cjShifts(ym,noX){
   const [y,m]=ym.split("-").map(Number),n=new Date(y,m,0).getDate();
   const pv=new Date(y,m-1,0);
   const out=[{iso:pv.getFullYear()+"-"+cjPad(pv.getMonth()+1)+"-"+cjPad(pv.getDate()),ts:["noche"]}];
   for(let d=1;d<=n;d++)out.push({iso:ym+"-"+cjPad(d),ts:d===n?["manana","tarde"]:["manana","tarde","noche"]});
+  if(noX)return out;
+  out.forEach(g=>{ // (Tanda 636) filas de ingreso extra, cada una debajo del turno que eligió Administración
+    const day=(D.cajas||{})[g.iso];if(!day)return;
+    const xs=Object.keys(day).filter(k=>cjIsX(k)&&day[k]&&day[k].x);if(!xs.length)return;
+    const ts=[];
+    g.ts.forEach(t=>{ts.push(t);xs.filter(k=>(day[k].a||"tarde")===t).sort((a,b)=>(day[a].o||0)-(day[b].o||0)).forEach(k=>ts.push(k));});
+    g.ts=ts;
+  });
   return out;
 }
 function cjCerrado(iso,t,now){
+  t=cjBaseT(iso,t);
   const [y,m,d]=iso.split("-").map(Number);
   const end=t==="manana"?new Date(y,m-1,d,14,0):t==="tarde"?new Date(y,m-1,d,22,0):new Date(y,m-1,d+1,6,0);
   return (now==null?Date.now():now)>=end.getTime();
@@ -30987,13 +31444,13 @@ function cjCenterToday(){
 window.cjToggleAll=()=>{cjFlush();UI.cjAll=!UI.cjAll;render();if(!cjCenterToday()){const s=document.getElementById("cjScroll");if(s)s.scrollTop=0;}};
 function cjEntPorMes(){
   const ent={};
-  Object.keys(D.cajas||{}).forEach(iso=>CJ_TURNOS.forEach(([t])=>{const r=cjRec(iso,t);if(typeof r.e==="number"){const m=cjMonthOf(iso,t);ent[m]=(ent[m]||0)+r.e;}}));
+  Object.keys(D.cajas||{}).forEach(iso=>cjTKeys(iso).forEach(t=>{const r=cjRec(iso,t);if(typeof r.e==="number"){const m=cjMonthOf(iso,t);ent[m]=(ent[m]||0)+r.e;}}));
   return ent;
 }
 const cjRetTot=mes=>cjR2(((mes&&mes.ret)||[]).reduce((a,r)=>a+(Number(r.m)||0),0));
 function cjMesesConDatos(){
   const s=new Set(Object.keys(cjEntPorMes()));
-  Object.keys(D.cajas||{}).forEach(iso=>CJ_TURNOS.forEach(([t])=>{const r=cjRec(iso,t);if(r&&(r.p||r.k!=null||r.e!=null||(r.c&&!r.cr)))s.add(cjMonthOf(iso,t));}));
+  Object.keys(D.cajas||{}).forEach(iso=>cjTKeys(iso).forEach(t=>{const r=cjRec(iso,t);if(r&&(r.p||r.k!=null||r.e!=null||(r.c&&!r.cr)))s.add(cjMonthOf(iso,t));}));
   Object.keys(D.cajasMes||{}).forEach(k=>{const m=D.cajasMes[k]||{};if((m.ret&&m.ret.length)||m.ent!=null||m.prev!=null||(m.inf&&m.inf.length))s.add(k);});
   return [...s].sort();
 }
@@ -31014,8 +31471,9 @@ function cjCalc(ym){
   const mp={},pend=[];let entregado=0,facturado=0;const now=Date.now();
   cjMonthData(ym).forEach(s=>{
     const r=s.rec;if(typeof r.e==="number")entregado+=r.e;
-    Object.keys(r.p||{}).forEach(id=>{const v=Number(r.p[id])||0;mp[id]=(mp[id]||0)+v;facturado+=v;});
-    if(cjCerrado(s.iso,s.t,now)&&(typeof r.e!=="number"||typeof r.k!=="number"))pend.push({iso:s.iso,t:s.t});
+    const pp=cjIsX(s.t)?(typeof r.e==="number"?{[r.m==="vip"?"vip":"pesos"]:r.e}:{}):(r.p||{}); // (Tanda 636) un ingreso extra suma su monto al método elegido (Pesos o Efectivo VIP)
+    Object.keys(pp).forEach(id=>{const v=Number(pp[id])||0;mp[id]=(mp[id]||0)+v;facturado+=v;});
+    if(!cjIsX(s.t)&&cjCerrado(s.iso,s.t,now)&&(typeof r.e!=="number"||typeof r.k!=="number"))pend.push({iso:s.iso,t:s.t});
   });
   Object.keys(mp).forEach(k=>mp[k]=cjR2(mp[k]));
   const ingPesos=mp.pesos||0,ingVip=mp.vip||0,auto=cjSaldoPrevAuto(ym);
@@ -31037,7 +31495,8 @@ function cjSetRaw(iso,t,f,val){
   D.cajas=D.cajas||{};
   const day=D.cajas[iso]=D.cajas[iso]||{},rec=day[t]=day[t]||{};
   // (Tanda 453) Cualquier edición manual deja de ser «recomendado»: el valor queda fijo. Si se borra el conserje a propósito, no se vuelve a recomendar.
-  if(f==="c"){
+  if((f==="c"||f==="u")&&cjIsX(t)){const v=String(val||"").trim();if(v)rec[f]=cjCap(String(val));else delete rec[f];} // (Tanda 636) en un ingreso extra el nombre y el área son libres
+  else if(f==="c"){
     const v=String(val||"").trim();delete rec.cr;
     if(v){rec.c=cjCap(String(val));delete rec.cn;}
     else{
@@ -31047,6 +31506,7 @@ function cjSetRaw(iso,t,f,val){
       if(nm){rec.c=nm;rec.cr=1;}else rec.cn=1; // sin recomendación posible: queda vacío y no se vuelve a completar solo
     }
   }
+  else if(f==="n"&&cjIsX(t)){const v=String(val||"").slice(0,120);if(v.trim())rec.n=v;else delete rec.n;}
   else{
     delete rec.cr;
     // Al cargar cualquier monto se "congela" el conserje de la agenda (si no hubo cambio manual), así el histórico no cambia si después se modifican los francos.
@@ -31080,6 +31540,7 @@ function cjPrecargar(ym){
   D.cajas=D.cajas||{};
   let ch=false;const now=Date.now();
   cjShifts(ym).forEach(g=>g.ts.forEach(t=>{
+    if(cjIsX(t))return;
     const rec=((D.cajas[g.iso]||{})[t])||null;
     const tieneMontos=!!(rec&&(rec.e!=null||rec.k!=null||rec.p));
     if(tieneMontos&&!(rec&&rec.cn&&!rec.c))return;  // (Tanda 538) un nombre borrado vuelve a mostrar la recomendación, aunque el turno ya tenga montos
@@ -31117,11 +31578,14 @@ function cjCfgSave(metodos){
 // ═══ (Tanda 535) Actualización suave de Control de cajas ═══
 // Cuando llegan novedades de la nube (otra pantalla del hotel) o pasa el minuto del reloj, ya no se reconstruye la pantalla
 // (eso subía la planilla al comienzo y sacaba el foco de la casilla): solo se corrigen las casillas que cambiaron.
-const cjSig=ym=>ym+"|"+(cjCan()?"w":"r")+"|"+(UI.cjAll?"all:"+cjAllMeses().join("+")+"|"+cjMetodosAll(cjAllMeses()).map(m=>m.id).join(","):cjMetodosMes(ym).map(m=>m.id).join(","));
+const cjXSig=ym=>(UI.cjAll?cjAllMeses():[ym]).map(m=>cjShifts(m).map(g=>g.ts.filter(cjIsX).join(",")).join(";")).join("#");
+const cjSig=ym=>ym+"|"+(cjCan()?"w":"r")+"|x"+cjXSig(ym)+"|"+(UI.cjAll?"all:"+cjAllMeses().join("+")+"|"+cjMetodosAll(cjAllMeses()).map(m=>m.id).join(","):cjMetodosMes(ym).map(m=>m.id).join(","));
 const cjRetSig=ym=>{const m=(D.cajasMes||{})[ym]||{};return JSON.stringify([m.ret||[],cjCan()]);};
 function cjCellWant(el){
   const r=cjRec(el.dataset.i,el.dataset.t),f=el.dataset.f;
   if(f==="c")return cjCap(r.c!==undefined?r.c:((((D.consAg||{})[el.dataset.i]||{})[el.dataset.t]||{}).nombre||""));
+  if(f==="n")return r.n||"";
+  if(f==="u")return cjCap(cjXArea(r));
   const v=f==="e"?r.e:f==="k"?r.k:(r.p||{})[f.slice(2)];
   return v==null?"":"$"+cjNumFmt(v);
 }
@@ -31199,8 +31663,8 @@ function cjFmtEl(el){
 }
 window.cjFmtEl=cjFmtEl;
 window.cjIn=el=>{
-  const f=el.dataset.f;if(f!=="c")cjFmtEl(el);
-  else{const c=cjCap(el.value);if(c!==el.value){const s=el.selectionStart,e=el.selectionEnd;el.value=c;try{el.setSelectionRange(s,e);}catch(x){}}}
+  const f=el.dataset.f;if(f!=="c"&&f!=="n"&&f!=="u")cjFmtEl(el);
+  else if(f!=="n"){const c=cjCap(el.value);if(c!==el.value){const s=el.selectionStart,e=el.selectionEnd;el.value=c;try{el.setSelectionRange(s,e);}catch(x){}}}
   cjSetRaw(el.dataset.i,el.dataset.t,f,el.value);
   {const tc=el.closest("tr")&&el.closest("tr").querySelector("td.cj-tc");if(tc)tc.classList.toggle("cj-recom",!!cjRec(el.dataset.i,el.dataset.t).cr);} // al escribir/cargar montos la recomendación queda fija (deja de ser gris cursiva)
   const mir=el.previousElementSibling;if(mir&&mir.classList.contains("cj-mir"))mir.textContent=el.value||el.placeholder;
@@ -31211,6 +31675,7 @@ let _cjRtRaf=0;
 function cjRtSoon(){if(_cjRtRaf)return;_cjRtRaf=requestAnimationFrame(()=>{_cjRtRaf=0;try{cjRefreshTotals();}catch(e){console.warn("cjRefreshTotals",e);}});}
 // (Tanda 306) Conserje / $ Entregado / $ En caja ya cargados: para modificarlos se pregunta "¿Estás seguro?" (Enter = Sí)
 function cjHasVal(el){
+  if(cjIsX(el.dataset.t))return false; // (Tanda 636) las filas de ingreso extra se editan libremente
   const f=el.dataset.f;if(f!=="c"&&f!=="e"&&f!=="k")return false;
   const r=cjRec(el.dataset.i,el.dataset.t);
   return f==="c"?(r.c!==undefined&&!r.cr&&String(r.c).trim()!==""):typeof r[f]==="number";
@@ -31243,7 +31708,7 @@ document.addEventListener("beforeinput",e=>{
   if(!el||!el.classList||!el.classList.contains("cj-in"))return;
   // (Tanda 309) Conserje: solo texto. Entregado / En caja / metodos de pago: solo digitos y signos de importe ($ . ,)
   if(e.inputType==="insertText"&&e.data){
-    const ok=el.dataset.f==="c"?/^[\p{L}\s.'’\-]+$/u.test(e.data):/^[\d.,$\-]+$/.test(e.data);
+    const ok=el.dataset.f==="n"?true:(el.dataset.f==="c"||el.dataset.f==="u")?/^[\p{L}\s.'’\-]+$/u.test(e.data):/^[\d.,$\-]+$/.test(e.data);
     if(!ok){e.preventDefault();return;}
   }
   if(!el._cjLocked)return;
@@ -31295,7 +31760,8 @@ window.cjMouseUp=(e,el)=>{if(el._cjSel){e.preventDefault();el._cjSel=false;}};
 window.cjBlur=el=>{
   if(UI.cjUnl&&UI.cjUnl.i===el.dataset.i&&UI.cjUnl.t===el.dataset.t&&UI.cjUnl.f===el.dataset.f)UI.cjUnl=null;
   const tr=el.closest("tr");
-  if(el.dataset.f!=="c"){const r=cjRec(el.dataset.i,el.dataset.t);const f=el.dataset.f;const v=f==="e"?r.e:f==="k"?r.k:(r.p||{})[f.slice(2)];el.value=(v==null?"":"$"+cjNumFmt(v));const mir=el.previousElementSibling;if(mir&&mir.classList.contains("cj-mir"))mir.textContent=el.value||el.placeholder;}
+  if(el.dataset.f!=="c"&&el.dataset.f!=="n"&&el.dataset.f!=="u"){const r=cjRec(el.dataset.i,el.dataset.t);const f=el.dataset.f;const v=f==="e"?r.e:f==="k"?r.k:(r.p||{})[f.slice(2)];el.value=(v==null?"":"$"+cjNumFmt(v));const mir=el.previousElementSibling;if(mir&&mir.classList.contains("cj-mir"))mir.textContent=el.value||el.placeholder;}
+  if(el.dataset.f==="u"){const w=cjCellWant(el);if(el.value!==w)el.value=w;const mir=el.previousElementSibling;if(mir&&mir.classList.contains("cj-mir"))mir.textContent=el.value||el.placeholder;}
   if(el.dataset.f==="c"){ // (Tanda 538) al salir con el nombre vacío se muestra la recomendación (gris, cursiva)
     const w=cjCellWant(el);if(el.value!==w)el.value=w;
     const td=el.closest("td");if(td)td.classList.toggle("cj-recom",!!cjRec(el.dataset.i,el.dataset.t).cr);
@@ -31305,6 +31771,7 @@ window.cjBlur=el=>{
   cjFlush();
 };
 function cjRowMark(tr){
+  if(cjIsX(tr.dataset.t)){tr.classList.remove("cj-pend");return;}
   const r=cjRec(tr.dataset.i,tr.dataset.t);
   tr.classList.toggle("cj-pend",cjCerrado(tr.dataset.i,tr.dataset.t)&&(typeof r.e!=="number"||typeof r.k!=="number"));
 }
@@ -31415,6 +31882,70 @@ function modCjCm(){
     </div>
   </div></div>`;
 }
+// ---- (Tanda 636) Ingreso extra: una fila entre turnos, a nombre de quien se elija (editable), para ingresos que no son de recepción ----
+window.cjXAddAt=(iso,t)=>{
+  if(!cjCan()||!iso||!t)return;
+  const bt=cjBaseT(iso,t);
+  D.cajas=D.cajas||{};
+  const day=D.cajas[iso]=D.cajas[iso]||{};
+  const xs=Object.keys(day).filter(k=>cjIsX(k)&&(day[k].a||"tarde")===bt).sort((a,b)=>(day[a].o||0)-(day[b].o||0));
+  let o;
+  if(!cjIsX(t))o=xs.length?(day[xs[0]].o||0)-1:Date.now(); // justo debajo del turno tocado
+  else{const i=xs.indexOf(t),nx=xs[i+1];o=nx?((day[t].o||0)+(day[nx].o||0))/2:(day[t].o||0)+1;}
+  const id="x"+Date.now().toString(36)+Math.random().toString(36).slice(2,4);
+  const nm=cjCap(nombreSaludo()||"");
+  day[id]={x:1,a:bt,o,m:"pesos",...(nm?{c:nm}:{})};
+  cjXHide();cjFlush();lsS(K.cajas,D.cajas);
+  cjRender();
+  setTimeout(()=>{const el=document.querySelector('.cj-in[data-i="'+iso+'"][data-t="'+id+'"][data-f="e"]');if(el){try{el.focus();}catch(e){}}},80);
+};
+window.cjXMet=(iso,t,v)=>{
+  if(!cjCan()||!cjIsX(t))return;
+  const r=((D.cajas||{})[iso]||{})[t];if(!r)return;
+  r.m=v==="vip"?"vip":"pesos";
+  cjFlush();lsS(K.cajas,D.cajas);cjRtSoon();
+};
+// "+" que aparece al pasar el cursor por el borde entre dos renglones (zona Turno / Conserje) para sumar un ingreso extra entre ambos
+let _cjXBtn=null,_cjXTm=0;
+function cjXHide(){if(_cjXBtn){_cjXBtn.style.display="none";_cjXBtn.dataset.i="";}}
+document.addEventListener("mousemove",e=>{
+  if(!cjCan()){return;}
+  const tgt=e.target;if(!tgt||!tgt.closest)return;
+  if(_cjXBtn&&(tgt===_cjXBtn||_cjXBtn.contains(tgt))){clearTimeout(_cjXTm);return;}
+  const td=tgt.closest("#cjTbl td.cj-tn, #cjTbl td.cj-tc");
+  if(!td||UI.mod){clearTimeout(_cjXTm);_cjXTm=setTimeout(cjXHide,120);return;}
+  const tr=td.closest("tr.cj-r");if(!tr){cjXHide();return;}
+  const r=tr.getBoundingClientRect();let up=null,y=0;
+  if(e.clientY-r.top<8){const pv=tr.previousElementSibling;if(pv&&pv.classList.contains("cj-r")){up=pv;y=r.top;}}
+  else if(r.bottom-e.clientY<8){up=tr;y=r.bottom;}
+  if(!up){clearTimeout(_cjXTm);_cjXTm=setTimeout(cjXHide,120);return;}
+  clearTimeout(_cjXTm);
+  if(!_cjXBtn){
+    _cjXBtn=document.createElement("button");_cjXBtn.type="button";_cjXBtn.className="cj-xplus";_cjXBtn.textContent="+";
+    _cjXBtn.title="Sumar un ingreso extra acá (entre estos dos turnos)";
+    _cjXBtn.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();cjXAddAt(_cjXBtn.dataset.i,_cjXBtn.dataset.t);});
+    _cjXBtn.addEventListener("mouseleave",()=>{clearTimeout(_cjXTm);_cjXTm=setTimeout(cjXHide,160);});
+    document.body.appendChild(_cjXBtn);
+  }
+  const tn=up.querySelector("td.cj-tn"),tb=tn?tn.getBoundingClientRect():null;
+  _cjXBtn.dataset.i=up.dataset.i;_cjXBtn.dataset.t=up.dataset.t;
+  _cjXBtn.style.display="block";
+  _cjXBtn.style.left=((tb?tb.right:r.left+60)-11)+"px";
+  _cjXBtn.style.top=(y-11)+"px";
+},true);
+document.addEventListener("scroll",()=>cjXHide(),true);
+window.cjXDel=(btn,iso,t)=>{
+  if(!cjCan()||!cjIsX(t))return;
+  const r=cjRec(iso,t),tiene=typeof r.e==="number"||!!r.n;
+  if(tiene&&btn&&!btn._ask){ // sin ventanas: el primer toque lo marca, el segundo lo quita
+    btn._ask=1;btn.textContent="¿Quitar?";btn.classList.add("ask");
+    setTimeout(()=>{if(btn.isConnected){btn._ask=0;btn.textContent="✕";btn.classList.remove("ask");}},3000);
+    return;
+  }
+  const day=(D.cajas||{})[iso];if(!day)return;
+  delete day[t];if(!Object.keys(day).length)delete D.cajas[iso];
+  cjFlush();lsS(K.cajas,D.cajas);cjRender();
+};
 // ---- métodos de pago (modal) ----
 window.cjMetOpen=()=>{if(!cjCan())return;UI.mod="cajasMet";UI.cjMetErr="";UI.cjMetDel=null;render();};
 window.cjMetAdd=()=>{
@@ -31836,6 +32367,7 @@ window.cjExcel=()=>{
     groups.forEach(g=>g.ts.forEach(t=>{
       const r=cjRec(g.iso,t);
       const nom=cjCap(r.c!==undefined?r.c:((((D.consAg||{})[g.iso]||{})[t]||{}).nombre||""));
+      if(cjIsX(t)){aoa.push([cjIsoFull(g.iso),cjCap(cjXArea(r)),nom+(r.n?" · "+r.n:""),money(r.e),null,...metodos.map(m=>m.id===(r.m==="vip"?"vip":"pesos")?money(r.e):null)]);return;}
       aoa.push([cjIsoFull(g.iso),cjTurnoLbl(t).toLocaleUpperCase("es"),nom,money(r.e),money(r.k),...metodos.map(m=>money((r.p||{})[m.id]))]);
     }));
     aoa.push(["TOTAL DEL MES","","",c.entregado,"",...metodos.map(m=>c.mp[m.id]||0)]);
@@ -31859,17 +32391,20 @@ function cjFitCols(){
   const sc=document.getElementById("cjScroll"),t=document.getElementById("cjTbl");if(!sc||!t)return;
   const cols=[].slice.call(t.querySelectorAll("col[data-w]"));if(!cols.length)return;
   const tw=cols.reduce((a,c)=>a+(+c.dataset.w),0),minT=parseFloat(t.style.minWidth)||0;
-  const T=Math.max(sc.clientWidth-2,minT),flex=T-118;let sum=0;
+  const T=Math.max(sc.clientWidth-2,minT),flex=T-150;let sum=0;
   cols.forEach(c=>{const w=Math.max(+c.dataset.min,Math.floor(flex*(+c.dataset.w)/tw));c.style.width=w+"px";sum+=w;});
-  t.style.width=(118+sum)+"px";
+  t.style.width=(150+sum)+"px";
   cjFitFoot();
 }
 // (Tanda 321) Los totales del pie (TOTAL DEL MES, etc.) nunca se cortan: si en modo agrandado no entran, se achica la tipografia hasta que entren
 function cjFitFoot(){
   const t=document.getElementById("cjTbl");if(!t)return;
   [].slice.call(t.querySelectorAll("tfoot td")).forEach(td=>{
+    const sm=td.querySelector(".cj-efsum"),tv=td.querySelector(".cj-tv");
+    if(sm){const nx=sm.dataset.span==="2"?td.nextElementSibling:null;sm.style.width=Math.max(60,td.offsetWidth+(nx?nx.offsetWidth:0)-16)+"px";}
     td.style.removeProperty("font-size");td.style.setProperty("white-space","nowrap","important");
     let fs=parseFloat(getComputedStyle(td).fontSize)||13,n=0;
+    if(tv){while(tv.getBoundingClientRect().width>td.clientWidth-20&&fs>7&&n++<60){fs-=.5;td.style.setProperty("font-size",fs+"px","important");}return;}
     while(td.scrollWidth>td.clientWidth+1&&fs>7&&n++<60){fs-=.5;td.style.setProperty("font-size",fs+"px","important");}
   });
 }
@@ -31907,21 +32442,23 @@ function cajasSectionHtml(){
   bk.groups.forEach((g,gi)=>g.ts.forEach((t,ti)=>{
     const rec=cjRec(g.iso,t),idx=r++;
     const nombre=cjCap(rec.c!==undefined?rec.c:((((D.consAg||{})[g.iso]||{})[t]||{}).nombre||""));
-    const pend=cjCerrado(g.iso,t,now)&&(typeof rec.e!=="number"||typeof rec.k!=="number");
+    const pend=!cjIsX(t)&&cjCerrado(g.iso,t,now)&&(typeof rec.e!=="number"||typeof rec.k!=="number");
     const inp=(cc,f,val,ph,txt)=>`<span class="cj-mir">${cnEsc(val||ph)}</span><input class="cj-in${txt?" cj-txt":""}" type="text" ${txt?"":'inputmode="decimal" data-cur="1" '}${ro?"readonly ":""}autocomplete="off" data-live-field="1" data-r="${idx}" data-c="${cc}" data-i="${g.iso}" data-t="${t}" data-f="${f}" placeholder="${ph}" value="${cnEsc(val)}" oninput="cjIn(this)" onfocus="cjFocus(this)" onmouseup="cjMouseUp(event,this)" onkeydown="cjKey(event,this)" onblur="cjBlur(this)">`;
     const cur=v=>v==null?"":"$"+cjNumFmt(v);
     const dTdC=cmAt("c|"+g.iso+"|d");
     const dateTdFn=m=>ti===0?`<td class="cj-stk0 cj-date${m.c}" rowspan="${g.ts.length}"${m.a}><b>${cjIsoLbl(g.iso)}</b><br><span>${cjDow(g.iso)}</span></td>`:"";
-    const trOpen=`<tr data-i="${g.iso}" data-t="${t}" class="cj-r${ti===0?" cj-gs":""}${g.iso===hoy?" cj-today":""}${pend?" cj-pend":""}">`;
+    const isX=cjIsX(t);
+    const trOpen=`<tr data-i="${g.iso}" data-t="${t}" class="cj-r${ti===0?" cj-gs":""}${isX?" cj-x":""}${g.iso===hoy?" cj-today":""}${pend&&!isX?" cj-pend":""}">`;
     const tC=cmAt("c|"+g.iso+"|"+t+"|t");
     const xc=cmAt("c|"+g.iso+"|"+t+"|c"),xe=cmAt("c|"+g.iso+"|"+t+"|e"),xk=cmAt("c|"+g.iso+"|"+t+"|k");
     bodyRec+=`${trOpen}
       ${dateTdFn(dTdC)}
-      <td class="cj-stk1 cj-tn cj-c-${t}${tC.c}"${tC.a}>${cjTurnoLbl(t)}</td>
-      <td class="cj-stk2 cj-tc cj-c-${t}${xc.c}${rec.cr?" cj-recom":""}"${rec.cr&&!xc.a.includes("title=")?' title="Recomendado según los francos publicados. Si lo editás o cargás montos, queda fijo."':""}${xc.a}>${inp(0,"c",nombre,"Conserje",true)}</td>
+      <td class="cj-stk1 cj-tn cj-c-${isX?"x cj-xtn":t}${tC.c}"${tC.a}>${isX?inp(0,"u",cjCap(cjXArea(rec)),"Área",true).replace('data-c="0"','data-c="-1"')+(ro?"":`<button type="button" class="cj-xdel" title="Quitar esta fila de ingreso extra" onclick="cjXDel(this,'${g.iso}','${t}')">✕</button>`):cjTurnoLbl(t)}</td>
+      <td class="cj-stk2 cj-tc cj-c-${isX?"x":t}${xc.c}${rec.cr?" cj-recom":""}"${rec.cr&&!xc.a.includes("title=")?' title="Recomendado según los francos publicados. Si lo editás o cargás montos, queda fijo."':""}${xc.a}>${inp(0,"c",nombre,isX?"Nombre":"Conserje",true)}</td>
       <td class="cj-ek${xe.c}"${xe.a}>${inp(1,"e",cur(rec.e),"—")}</td>
-      <td class="cj-ek${xk.c}"${xk.a}>${inp(2,"k",cur(rec.k),"—")}</td>
-      ${metodos.map((m,mi)=>{const x=cmAt("r|"+g.iso+"|"+t+"|p:"+m.id);return `<td class="${sep(mi).trim()}${x.c}"${x.a}>${inp(3+mi,"p:"+m.id,cur((rec.p||{})[m.id]),"")}</td>`;}).join("")}
+      ${isX?`<td class="cj-xm"><select class="cj-xsel" ${ro?"disabled ":""}title="Método de pago: el importe entregado se suma a este total del mes" onchange="cjXMet('${g.iso}','${t}',this.value)"><option value="pesos"${rec.m!=="vip"?" selected":""}>${cnEsc(cjNombreMetodo("pesos"))}</option><option value="vip"${rec.m==="vip"?" selected":""}>${cnEsc(cjNombreMetodo("vip"))}</option></select></td>
+      <td class="cj-xn sep0 cj-sep" colspan="${metodos.length}">${inp(3,"n",rec.n||"","Comentario",true).replace('class="cj-in cj-txt"','class="cj-in cj-txt cj-note"')}</td>`:`<td class="cj-ek${xk.c}"${xk.a}>${inp(2,"k",cur(rec.k),"—")}</td>
+      ${metodos.map((m,mi)=>{const x=cmAt("r|"+g.iso+"|"+t+"|p:"+m.id);return `<td class="${sep(mi).trim()}${x.c}"${x.a}>${inp(3+mi,"p:"+m.id,cur((rec.p||{})[m.id]),"")}</td>`;}).join("")}`}
     </tr>`;
   }));});
   curM=ym;
@@ -31938,19 +32475,17 @@ function cajasSectionHtml(){
     
       </div>
       ${all?"":`<div class="cj-sum" id="cjSum">${cjSumHtml(c)}</div>`}
-      <div class="cj-scroll" id="cjScroll"><table class="cj-tbl" id="cjTbl" data-sig="${cjSig(ym)}" style="min-width:${118+colMin.reduce((x,y)=>x+y,0)}px">
-        <colgroup><col style="width:54px"><col style="width:64px">${colWt.map((w,i)=>`<col data-w="${w}" data-min="${colMin[i]}" style="width:${colMin[i]}px">`).join("")}</colgroup>
+      <div class="cj-scroll" id="cjScroll"><table class="cj-tbl" id="cjTbl" data-sig="${cjSig(ym)}" style="min-width:${150+colMin.reduce((x,y)=>x+y,0)}px">
+        <colgroup><col style="width:54px"><col style="width:96px">${colWt.map((w,i)=>`<col data-w="${w}" data-min="${colMin[i]}" style="width:${colMin[i]}px">`).join("")}</colgroup>
         <thead><tr><th class="cj-stk0 cj-hg1">Fecha</th><th class="cj-stk1 cj-hg1">Turno</th><th class="cj-stk2 cj-hg1">Conserje</th><th class="cj-hg2">$ Entregado</th><th class="cj-hg2">$ En caja</th>${metodos.map((m,mi)=>`<th class="cj-hg3${sep(mi)}">${cnEsc(m.n)}</th>`).join("")}</tr></thead>
         <tbody>${bodyRec}</tbody>
-        <tfoot><tr class="cj-tf1">${(()=>{const a=cmAt("c|tot|lbl"),b=cmAt("c|tot|e"),k=cmAt("c|tot|k");return `<td class="cj-stk0${a.c}" colspan="3"${a.a}>TOTAL DEL MES</td><td id="cjT_e" class="${b.c.trim()}"${b.a}>${cjMoney0(c.entregado)}</td><td class="${k.c.trim()}"${k.a}>—</td>`;})()}${metodos.map((m,mi)=>{const x=cmAt("r|tot|p:"+m.id);return `<td class="${sep(mi).trim()}${x.c}" id="cjT_${m.id}"${x.a}>${cjMoney0(c.mp[m.id]||0)}</td>`;}).join("")}</tr>${(()=>{
-          // (Tanda 311) Total en efectivo = Pesos + Efectivo VIP (debajo de los totales de ambos metodos)
-          const ip=metodos.findIndex(m=>m.id==="pesos"),iv=metodos.findIndex(m=>m.id==="vip");
-          if(ip<0||iv<0)return "";
-          const adj=Math.abs(ip-iv)===1,i0=Math.min(ip,iv),x=cmAt("r|tot|efec");
-          const cells=metodos.map((m,mi)=>mi===i0?`<td class="cj-efec${x.c}${sep(mi)}" id="cjT_efec" colspan="${adj?2:1}"${x.a} title="Pesos + Efectivo VIP">${cjMoney0(cjR2((c.mp.pesos||0)+(c.mp.vip||0)))}</td>`:(adj&&mi===i0+1)?"":`<td class="${sep(mi).trim()}"></td>`).join("");
-          return `<tr class="cj-tf2"><td class="cj-stk0" colspan="5">TOTAL EFECTIVO · Pesos + Efectivo VIP</td>${cells}</tr>`;
-        })()}
-        </tfoot>
+        <tfoot><tr class="cj-tf1">${(()=>{const a=cmAt("c|tot|lbl"),b=cmAt("c|tot|e"),k=cmAt("c|tot|k");return `<td class="cj-stk0${a.c}" colspan="3"${a.a}>TOTAL DEL MES</td><td id="cjT_e" class="${b.c.trim()}"${b.a}>${cjMoney0(c.entregado)}</td><td class="${k.c.trim()}"${k.a}>—</td>`;})()}${(()=>{ // (Tanda 641) debajo del total de Pesos y del de Efectivo VIP, el conteo de ambos (texto simple, centrado bajo las dos columnas), todo en el mismo renglón
+          const ip=metodos.findIndex(m=>m.id==="pesos"),iv=metodos.findIndex(m=>m.id==="vip"),i0=(ip>=0&&iv>=0)?Math.min(ip,iv):-1,adj=i0>=0&&Math.abs(ip-iv)===1;
+          const efec=cjMoney0(cjR2((c.mp.pesos||0)+(c.mp.vip||0)));
+          return metodos.map((m,mi)=>{const x=cmAt("r|tot|p:"+m.id);
+            if(i0>=0&&(m.id==="pesos"||m.id==="vip"))return `<td class="${sep(mi).trim()}${x.c} cj-efc${mi===i0?" cj-efh":""}"${x.a}><span class="cj-tv" id="cjT_${m.id}">${cjMoney0(c.mp[m.id]||0)}</span>${mi===i0?`<div class="cj-efsum" data-span="${adj?2:1}" title="Pesos + Efectivo VIP"><span id="cjT_efec">${efec}</span></div>`:""}</td>`;
+            return `<td class="${sep(mi).trim()}${x.c}" id="cjT_${m.id}"${x.a}>${cjMoney0(c.mp[m.id]||0)}</td>`;}).join("");
+        })()}</tr></tfoot>
       </table></div>
       ${all?"":`<div class="cj-hs-wrap"><span class="cj-hs" id="cjHs">${cjHsHtml(c)}</span></div>`}
       ${ro?`<div class="cn-help" style="margin-top:6px">Vista de solo lectura: acá se ven los resultados del mes en curso y de meses anteriores (usá las flechas o el selector de mes). La carga la hace Administración.</div>`:""}
@@ -32048,7 +32583,7 @@ function cjImpRefresh(){const el=document.getElementById("cjImport");if(el)el.in
 function cjImpBuild(imp){
   const out={rows:{},ignoradas:[],dup:0,sinFecha:0};
   if(!imp||!imp.raw)return out;
-  const valid=new Set();cjShifts(imp.ym).forEach(g=>g.ts.forEach(t=>valid.add(g.iso+"|"+t)));
+  const valid=new Set();cjShifts(imp.ym,true).forEach(g=>g.ts.forEach(t=>valid.add(g.iso+"|"+t)));
   const [Y,M]=imp.ym.split("-").map(Number);
   const colOf=k=>Object.keys(imp.map).filter(i=>imp.map[i]===k).map(Number);
   const cF=colOf("fecha")[0],cT=colOf("turno")[0],cC=colOf("conserje")[0],cE=colOf("e")[0],cK=colOf("k")[0];
@@ -32081,7 +32616,7 @@ function cjImpBuild(imp){
 const cjImpHas=r=>!!(r&&((r.c&&String(r.c).trim())||typeof r.e==="number"||typeof r.k==="number"||Object.keys(r.p||{}).length));
 function cjImpFinal(imp){
   const b=cjImpBuild(imp),rows={},ed=imp.ed||{};
-  cjShifts(imp.ym).forEach(g=>g.ts.forEach(t=>{
+  cjShifts(imp.ym,true).forEach(g=>g.ts.forEach(t=>{
     const k=g.iso+"|"+t;
     const rec=ed[k]!==undefined?ed[k]:(b.rows[k]?b.rows[k].rec:null);
     if(cjImpHas(rec))rows[k]={iso:g.iso,t,rec};
@@ -32119,7 +32654,7 @@ function cjImpSumHtml(imp,fin){
   const tot={};keys.forEach(k=>Object.keys(fin.rows[k].rec.p||{}).forEach(id=>tot[id]=cjR2((tot[id]||0)+fin.rows[k].rec.p[id])));
   const sumE=cjR2(keys.reduce((a,k)=>a+(fin.rows[k].rec.e||0),0));
   const existentes=keys.filter(k=>{const r=cjRec(fin.rows[k].iso,fin.rows[k].t);return Object.keys(r).length;}).length;
-  return `<div class="cj-sr"><span>Turnos que se van a cargar en ${cjMesLbl(imp.ym)}</span><b>${keys.length} de ${cjShifts(imp.ym).reduce((a,g)=>a+g.ts.length,0)}</b></div>
+  return `<div class="cj-sr"><span>Turnos que se van a cargar en ${cjMesLbl(imp.ym)}</span><b>${keys.length} de ${cjShifts(imp.ym,true).reduce((a,g)=>a+g.ts.length,0)}</b></div>
     <div class="cj-sr"><span>Total entregado</span><b>${cjMoney(sumE)}</b></div>
     ${ms.filter(m=>tot[m.id]).map(m=>`<div class="cj-sr"><span>${cnEsc(m.n)}</span><b>${cjMoney(tot[m.id])}</b></div>`).join("")}
     ${existentes?`<div class="cn-err" style="margin-top:8px">⚠ ${existentes} de esos turnos ya tienen datos cargados en el sistema: se van a reemplazar por los de esta carga.</div>`:""}
@@ -32129,7 +32664,7 @@ function cjImpEditHtml(imp,fin){
   const ms=cjMetodos();let r=0;
   const nomAg=(iso,t)=>(((D.consAg||{})[iso]||{})[t]||{}).nombre||"Conserje";
   const cell=(c,key,f,val,ph,cls)=>`<input class="${cls||""}" type="text" ${f==="c"?"":'inputmode="decimal" '}autocomplete="off" data-r="${r}" data-c="${c}" data-k="${key}" data-f="${f}" placeholder="${cnEsc(ph)}" value="${cnEsc(val)}" onchange="cjImpEdit(this)" onkeydown="cjImpKey(event,this)">`;
-  const body=cjShifts(imp.ym).map(g=>g.ts.map(t=>{
+  const body=cjShifts(imp.ym,true).map(g=>g.ts.map(t=>{
     const key=g.iso+"|"+t;
     const rec=(imp.ed&&imp.ed[key]!==undefined)?imp.ed[key]:((fin.b.rows[key]||{}).rec||{});
     const cur=v=>v==null?"":cjNumFmt(v);
@@ -33349,7 +33884,7 @@ function ccUltCarga(){
   let mx="";
   ccD().ch.forEach(x=>{if(x.f&&/^\d{4}-\d{2}-\d{2}$/.test(x.f)&&x.f>mx)mx=x.f;});
   if(!mx)return "";
-  return `<span class="cc-ult">Últ. carga: ${+mx.slice(8,10)}/${+mx.slice(5,7)}/${mx.slice(2,4)}</span>`;
+  return `<span class="cc-ult">Ult. día cargado: ${+mx.slice(8,10)}/${+mx.slice(5,7)}/${mx.slice(2,4)}</span>`;
 }
 function ccAutoMes(d){
   const now=Date.now();
@@ -33459,6 +33994,32 @@ function ccBulkRows(){
   }
   return {rows,counts:{f:L.f.length,rva:L.rva.length,razon:L.razon.length,imp:L.imp.length,fac:L.fac.length}};
 }
+// (Tanda 634) Suma de todas las facturas precargadas (las que se van a agregar: sin error y, salvo que se tilde, sin repetidas). Las notas de crédito restan.
+function ccBulkTotHtml(rows){
+  const b=UI.ccBulk||{},ok=rows.filter(r=>!r.err&&(!r.dup||b.dupOk));
+  if(!ok.length)return"";
+  const tot=ok.reduce((a,r)=>a+(r.imp||0),0),n=ok.length;
+  return `<div class="cc-bktot" style="display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin-top:6px;padding:8px 12px;border:1px solid var(--cc-line,var(--border));border-radius:8px;background:var(--sand)"><span style="font-size:12px;color:var(--text2)">Total de ${n} factura${n===1?"":"s"} precargada${n===1?"":"s"}</span><b style="font-size:16px">${ccMoney(tot)}</b></div>`;
+}
+// (Tanda 632) Días sin facturas dentro del rango que cubren los renglones a cargar (también cuenta como "con facturas" un día que ya tenía cargos en el mes).
+function ccDiasSinFac(rows){
+  const ds=rows.filter(r=>r.f&&r.imp!=null).map(r=>r.f).sort();
+  if(!ds.length)return [];
+  const con=new Set(ds);try{ccD().ch.forEach(x=>{if(x.f)con.add(x.f);});}catch(e){}
+  const out=[],d=new Date(ds[0]+"T12:00:00"),fin=new Date(ds[ds.length-1]+"T12:00:00");
+  const DS=["Dom.","Lun.","Mar.","Mié.","Jue.","Vie.","Sáb."];
+  for(let n=0;d<=fin&&n<400;n++,d.setDate(d.getDate()+1)){
+    const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    if(con.has(iso))continue;
+    let fer=null;try{fer=feriadoDelDia(iso);}catch(e){}
+    out.push({iso,txt:DS[d.getDay()]+" "+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getFullYear()).slice(2),fer:!!fer});
+  }
+  return out;
+}
+function ccDiasSinFacHtml(rows){
+  const L=ccDiasSinFac(rows);if(!L.length)return"";
+  return `<div class="cc-sinfac" style="margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--text2)">${L.map(x=>`<div>- ${x.txt} sin facturas detectadas${x.fer?` <span style="font-size:11px;opacity:.65;font-weight:400">(feriado)</span>`:""}</div>`).join("")}</div>`;
+}
 function ccBulkPrevHtml(){
   const b=UI.ccBulk||{},{rows,counts}=ccBulkRows();
   const nonEmpty=Object.keys(counts).filter(k=>counts[k]>0);
@@ -33469,7 +34030,7 @@ function ccBulkPrevHtml(){
   return `${mismatch?`<div class="cj-warn" style="margin:6px 0;font-size:12px">⚠ Las columnas no tienen la misma cantidad de renglones (${CC_COLS.map(c=>lbl[c[0]]+" "+counts[c[0]]).join(" · ")}). Revisá que hayas copiado desde el primer ítem hasta el último de cada una: si falta algún renglón los datos se corren.</div>`:""}
     <div class="cc-prevw"><table class="cc-tbl cc-pvt"><thead><tr><th>#</th><th>Fecha</th><th>Reserva</th><th>Nombre</th><th class="r">Importe</th><th>Factura</th><th></th></tr></thead><tbody>
     ${show.map(r=>`<tr class="${r.err?"cc-bad":r.dup&&!b.dupOk?"cc-dupr":""}"><td class="c">${r.i+1}</td><td>${r.f?ccFecha(r.f):`<span class="cj-warn" style="font-weight:800;text-decoration:underline wavy #b3261e">${cnEsc(r.fRaw||"—")}</span>`}</td><td>${cnEsc(r.rva)}</td><td>${cnEsc(r.razon)}${r.razonOrig?`<div class="cc-ren" title="Se cambia por el nombre predeterminado del cliente">← ${cnEsc(r.razonOrig)}</div>`:""}</td><td class="r">${r.imp==null?`<span class="cj-warn">${cnEsc(r.impRaw||"—")}</span>`:ccMoney(r.imp)}</td><td>${cnEsc(r.fac)}</td><td class="cc-st">${r.err?`<span class="cj-warn">${r.err}</span>`:r.dup?`<span class="cc-dupt">Factura repetida</span>`:r.warn?`<span class="cj-warn">${r.warn}</span>`:`<span style="color:var(--teal2)">✓</span>`}</td></tr>`).join("")}
-    </tbody></table></div>${rows.some(r=>r.fErr)?`<div class="cj-warn" style="margin:8px 0 0;padding:7px 10px;border:1px solid #b3261e;border-radius:8px;background:rgba(179,38,30,.08);font-size:13px;font-weight:700">⚠ Fecha incorrecta en ${rows.filter(r=>r.fErr).length} renglón(es): ${rows.filter(r=>r.fErr).slice(0,8).map(r=>`#${r.i+1} «${cnEsc(r.fRaw)}»`).join(", ")}${rows.filter(r=>r.fErr).length>8?"…":""}. La fecha siempre debe ser DD/MM/AA (ej. 01/02/03); esos renglones no se agregan hasta corregirla.</div>`:""}${rows.length>200?`<div class="cn-help">Se muestran los primeros 200 renglones de ${rows.length}.</div>`:""}
+    </tbody></table></div>${ccBulkTotHtml(rows)}${ccDiasSinFacHtml(rows)}${rows.some(r=>r.fErr)?`<div class="cj-warn" style="margin:8px 0 0;padding:7px 10px;border:1px solid #b3261e;border-radius:8px;background:rgba(179,38,30,.08);font-size:13px;font-weight:700">⚠ Fecha incorrecta en ${rows.filter(r=>r.fErr).length} renglón(es): ${rows.filter(r=>r.fErr).slice(0,8).map(r=>`#${r.i+1} «${cnEsc(r.fRaw)}»`).join(", ")}${rows.filter(r=>r.fErr).length>8?"…":""}. La fecha siempre debe ser DD/MM/AA (ej. 01/02/03); esos renglones no se agregan hasta corregirla.</div>`:""}${rows.length>200?`<div class="cn-help">Se muestran los primeros 200 renglones de ${rows.length}.</div>`:""}
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
       ${rows.some(r=>r.dup)?`<label style="font-size:12px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" ${b.dupOk?"checked":""} onchange="ccBulkDup(this.checked)"> Incluir también las facturas repetidas (${rows.filter(r=>r.dup).length})</label>`:""}
       ${rows.some(r=>r.err)?`<span class="cj-warn" style="font-size:12px">${rows.filter(r=>r.err).length} renglón(es) con error no se agregan</span>`:""}
@@ -33518,8 +34079,9 @@ window.ccBulkClear=()=>{
 const CC_PDF_H=[["f",/^(fecha|fec\b|emisi)/],["rva",/^(reserva|rva\b|res\b|n\W*res|nro\W*res)/],["razon",/(nombre|cliente|razon|empresa|agencia|huesped|titular)/],["imp",/^(importe|monto|total|debe|valor)/],["fac",/(factura|comprob|^fact\b|^cbte)/]];
 const ccPdfNorm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim();
 const CC_PDF_DATE=/(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}|\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2}(?!\d)|\d{4}-\d{2}-\d{2})/;
-const CC_PDF_AMT=/(?:\(?-?\s?\$?\s?-?\d{1,3}(?:\.\d{3})+,\d{1,2}\)?-?|\(?-?\s?\$?\s?-?\d+,\d{1,2}\)?-?)/g;
-const CC_PDF_FAC=/\b[A-Z]{1,4}[\s-]*\d{4,5}[\s-]+\d{4,8}\b/;
+// (Tanda 633) Importes en formato argentino (1.234,56) O inglés (1,234.56 / 244,000.00): antes «244,000.00» se leía como «244,00» = 244.
+const CC_PDF_AMT=/(?:\(?-?\s?\$?\s?-?\d{1,3}(?:\.\d{3})+,\d{1,2}\)?-?|\(?-?\s?\$?\s?-?\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?(?![\d,])\)?-?|\(?-?\s?\$?\s?-?\d+\.\d{2}(?![\d,.])\)?-?|\(?-?\s?\$?\s?-?\d+,\d{1,2}(?!\d)\)?-?)/g;
+const CC_PDF_FAC=/\b[A-Z]{1,4}[\s-]*\d{4,5}[\s-]+\d{1,8}\b/;
 async function ccPdfPaginas(buf){
   const lib=await facPdfJsLoad();
   const pdf=await lib.getDocument({data:buf}).promise,out=[];
@@ -34317,7 +34879,9 @@ const ccMesTxt=m=>{const p=String(m||"").split("-");return p.length===2?cjMesNom
 function ccPayResults(){
   const p=UI.ccPay;if(!p)return[];
   const me=ccGet(p.id),q=ccNorm(p.q).trim(),toks=q.split(/\s+/).filter(Boolean);
-  let list=ccD().ch.filter(x=>x.id!==p.id&&p.sel.indexOf(x.id)<0&&ccEditable(x));
+  // (Tanda 635) solo se ofrecen facturas Pendientes: no las ya pagas ni las que tienen nota de crédito (ni las notas mismas)
+  const NC0=ccNcMap();
+  let list=ccD().ch.filter(x=>x.id!==p.id&&p.sel.indexOf(x.id)<0&&ccEditable(x)&&x.est==="Pendiente"&&!(x.imp<0)&&!(NC0[x.id]||[]).some(n=>n.nc&&n.nc.tipo!=="parcial"));
   if(toks.length){
     // los importes se pueden escribir con o sin puntos/comas
     list=list.filter(x=>{const h=ccHay(x),hd=h.replace(/[.,]/g,"");return toks.every(t=>h.indexOf(t)>=0||hd.indexOf(t.replace(/[.,]/g,""))>=0);});
@@ -34332,8 +34896,8 @@ function ccPayResHtml(){
   const p=UI.ccPay;if(!p)return"";
   const res=ccPayResults(),q=String(p.q||"").trim();
   const item=x=>`<div class="cc-pr" onclick="ccPayTog('${x.id}')" title="Sumar al pago"><span class="cc-pr-p">＋</span><span class="cc-pr-f">${cnEsc(x.fac||"s/n")}</span><span class="cc-pr-n">${cnEsc(x.razon||"—")}</span><span class="cc-pr-m">Rva ${cnEsc(x.rva||"—")}</span><span class="cc-pr-m">${ccFecha(x.f)}</span><span class="cc-pr-i">${ccMoney(x.imp)}</span><span class="cc-pr-s cc-e-${ccEstCls(x.est)}">${cnEsc(x.est||"Sin estado")}</span>${x.pg?`<span class="cc-pr-g" title="Ya forma parte de otro pago: al sumarla se pasa a este">pago</span>`:""}</div>`;
-  if(!res.length)return `<div class="cn-help" style="padding:8px 2px">${q?"No se encontraron facturas con esa búsqueda.":"Buscá por número de factura, empresa, reserva, importe o fecha de emisión."}</div>`;
-  return (q?"":`<div class="cn-help" style="margin:0 0 4px">Facturas de la misma empresa (escribí arriba para buscar otras)</div>`)+res.slice(0,60).map(item).join("")+(res.length>60?`<div class="cn-help">Mostrando 60 de ${res.length}: afiná la búsqueda.</div>`:"");
+  if(!res.length)return `<div class="cn-help" style="padding:8px 2px">${q?"No se encontraron facturas pendientes con esa búsqueda.":"Buscá por número de factura, empresa, reserva, importe o fecha de emisión."}</div>`;
+  return (q?"":`<div class="cn-help" style="margin:0 0 4px">Facturas pendientes de la misma empresa (escribí arriba para buscar otras)</div>`)+res.slice(0,60).map(item).join("")+(res.length>60?`<div class="cn-help">Mostrando 60 de ${res.length}: afiná la búsqueda.</div>`:"");
 }
 function ccPaySelHtml(){
   const p=UI.ccPay;if(!p)return"";
@@ -40997,12 +41561,17 @@ window.descargarInformePDF=()=>{
   const totalOcc=D.rooms.filter(occ).length;
   const llegRooms=D.rooms.filter(r=>r.paxCheckin).length;const llegPax=D.rooms.filter(r=>r.paxCheckin).reduce((a,r)=>a+(typeof r.pax==="number"?r.pax:0),0);
   const resRooms=infPorLlegar().length;const resPax=infPorLlegar().filter(r=>typeof r.pax==="number"&&r.pax>0).reduce((a,r)=>a+r.pax,0);
-  const catOrder=["SUITE","STD","MINI","ECO","DEPTO"];
-  const catLbl={SUITE:"Suite",STD:"Standard",MINI:"Std Mini",ECO:"Económica",DEPTO:"Depto"};
-  const catRooms={},catPax={};catOrder.forEach(c=>{catRooms[c]=0;catPax[c]=0;});
-  D.rooms.forEach(r=>{const d=RD[r.num];if(d&&occ(r)){catRooms[d.cat]=(catRooms[d.cat]||0)+1;catPax[d.cat]=(catPax[d.cat]||0)+(typeof r.pax==="number"?r.pax:0);}});
+  const _cs=infCatStats(),catOrder=INF_CAT_ORDER,catLbl=INF_CAT_LBL,catRooms=_cs.rooms,catPax=_cs.pax;
+  const _model=infRoomsModel(),_hasTags=_model.some(m=>m.rt&&!m.blocked),_info=infImpInfo(),_esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const taskTxt=r=>{const ad=r.tasks.L&&r.tasks.R&&r.tasks.C;if(ad)return"Listo";if(r.tarea&&r.tarea!=="blancos")return{limpiar:"Limpieza",repasar:"Repaso",controlar:"Control"}[r.tarea]||r.tarea;if(["sucio","reservado"].includes(r.estado))return"Limpieza";if(r.estado==="en-proceso")return"Repaso";return"Control";};
-  const roomRow=r=>{const m=muO(r.mucId);const oc=occ(r);const rt=(D.roomTags||[]).find(t=>(t.rooms||[]).includes(r.num));return `<tr${rt?` style="background:${hexToRgba(rt.color,.16)}"`:""}><td class="n">${r.num}</td><td>${taskTxt(r)}</td><td>${oc?"Ocupada":"Libre"}</td><td>${m?m.nombre:"—"}</td><td class="c">${r.pax||0}</td><td>${oc?(r.reserva||"—"):""}</td><td>${rt?`<span style="display:inline-block;background:${rt.color};color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:9px">${rt.name}</span>`:""}</td></tr>`;};
+  const roomRow=m=>{
+    const nc=_hasTags?12:11;
+    if(m.blocked)return `<tr class="blk"><td class="n">${m.num}</td><td colspan="${nc-1}"><b>BLOQUEADA</b></td></tr>`;
+    const bg=m.noshow?' style="background:#fde8e8;color:#b91c1c"':(m.rt?` style="background:${hexToRgba(m.rt.color,.16)}"`:"");
+    const cm=m.com?`<tr${bg}><td></td><td colspan="${nc-1}" class="cm">${_esc(m.com)}</td></tr>`:"";
+    const nsr=m.noshow?`<tr${bg}><td></td><td colspan="${nc-1}" class="cm"><b>${_esc(infNsDet(m))}</b></td></tr>`:"";
+    return `<tr${bg}><td class="n">${m.num}</td><td>${m.tarea}</td><td>${_esc(m.muc||"—")}</td><td>${_esc(m.huesped)}</td><td class="c">${m.paxTxt}</td><td class="c">${m.llegada}</td><td class="c">${m.salida}</td><td class="c">${m.noches}</td><td class="c">${_esc(m.reserva)}</td><td style="text-align:right">${_esc(m.tarifa)}</td><td>${_esc(m.agente)}</td>${_hasTags?`<td>${m.rt?_esc(m.rt.name):""}</td>`:""}</tr>${nsr}${cm}`;
+  };
   const parkOcc=(C)=>Object.entries(C).filter(([id,sp])=>{const d=D.park[id]||{};return !sp.priv&&(d.hab||d.pat||d.text);}).map(([id,sp])=>{const d=D.park[id]||{};return `<tr><td class="n">${sp.lbl}</td><td>${d.hab||d.text||""}</td><td>${d.pat||""}</td></tr>`;}).join("");
   const c1=parkOcc(C1),c2=parkOcc(C2);
   // (Tanda 48, ítem 14-bis) Áreas fijas del día (lobby/patio) -- se veía en pantalla (vInf()) pero
@@ -41036,7 +41605,7 @@ window.descargarInformePDF=()=>{
   <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'DM Sans','-apple-system',Segoe UI,Roboto,sans-serif;background:#e9e5db;color:#15151f;padding:26px;font-size:13px;line-height:1.45}
-  .sheet{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:30px 34px;box-shadow:0 14px 46px rgba(31,38,55,.16)}
+  .sheet{max-width:1180px;margin:0 auto;background:#fff;border-radius:20px;padding:30px 34px;box-shadow:0 14px 46px rgba(31,38,55,.16)}
   h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:25px;color:#1c2f24;margin-bottom:3px}
   .date{color:#5e6b7e;font-size:12px;margin-bottom:12px;text-transform:capitalize}
   .turno{display:inline-flex;align-items:center;gap:6px;background:#1c2f24;color:#fff;border-radius:14px;padding:5px 14px;font-size:12px;font-weight:700;margin-bottom:20px}
@@ -41057,6 +41626,8 @@ window.descargarInformePDF=()=>{
   th:last-child{border-radius:0 8px 0 0}
   td{padding:5px 8px;border-bottom:1px solid #eee}
   td.n{font-weight:700;width:42px}
+  td.cm{font-style:italic;font-size:10.5px;color:#3a4456;padding:2px 8px 5px 22px}
+  tr.blk td{background:#ece9e2;color:#5e6b7e}
   td.c{text-align:center;width:70px}
   .park{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .park b{display:block;font-size:11px;margin-bottom:6px;color:#1c2f24}
@@ -41073,25 +41644,18 @@ window.descargarInformePDF=()=>{
   <div class="turno">${turno}</div>
   <div class="stats"><div><div class="big" style="color:#15803d">${llegRooms}</div><div class="lbl">Hab. check-in</div></div><div><div class="big" style="color:#15803d">${llegPax}</div><div class="lbl">Pax hospedados</div></div><div><div class="big" style="color:#854f0b">${resRooms}</div><div class="lbl">Hab. por llegar</div></div><div><div class="big" style="color:#854f0b">${resPax}</div><div class="lbl">Pax por llegar</div></div><div><div class="big">${D.rooms.length-totalOcc}</div><div class="lbl">Libres</div></div></div>
   <h2>Ocupación por categoría</h2>
-  <div class="cats">${catOrder.map(c=>`<div><div class="ct">${catLbl[c]}</div><div class="rm">${catRooms[c]||0}</div><div class="sub">habs</div><div class="px">${catPax[c]||0}</div><div class="sub">pax</div></div>`).join("")}</div>
+  <div class="cats">${catOrder.map(c=>`<div><div class="ct">${catLbl[c]}</div><div class="rm">${catRooms[c]||"-"}</div><div class="sub">habs</div><div class="px">${catPax[c]||"-"}</div><div class="sub">pax</div></div>`).join("")}</div>
+  <h2>Detalle de habitaciones</h2>
+  <table><thead><tr><th>Hab</th><th>Tarea</th><th>Mucama</th><th>Pasajero</th><th>Pax</th><th>Llegada</th><th>Salida</th><th>Noches</th><th>Reserva</th><th>Tarifa</th><th>Agente</th>${_hasTags?"<th>Etiqueta grupos</th>":""}</tr></thead><tbody>${_model.map(roomRow).join("")}</tbody></table>
   <h2>Actividad de mucamas — hoy</h2>
   <table><thead><tr><th>Código</th><th>Mucama</th><th>Asignadas</th><th>Completadas</th><th>Tareas</th></tr></thead><tbody>${muRows||'<tr><td colspan="5" style="color:#999">Sin mucamas</td></tr>'}</tbody></table>
   ${lobbyPatio.length?`<h2>Áreas fijas del día</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">${lobbyPatio.map(a=>{const m=muO(a.mucId);const done=a.tasks&&a.tasks.done;return `<span style="display:inline-flex;align-items:center;gap:5px;background:${done?'#d1fae5':'#f8f5f0'};border:1px solid ${done?'#6ee7b7':'#e2ddd4'};border-radius:8px;padding:5px 10px;font-size:11px"><b>${a.nombre}</b> <span style="color:#5e6b7e">${done?'✓ '+(m?m.nombre:'hecho'):'pendiente'}</span></span>`;}).join("")}</div>`:""}
-  ${(()=>{
-    // (Tanda 38, ítem 6) Ver la misma nota en vInf(): motivo del bloqueo por mantenimiento, visible
-    // también en el informe impreso/guardado como PDF desde el navegador.
-    const mantBlocked=D.rooms.map(r=>({r,blk:roomMantBlockFor(r)})).filter(x=>x.blk);
-    if(!mantBlocked.length)return"";
-    return `<h2>Habitaciones en mantenimiento</h2>
-    <table><thead><tr><th>Hab</th><th>Motivo del bloqueo</th></tr></thead><tbody>${mantBlocked.map(({r,blk})=>`<tr><td class="n">${r.num}</td><td>${(blk.mantBloqComentario||"Sin motivo especificado").replace(/</g,"&lt;")}</td></tr>`).join("")}</tbody></table>`;
-  })()}
-  <h2>Habitaciones</h2>
-  <table><thead><tr><th>Hab</th><th>Limpieza</th><th>Ocupación</th><th>Mucama</th><th>Pax</th><th>Reserva</th><th>Etiqueta</th></tr></thead><tbody>${D.rooms.map(roomRow).join("")}</tbody></table>
   <h2>Cocheras ocupadas</h2>
   <div class="park">
     <div><b>Cochera #1</b><table><thead><tr><th>Esp.</th><th>Hab</th><th>Patente</th></tr></thead><tbody>${c1||'<tr><td colspan="3" style="color:#999">Sin ocupación</td></tr>'}</tbody></table></div>
     <div><b>Cochera #2</b><table><thead><tr><th>Esp.</th><th>Hab</th><th>Patente</th></tr></thead><tbody>${c2||'<tr><td colspan="3" style="color:#999">Sin ocupación</td></tr>'}</tbody></table></div>
   </div>
+  ${_info?`<div style="margin-top:14px;font-size:11px;color:#5e6b7e">${_esc(_info)}</div>`:""}
   </div>
   </body></html>`;
   // Usar iframe oculto (no lo bloquean los popups)
@@ -41138,147 +41702,181 @@ function buildInformeEmail(){
   const llegPax=D.rooms.filter(r=>r.paxCheckin).reduce((a,r)=>a+(typeof r.pax==="number"?r.pax:0),0);
   const resRooms=infPorLlegar().length;
   const listas=D.rooms.filter(r=>r.tasks.L&&r.tasks.R&&r.tasks.C).length;
+  const nsN=infRoomsModel().filter(m=>m.noshow);
+  const info=infImpInfo();
   const mensaje=[
     asunto,"",
     `Habitaciones con check-in: ${llegRooms} (${llegPax} pax)`,
     `Habitaciones reservadas por llegar: ${resRooms}`,
     `Habitaciones libres: ${D.rooms.length-totalOcc}`,
     `Habitaciones listas (limpieza+repaso+control completos): ${listas} de ${D.rooms.length}`,
+    ...(nsN.length?[`NO SHOW: ${nsN.length} (${nsN.map(m=>m.num).join(", ")})`]:[]),
     "","Ver el PDF adjunto para el detalle completo (por categoría, por habitación, mucamas y cocheras).",
     "","Enviado desde Recepción — Hotel Copahue.",
+    ...(info?["",info]:[]),
   ].join("\n");
   return {asunto,mensaje};
 }
-// (Tanda 26) PDF adjunto del informe diario: estadísticas generales, ocupación por categoría,
-// detalle habitación por habitación, actividad de mucamas y cocheras ocupadas -- reutiliza los
-// mismos criterios/etiquetas que ya usaba el PDF imprimible (descargarInformePDF) para que ambos
-// documentos coincidan.
+// (Tanda 623) PDF del informe, apaisado y con la estética del sitio (verde Copahue, crema, Outfit). Orden: resumen, categorías,
+// detalle de habitaciones (con datos de la reserva, no-show, bloqueadas y comentario debajo de cada una), mucamas, áreas fijas y cocheras.
+function infHexRgb(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||"");if(!m)return null;const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255];}
 function buildInformePDF(){
   const {jsPDF}=window.jspdf;
-  const doc=new jsPDF({unit:"pt",format:"a4"});
+  const doc=new jsPDF({unit:"pt",format:"a4",orientation:"landscape"});
+  const fam=plPdfFonts(doc),T=plPdfTxt;
+  const PW=doc.internal.pageSize.getWidth(),PH=doc.internal.pageSize.getHeight(),M=28;
+  const G=[28,47,36],CREAM=[248,245,240],LINE=[226,221,212],INK=[21,21,31],MUT=[94,107,126],RED=[185,28,28],AMB=[133,79,11];
   const now=new Date();
-  const fecha=now.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  const hora=now.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
+  const fechaT=now.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const fecha=fechaT.charAt(0).toUpperCase()+fechaT.slice(1);
+  const hora=now.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false});
   const occ=infHosp;
   const totalOcc=D.rooms.filter(occ).length;
   const llegRooms=D.rooms.filter(r=>r.paxCheckin).length;
   const llegPax=D.rooms.filter(r=>r.paxCheckin).reduce((a,r)=>a+(typeof r.pax==="number"?r.pax:0),0);
   const resRooms=infPorLlegar().length;
   const resPax=infPorLlegar().filter(r=>typeof r.pax==="number"&&r.pax>0).reduce((a,r)=>a+r.pax,0);
-  const catOrder=["SUITE","STD","MINI","ECO","DEPTO"];
-  const catLbl={SUITE:"Suite",STD:"Standard",MINI:"Std Mini",ECO:"Económica",DEPTO:"Depto"};
-  const catRooms={},catPax={};catOrder.forEach(c=>{catRooms[c]=0;catPax[c]=0;});
-  D.rooms.forEach(r=>{const d=RD[r.num];if(d&&occ(r)){catRooms[d.cat]=(catRooms[d.cat]||0)+1;catPax[d.cat]=(catPax[d.cat]||0)+(typeof r.pax==="number"?r.pax:0);}});
-  const taskTxt=r=>{const ad=r.tasks.L&&r.tasks.R&&r.tasks.C;if(ad)return"Listo";if(r.tarea&&r.tarea!=="blancos")return{limpiar:"Limpieza",repasar:"Repaso",controlar:"Control"}[r.tarea]||r.tarea;if(["sucio","reservado"].includes(r.estado))return"Limpieza";if(r.estado==="en-proceso")return"Repaso";return"Control";};
-  let y=44;
-  doc.setFont("helvetica","bold");doc.setFontSize(16);
-  doc.text("Hotel Copahue — Informe del día",40,y);y+=20;
-  doc.setFont("helvetica","normal");doc.setFontSize(10);
-  doc.text(`${fecha} · emitido a las ${hora} hs`,40,y);y+=18;
-  doc.autoTable({
-    startY:y,theme:"grid",
-    head:[["Hab. check-in","Pax hospedados","Hab. por llegar","Pax por llegar","Libres"]],
-    body:[[llegRooms,llegPax,resRooms,resPax,D.rooms.length-totalOcc]],
-    styles:{fontSize:10,halign:"center"},headStyles:{fillColor:[28,47,36],fontSize:8.5},
+  const cs=infCatStats();
+  const model=infRoomsModel();
+  const hasTags=model.some(m=>m.rt&&!m.blocked);
+  const turno=now.getHours()<14?"Turno noche":"Turno tarde";
+  // ── banner ──
+  doc.setFillColor(...G);doc.roundedRect(M,M,PW-2*M,66,10,10,"F");
+  doc.setTextColor(255,255,255);doc.setFont(fam,"bold");doc.setFontSize(22);doc.text("Hotel Copahue",M+20,M+31);
+  doc.setFont(fam,"normal");doc.setFontSize(11);doc.text("Informe de ocupación",M+20,M+50);
+  doc.setFontSize(10.5);doc.text(T(fecha),PW-M-20,M+26,{align:"right"});
+  doc.setFontSize(9.5);doc.text(`emitido a las ${hora} hs`,PW-M-20,M+41,{align:"right"});
+  const tw=doc.getTextWidth(turno)+22;doc.setFillColor(58,86,68);doc.roundedRect(PW-M-20-tw,M+47,tw,15,7.5,7.5,"F");
+  doc.setFont(fam,"bold");doc.setFontSize(8.5);doc.text(turno,PW-M-20-tw/2,M+57.5,{align:"center"});
+  let y=M+66+14;
+  // ── cajas de resumen ──
+  const boxRow=(items,h,gap)=>{
+    const n=items.length,w=(PW-2*M-gap*(n-1))/n;
+    items.forEach((it,i)=>{
+      const x=M+i*(w+gap);
+      doc.setFillColor(...CREAM);doc.setDrawColor(...LINE);doc.setLineWidth(.7);doc.roundedRect(x,y,w,h,7,7,"FD");
+      it.draw(x,w);
+    });
+    y+=h+10;
+  };
+  boxRow([[llegRooms,"Hab. con check-in",[21,128,61]],[llegPax,"Pax hospedados",[21,128,61]],[resRooms,"Hab. por llegar",resRooms>0?RED:AMB],[resPax,"Pax por llegar",resPax>0?RED:AMB],[D.rooms.length-totalOcc,"Hab. libres",[29,122,107]]].map(a=>({draw:(x,w)=>{
+    doc.setTextColor(...a[2]);doc.setFont(fam,"bold");doc.setFontSize(22);doc.text(String(a[0]),x+w/2,y+25,{align:"center"});
+    doc.setTextColor(...MUT);doc.setFont(fam,"bold");doc.setFontSize(7.5);doc.text(T(a[1]).toUpperCase(),x+w/2,y+38,{align:"center"});
+  }})),46,8);
+  doc.setTextColor(...MUT);doc.setFont(fam,"bold");doc.setFontSize(8);doc.text("OCUPACIÓN POR CATEGORÍA",M,y+6);y+=12;
+  boxRow(INF_CAT_ORDER.map(c=>({draw:(x,w)=>{
+    doc.setTextColor(...G);doc.setFont(fam,"bold");doc.setFontSize(8);doc.text(T(INF_CAT_LBL[c]).toUpperCase(),x+w/2,y+13,{align:"center"});
+    const a=cs.rooms[c]||0,b=cs.pax[c]||0;
+    doc.setFontSize(16);doc.setTextColor(...G);doc.text(a?String(a):"-",x+w/2-w*.2,y+33,{align:"center"});
+    doc.setTextColor(...AMB);doc.text(b?String(b):"-",x+w/2+w*.2,y+33,{align:"center"});
+    doc.setFont(fam,"normal");doc.setFontSize(6.5);doc.setTextColor(...MUT);doc.text("HAB",x+w/2-w*.2,y+42,{align:"center"});doc.text("PAX",x+w/2+w*.2,y+42,{align:"center"});
+  }})),48,7);
+  // ── utilidades de tabla ──
+  const base=()=>({theme:"plain",margin:{left:M,right:M,top:34,bottom:34},showHead:"everyPage",
+    styles:{font:fam,fontSize:8.5,textColor:INK,cellPadding:{top:3.2,bottom:3.2,left:5,right:5},lineColor:LINE,lineWidth:{bottom:.5},valign:"middle",overflow:"linebreak"},
+    headStyles:{fillColor:G,textColor:[255,255,255],fontStyle:"bold",fontSize:8,lineWidth:0}});
+  const sec=(t)=>{
+    if(y>PH-110){doc.addPage();y=40;}
+    doc.setTextColor(...G);doc.setFont(fam,"bold");doc.setFontSize(12);doc.text(T(t),M,y+10);
+    doc.setDrawColor(...G);doc.setLineWidth(1.4);doc.line(M,y+16,PW-M,y+16);y+=24;
+  };
+  // ── habitaciones ──
+  sec("Detalle de habitaciones");
+  const head=["Hab","Tarea","Mucama","Pasajero","Pax","Llegada","Salida","Noches","Reserva","Tarifa","Agente"].concat(hasTags?["Etiqueta grupos"]:[]);
+  const N=head.length,body=[],kind=[];
+  const C=(content,st)=>({content:T(content),styles:st||{}});
+  model.forEach(m=>{
+    if(m.blocked){
+      body.push([C(m.num,{fontStyle:"bold",halign:"center",fillColor:[236,233,226]}),{content:"BLOQUEADA",colSpan:N-1,styles:{halign:"left",textColor:MUT,fontStyle:"bold",fillColor:[236,233,226]}}]);kind.push("blk");return;
+    }
+    const tint=m.noshow?[253,232,232]:(m.rt&&infHexRgb(m.rt.color)?infHexRgb(m.rt.color).map(v=>Math.round(255-(255-v)*.22)):null);
+    const f=tint?{fillColor:tint}:{};const tx=m.noshow?{textColor:RED}:{};
+    const st=(o)=>Object.assign({},f,tx,o||{});
+    const row=[C(m.num,st({fontStyle:"bold",halign:"center"})),
+      C(m.tarea,st()),
+      C(m.muc||"—",st()),C(m.huesped,st()),C(m.paxTxt,st({halign:"center"})),
+      C(m.llegada,st({halign:"center"})),C(m.salida,st({halign:"center"})),C(String(m.noches),st({halign:"center"})),
+      C(m.reserva,st({halign:"center"})),C(m.tarifa,st({halign:"right"})),C(m.agente,st())];
+    if(hasTags)row.push(C(m.rt?m.rt.name:"",st()));
+    const hasSub=m.noshow||!!m.com;
+    body.push(row);kind.push(hasSub?"main-sub":"main");
+    if(m.noshow){
+      const det=infNsDet(m);
+      body.push([{content:T(det),colSpan:N,styles:{halign:"left",fontStyle:"bold",fontSize:7.5,textColor:RED,fillColor:[253,232,232],cellPadding:{top:1.5,bottom:3,left:22,right:5}},_sub:1}]);kind.push(m.com?"sub-sub":"sub");
+    }
+    if(m.com){
+      body.push([{content:T(m.com),colSpan:N,styles:{halign:"left",fontStyle:"normal",fontSize:8,textColor:[58,68,86],fillColor:m.noshow?[253,240,240]:(tint||[252,250,246]),cellPadding:{top:1.5,bottom:3.5,left:24,right:8}},_sub:1}]);kind.push("sub");
+    }
   });
-  y=doc.lastAutoTable.finalY+18;
-  doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Ocupación por categoría",40,y);y+=8;
-  doc.autoTable({
-    startY:y,theme:"grid",
-    head:[catOrder.map(c=>catLbl[c])],
-    body:[catOrder.map(c=>`${catRooms[c]||0} habs · ${catPax[c]||0} pax`)],
-    styles:{fontSize:9,halign:"center"},headStyles:{fillColor:[28,47,36]},
-  });
-  y=doc.lastAutoTable.finalY+18;
-  doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Actividad de mucamas — hoy",40,y);y+=8;
-  // (Tanda 48, ítem 14-bis) Antes esta tabla del PDF adjunto por mail solo tenía las columnas
-  // numéricas (asignadas/completadas/tareas) y le faltaba el detalle de qué habitaciones y áreas
-  // hizo cada mucama, que sí se veía en pantalla (vInf()) y en el PDF impreso desde el navegador
-  // (descargarInformePDF(), variable detTxt). Se agrega acá la misma fila de detalle, como una fila
-  // extra con colSpan, para que el PDF por mail quede igual a las otras dos versiones del informe.
+  const colW={0:30,1:54,2:70,3:140,4:30,5:50,6:50,7:42,8:56,9:70};
+  const cs2={};Object.keys(colW).forEach(k=>cs2[k]={cellWidth:colW[k]});
+  const o=base();
+  doc.autoTable(Object.assign(o,{startY:y,head:[head],body,columnStyles:cs2,
+    didParseCell:d=>{
+      if(d.section!=="body")return;
+      const k=kind[d.row.index];
+      if(k==="main-sub"||k==="sub-sub"){d.cell.styles.lineWidth=0;}
+      if(d.cell.raw&&d.cell.raw._sub&&k==="sub-sub"){d.cell.styles.lineWidth=0;}
+      if(k==="blk")d.cell.styles.lineWidth={bottom:.5};
+    },
+    didDrawCell:d=>{
+      if(d.section!=="body")return;
+      if(d.cell.raw&&d.cell.raw._sub){
+        const x=d.cell.x+11,y0=d.cell.y;
+        doc.setDrawColor(...(d.cell.styles.textColor===RED?RED:[196,120,74]));doc.setLineWidth(1.1);
+        doc.line(x,y0,x,y0+Math.min(9,d.cell.height/2));doc.line(x,y0+Math.min(9,d.cell.height/2),x+7,y0+Math.min(9,d.cell.height/2));
+      }
+    }}));
+  y=doc.lastAutoTable.finalY+16;
+  // ── mucamas (después del detalle de habitaciones) ──
   const muRows=[];
   D.mu.forEach(mu=>{
     const asig=D.rooms.filter(r=>r.mucId===mu.id);
     const habsListas=asig.filter(r=>r.tasks.L&&r.tasks.R&&r.tasks.C).length;
     const tareasHechas=asig.reduce((a,r)=>a+(r.tasks.L?1:0)+(r.tasks.R?1:0)+(r.tasks.C?1:0),0);
-    const todayStartM=new Date();todayStartM.setHours(0,0,0,0);
-    const evsM=D.muPerf.filter(e=>e.muId===mu.id&&e.ts>=todayStartM.getTime());
-    const habEvsM=evsM.filter(e=>!e.isArea),areaEvsM=evsM.filter(e=>e.isArea);
-    const limM=habEvsM.filter(e=>e.taskType==="limpiar").map(e=>e.room);
-    const repM=habEvsM.filter(e=>e.taskType==="repasar").map(e=>e.room);
-    const conM=habEvsM.filter(e=>e.taskType==="controlar").map(e=>e.room);
-    const arM=areaEvsM.map(e=>e.area).filter(Boolean);
-    const detTxt=[
-      limM.length?"Limpiezas: "+limM.join(", "):"",
-      repM.length?"Repasos: "+repM.join(", "):"",
-      conM.length?"Controles: "+conM.join(", "):"",
-      arM.length?"Áreas comunes: "+arM.join(", "):"",
-    ].filter(Boolean).join(" · ");
-    muRows.push([mu.cod,mu.nombre,asig.length,habsListas,tareasHechas]);
-    if(detTxt)muRows.push([{content:detTxt,colSpan:5,styles:{fontSize:7.5,halign:"left",fontStyle:"normal",textColor:[94,107,126]}}]);
+    const t0=new Date();t0.setHours(0,0,0,0);
+    const evs=D.muPerf.filter(e=>e.muId===mu.id&&e.ts>=t0.getTime());
+    const hE=evs.filter(e=>!e.isArea),aE=evs.filter(e=>e.isArea);
+    const det=[["Limpiezas","limpiar"],["Repasos","repasar"],["Controles","controlar"]].map(([l,t])=>{const a=hE.filter(e=>e.taskType===t).map(e=>e.room);return a.length?l+": "+a.join(", "):"";}).concat([aE.length?"Áreas comunes: "+aE.map(e=>e.area).filter(Boolean).join(", "):""]).filter(Boolean).join(" · ");
+    muRows.push([T(mu.cod),T(mu.nombre),asig.length,habsListas,tareasHechas]);
+    if(det)muRows.push([{content:T(det),colSpan:5,styles:{halign:"left",fontSize:7.8,textColor:MUT,cellPadding:{top:1,bottom:3.5,left:14,right:5}}}]);
   });
-  doc.autoTable({
-    startY:y,theme:"grid",
-    head:[["Código","Mucama","Asignadas","Completadas","Tareas"]],
-    body:muRows.length?muRows:[["—","Sin mucamas","","",""]],
-    styles:{fontSize:9,halign:"center"},headStyles:{fillColor:[28,47,36]},columnStyles:{1:{halign:"left"}},
-  });
-  y=doc.lastAutoTable.finalY+18;
-  // (Tanda 48, ítem 14-bis) "Áreas fijas del día" (lobby/patio) se veía en pantalla (vInf()) pero
-  // no estaba en ninguna de las dos versiones en PDF -- se agrega acá y en descargarInformePDF().
+  sec("Actividad de mucamas — hoy");
+  doc.autoTable(Object.assign(base(),{startY:y,head:[["Código","Mucama","Asignadas","Completadas","Tareas"]],body:muRows.length?muRows:[["—","Sin mucamas","","",""]],
+    columnStyles:{0:{cellWidth:60,fontStyle:"bold"},2:{halign:"center",cellWidth:80},3:{halign:"center",cellWidth:80},4:{halign:"center",cellWidth:80}}}));
+  y=doc.lastAutoTable.finalY+16;
+  // ── áreas fijas (dentro de la actividad de mucamas) ──
   const lobbyPatioM=D.areas.filter(a=>/lobby|patio/i.test(a.nombre));
   if(lobbyPatioM.length){
-    doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Áreas fijas del día",40,y);y+=8;
-    doc.autoTable({
-      startY:y,theme:"grid",
-      head:[["Área","Estado"]],
-      body:lobbyPatioM.map(a=>{const m=muO(a.mucId);const done=a.tasks&&a.tasks.done;return [a.nombre,done?"✓ Hecho"+(m?" ("+m.nombre+")":""):"Pendiente"];}),
-      styles:{fontSize:9},headStyles:{fillColor:[28,47,36]},
-    });
-    y=doc.lastAutoTable.finalY+18;
+    if(y>PH-90){doc.addPage();y=40;}
+    doc.setTextColor(...G);doc.setFont(fam,"bold");doc.setFontSize(9.5);doc.text("Áreas fijas del día",M,y+8);y+=14;
+    doc.autoTable(Object.assign(base(),{startY:y,head:[["Área","Estado"]],
+      body:lobbyPatioM.map(a=>{const m=muO(a.mucId);const done=a.tasks&&a.tasks.done;return [T(a.nombre),done?"Hecho"+(m?" ("+T(m.nombre)+")":""):"Pendiente"];}),
+      columnStyles:{0:{cellWidth:160,fontStyle:"bold"}}}));
+    y=doc.lastAutoTable.finalY+16;
   }
-  // (Tanda 38, ítem 6) Ver la misma nota en vInf()/descargarInformePDF(): motivo del bloqueo por
-  // mantenimiento, ahora también en el PDF que se adjunta al mail del informe diario.
-  const mantBlocked=D.rooms.map(r=>({r,blk:roomMantBlockFor(r)})).filter(x=>x.blk);
-  if(mantBlocked.length){
-    doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Habitaciones en mantenimiento",40,y);y+=8;
-    doc.autoTable({
-      startY:y,theme:"grid",
-      head:[["Hab","Motivo del bloqueo"]],
-      body:mantBlocked.map(({r,blk})=>[r.num,blk.mantBloqComentario||"Sin motivo especificado"]),
-      styles:{fontSize:9},headStyles:{fillColor:[28,47,36]},columnStyles:{0:{halign:"center"}},
-    });
-    y=doc.lastAutoTable.finalY+18;
-  }
-  doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Habitaciones",40,y);y+=8;
-  const roomRows=D.rooms.map(r=>{
-    const m=muO(r.mucId);const oc=occ(r);
-    const rt=(D.roomTags||[]).find(t=>(t.rooms||[]).includes(r.num));
-    return [r.num,taskTxt(r),oc?"Ocupada":"Libre",m?m.nombre:"—",r.pax||0,oc?(r.reserva||"—"):"",rt?rt.name:""];
-  });
-  doc.autoTable({
-    startY:y,theme:"grid",
-    head:[["Hab","Limpieza","Ocupación","Mucama","Pax","Reserva","Etiqueta"]],
-    body:roomRows,
-    styles:{fontSize:8.5},headStyles:{fillColor:[28,47,36],fontSize:8},
-    columnStyles:{0:{halign:"center"},4:{halign:"center"}},
-  });
-  y=doc.lastAutoTable.finalY+18;
-  const parkOcc=(C)=>Object.entries(C).filter(([id,sp])=>{const d=D.park[id]||{};return !sp.priv&&(d.hab||d.pat||d.text);}).map(([id,sp])=>{const d=D.park[id]||{};return [sp.lbl,d.hab||d.text||"",d.pat||""];});
+  // ── cocheras ──
+  const parkOcc=(C)=>Object.entries(C).filter(([id,sp])=>{const d=D.park[id]||{};return !sp.priv&&(d.hab||d.pat||d.text);}).map(([id,sp])=>{const d=D.park[id]||{};return [T(sp.lbl),T(d.hab||d.text||""),T(d.pat||"")];});
   const c1=parkOcc(C1),c2=parkOcc(C2);
-  doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Cocheras ocupadas",40,y);y+=8;
-  doc.autoTable({
-    startY:y,theme:"grid",margin:{right:308},
-    head:[["Esp.","Hab","Patente"]],
-    body:c1.length?c1:[["Sin ocupación","",""]],
-    styles:{fontSize:9},headStyles:{fillColor:[28,47,36]},tableWidth:250,
-  });
-  doc.autoTable({
-    startY:y,theme:"grid",margin:{left:308},
-    head:[["Esp.","Hab","Patente"]],
-    body:c2.length?c2:[["Sin ocupación","",""]],
-    styles:{fontSize:9},headStyles:{fillColor:[28,47,36]},tableWidth:250,
-  });
+  sec("Cocheras ocupadas");
+  const half=(PW-2*M-16)/2;
+  const t1=Object.assign(base(),{startY:y,margin:{left:M,right:PW-M-half,top:34,bottom:34},tableWidth:half,head:[["Cochera #1 · Espacio","Hab","Patente"]],body:c1.length?c1:[["Sin ocupación","",""]]});
+  doc.autoTable(t1);const fin1=doc.lastAutoTable.finalY;
+  const t2=Object.assign(base(),{startY:y,margin:{left:M+half+16,right:M,top:34,bottom:34},tableWidth:half,head:[["Cochera #2 · Espacio","Hab","Patente"]],body:c2.length?c2:[["Sin ocupación","",""]]});
+  doc.autoTable(t2);y=Math.max(fin1,doc.lastAutoTable.finalY)+18;
+  // ── leyenda al pie (solo si se cargó el listado «Huéspedes en el hotel») ──
+  const info=infImpInfo();
+  if(info){
+    if(y>PH-60){doc.addPage();y=40;}
+    doc.setFont(fam,"normal");doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.text(T(info),M,y);
+  }
+  // ── pie de página ──
+  const np=doc.getNumberOfPages();
+  for(let p=1;p<=np;p++){
+    doc.setPage(p);doc.setDrawColor(...LINE);doc.setLineWidth(.6);doc.line(M,PH-26,PW-M,PH-26);
+    doc.setFont(fam,"normal");doc.setFontSize(7.5);doc.setTextColor(...MUT);
+    doc.text("Hotel Copahue · Informe de ocupación",M,PH-15);doc.text(`Página ${p} de ${np}`,PW-M,PH-15,{align:"right"});
+  }
   const base64=doc.output("datauristring").split(",")[1];
   return {base64,filename:`informe-${hoyISO()}.pdf`};
 }
@@ -41407,7 +42005,7 @@ window.descargarRendimientoPDF=()=>{
     try{const blob=new Blob([html],{type:"text/html"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rendimiento-mucamas.html";a.click();}catch(_){}
   }},800);
 };
-window.saveReservaLive=(id,val)=>{D.rooms=D.rooms.map(r=>r.id===id?{...r,reserva:val.trim()}:r);lsS(K.rooms,D.rooms);};
+window.saveReservaLive=(id,val)=>{const v=String(val==null?"":val).replace(/\D/g,"");D.rooms=D.rooms.map(r=>r.id===id?{...r,reserva:v}:r);lsS(K.rooms,D.rooms);};
 window.saveReserva=(id,val,e)=>{if(e)e.stopPropagation();const _rr=D.rooms.find(r=>r.id===id);D.rooms=D.rooms.map(r=>r.id===id?{...r,reserva:val.trim()}:r);lsS(K.rooms,D.rooms);if(_rr&&val.trim())logChange("Hab "+_rr.num+": reserva N° "+val.trim());};
 window.togPlanPanel=(which)=>{
   // (Tanda 29) Ahora que check-outs/áreas/referencias son desplegables flotantes en una fila
@@ -43024,6 +43622,7 @@ function renderSidebarLayout(layout,itemHtmlByKey0,grpClass){
     itemHtmlByKey={...itemHtmlByKey0};
     grs.forEach(g=>{(g.items||[]).forEach(k=>miembros.add(k));itemHtmlByKey["g:"+g.id]=sbGrupoHtml(g,itemHtmlByKey0,grpClass);});
   }
+  if(grpClass!=="area-menu-grp"&&itemHtmlByKey0["facturacion"]!==undefined)finExtraKeys().forEach(k=>miembros.add(k)); // (Tanda 630) viven dentro del submenú de Finanzas (en el menú móvil Finanzas no tiene submenú: se ven en su categoría)
   const used=new Set(miembros);
   const catsHtml=(layout||[]).map(c=>{
     // (Tanda 337) Un boton nativo nuevo ("roomings") que un menu ya personalizado/ordenado no menciona va justo debajo de "personal" en vez de caer al final en "Sin categoría".
@@ -43099,7 +43698,8 @@ window.spOwnLinkDel=(id)=>{
   const key="ol:"+id;
   const cats=spCats().map(c=>({...c,items:c.items.filter(k=>k!==key)}));
   const grupos=spGrupos().map(g=>({...g,items:(g.items||[]).filter(k=>k!==key)})); // (Tanda 479) y del grupo donde estuviera
-  D.sidebarPrefs={...D.sidebarPrefs,[RID]:{...(D.sidebarPrefs&&D.sidebarPrefs[RID]),cats,ownLinks,...(grupos.length?{grupos}:{})}};
+  const _fc=spFinCfg();
+  D.sidebarPrefs={...D.sidebarPrefs,[RID]:{...(D.sidebarPrefs&&D.sidebarPrefs[RID]),cats,ownLinks,...(grupos.length?{grupos}:{}),...(_fc?{fin:{..._fc,items:(_fc.items||[]).filter(k=>k!==key)}}:{})}};
   lsS(K.sidebarPrefs,D.sidebarPrefs);
   render();
 };
@@ -43184,6 +43784,7 @@ window.spGrpDel=(id)=>{
 window.spGrpAddItem=(id,key)=>{
   if(!key)return;
   const cats=spCats().map(c=>({...c,items:c.items.filter(k=>k!==key)})); // un acceso vive en un solo lugar
+  const _fc=spFinCfg();if(_fc&&(_fc.items||[]).indexOf(key)!==-1)D.sidebarPrefs={...D.sidebarPrefs,[RID]:{...D.sidebarPrefs[RID],fin:{..._fc,items:_fc.items.filter(k=>k!==key)}}}; // (Tanda 630) y si estaba en Finanzas, sale de ahí
   spGrpPut(spGrupos().map(g=>g.id===id?{...g,items:[...(g.items||[]).filter(k=>k!==key),key]}:g),cats);
 };
 window.spGrpItemDel=(id,key)=>{spGrpPut(spGrupos().map(g=>g.id===id?{...g,items:(g.items||[]).filter(k=>k!==key)}:g));};
@@ -43200,12 +43801,48 @@ window.spGrpLinkAdd=(id)=>{
   spGrpPut(spGrupos().map(g=>g.id===id?{...g,items:[...(g.items||[]),"ol:"+lk.id]}:g),null,[...spOwnLinks(),lk]);
 };
 window.spGlSet=(id,k,v)=>{UI.spGl=UI.spGl||{};UI.spGl[id]={...(UI.spGl[id]||{}),[k]:v};};
+// (Tanda 630) Editar el grupo Finanzas del sidebar
+function spPrefPatch(p){const cur=(D.sidebarPrefs&&D.sidebarPrefs[RID])||{};D.sidebarPrefs={...D.sidebarPrefs,[RID]:{...cur,...p}};lsS(K.sidebarPrefs,D.sidebarPrefs);render();}
+function spFinBase(){const c=spFinCfg();return {items:finEffKeys(),rm:(c&&c.rm)?c.rm.slice():[]};}
+window.spFinAdd=(key)=>{
+  if(!key)return;
+  const b=spFinBase();
+  if(key.indexOf("fs:")===0)b.rm=b.rm.filter(x=>x!==key.slice(3));
+  b.items=b.items.filter(k=>k!==key);b.items.push(key);
+  const p={fin:b};
+  if(spCats().length)p.cats=spCats().map(c=>({...c,items:c.items.filter(k=>k!==key)})); // un acceso vive en un solo lugar
+  if(spGrupos().length)p.grupos=spGrupos().map(g=>({...g,items:(g.items||[]).filter(k=>k!==key)}));
+  spPrefPatch(p);
+};
+window.spFinDel=(key)=>{
+  const b=spFinBase();
+  b.items=b.items.filter(k=>k!==key);
+  if(key.indexOf("fs:")===0&&b.rm.indexOf(key.slice(3))===-1)b.rm.push(key.slice(3));
+  spPrefPatch({fin:b});
+};
+window.spFinMove=(idx,dir)=>{
+  const b=spFinBase(),j=idx+dir;if(j<0||j>=b.items.length)return;
+  [b.items[idx],b.items[j]]=[b.items[j],b.items[idx]];
+  spPrefPatch({fin:b});
+};
+window.spFinLinkAdd=()=>{
+  const f=UI.spFl||{};
+  const label=(f.label||"").trim();let url=(f.url||"").trim();
+  if(!label||!url){UI.spErr="Completá el nombre y el enlace del acceso";render();return;}
+  if(!/^https?:\/\//i.test(url))url="https://"+url;
+  const lk={id:uid(),label,url,icon:(f.icon||"").trim()||"🔗"};
+  UI.spFl={};UI.spErr="";
+  const b=spFinBase();b.items.push("ol:"+lk.id);
+  spPrefPatch({fin:b,ownLinks:[...spOwnLinks(),lk]});
+};
+window.spFlSet=(k,v)=>{UI.spFl={...(UI.spFl||{}),[k]:v};};
+window.spFinReset=()=>{const cur={...((D.sidebarPrefs&&D.sidebarPrefs[RID])||{})};delete cur.fin;D.sidebarPrefs={...D.sidebarPrefs,[RID]:cur};lsS(K.sidebarPrefs,D.sidebarPrefs);render();};
 window.spReset=()=>{
   if(!confirm("¿Restablecer tu sidebar al orden y categorías por defecto? Se pierde tu personalización de orden y categorías (tus accesos externos propios no se borran)."))return;
   // (Tanda 106 / ítem 1) Se preserva ownLinks -- restablecer el ORDEN por defecto no tiene por qué
   // borrar los accesos a enlaces externos que el usuario cargó para sí mismo.
   const own=spOwnLinks();
-  D.sidebarPrefs={...D.sidebarPrefs,[RID]:{ownLinks:own,...((D.sidebarPrefs&&D.sidebarPrefs[RID]&&D.sidebarPrefs[RID].ov)?{ov:D.sidebarPrefs[RID].ov}:{}),...(spGrupos().length?{grupos:spGrupos()}:{}),...(vistaClasicaOn()?{viewClassic:true}:{}),...(vistaBigFlagOn()?{viewBig:true}:{})}};
+  D.sidebarPrefs={...D.sidebarPrefs,[RID]:{ownLinks:own,...((D.sidebarPrefs&&D.sidebarPrefs[RID]&&D.sidebarPrefs[RID].ov)?{ov:D.sidebarPrefs[RID].ov}:{}),...(spGrupos().length?{grupos:spGrupos()}:{}),...(spFinCfg()?{fin:spFinCfg()}:{}),...(vistaClasicaOn()?{viewClassic:true}:{}),...(vistaBigFlagOn()?{viewBig:true}:{})}};
   lsS(K.sidebarPrefs,D.sidebarPrefs);
   UI.mod=null;UI.spRole=null;render();
 };
@@ -43236,6 +43873,8 @@ function modSidebarPrefs(){
   cats.forEach(c=>(c.items||[]).forEach(k=>placed.add(k)));
   // (Tanda 479) los accesos que están dentro de un grupo no se listan en categorías ni en «Sin categoría»
   const grMiembros=spGrpMiembros();
+  const finOn=(role==="ger"||role==="admin")&&allKeys.has("facturacion"); // (Tanda 630)
+  if(finOn)(finEffKeys()).forEach(k=>{if(k.indexOf("fs:")!==0)grMiembros.add(k);}); // los que están dentro de Finanzas no se listan en categorías
   spGrupos().forEach(g=>allKeys.add("g:"+g.id));
   const orphanKeys=[...allKeys].filter(k=>!placed.has(k)&&!grMiembros.has(k));
   // (Tanda 132) Cada botón se puede arrastrar (mango "⠿") a su lugar -- dentro de la misma categoría
@@ -43330,6 +43969,34 @@ function modSidebarPrefs(){
       </div>
     </div>`;
   };
+  // (Tanda 630) Tarjeta del grupo de fábrica «Finanzas»: sacar/volver a sumar opciones, sumar accesos del sidebar o enlaces propios, reordenar.
+  const finKeys=finEffKeys();
+  const finInfo=(k)=>{if(k.indexOf("fs:")===0){const o=FIN_SUBS.find(x=>x[0]===k.slice(3));return o?{ic:o[1],lbl:o[2]}:null;}return labels[k]||null;};
+  const finRemoved=FIN_SUBS.filter(o=>finKeys.indexOf("fs:"+o[0])===-1).map(o=>"fs:"+o[0]);
+  const finAvail=[...finRemoved,...[...allKeys].filter(k=>k!=="facturacion"&&k.indexOf("g:")!==0&&!grMiembros.has(k)&&labels[k])];
+  const fl=UI.spFl||{};
+  const finCard=!finOn?"":`<div class="card" style="margin-bottom:10px;padding:10px 12px">
+    <div style="font-weight:700;margin-bottom:4px;font-size:12px">💰 Grupo «${sbGrpEsc((labels.facturacion&&labels.facturacion.lbl)||"Finanzas")}»</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Es un grupo que ya viene con el sistema. Sacá las opciones que no uses (las podés volver a sumar), sumale otros accesos tuyos o enlaces externos y ordenalo como quieras.</div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:6px">${finKeys.map((k,ii)=>{const inf=finInfo(k);if(!inf)return"";return `<div style="display:flex;align-items:center;gap:6px;background:var(--sand);border:1px solid var(--border);border-radius:6px;padding:3px 8px">
+        <span style="flex:1;font-size:12px">${sbGrpEsc((inf.ic?inf.ic+" ":"")+(inf.lbl||k))}${k.indexOf("fs:")===0?"":` <span style="font-size:10px;color:var(--text3)">(sumado)</span>`}</span>
+        <button class="adm-mini" style="padding:0 6px;${ii===0?"opacity:.3;pointer-events:none":""}" onclick="spFinMove(${ii},-1)" title="Subir"><i class="ti ti-chevron-up"></i></button>
+        <button class="adm-mini" style="padding:0 6px;${ii===finKeys.length-1?"opacity:.3;pointer-events:none":""}" onclick="spFinMove(${ii},1)" title="Bajar"><i class="ti ti-chevron-down"></i></button>
+        <button class="adm-mini" style="color:#b91c1c" onclick="spFinDel('${k}')" title="Sacar de Finanzas"><i class="ti ti-x"></i></button>
+      </div>`;}).join("")||`<div style="font-size:11px;color:var(--text3)">Finanzas quedó sin opciones.</div>`}</div>
+    <select class="fc" style="font-size:12px;margin-bottom:6px" onchange="spFinAdd(this.value)">
+      <option value="">＋ Sumar un acceso a Finanzas…</option>
+      ${finAvail.map(k=>{const inf=finInfo(k);return inf?`<option value="${k}">${sbGrpEsc((inf.ic?inf.ic+" ":"")+(inf.lbl||k)+(k.indexOf("fs:")===0?" (de Finanzas)":""))}</option>`:"";}).join("")}
+    </select>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="btn btn-sm" title="Elegir ícono del enlace" style="width:58px;font-size:18px;padding:3px 4px;flex-shrink:0" onclick="emoToggle('fl')">${sbGrpEsc(fl.icon||"🔗")} <span style="font-size:10px">▾</span></button>
+      <input class="fc" style="flex:1;min-width:100px" placeholder="Nombre del enlace" value="${sbGrpEsc(fl.label||"")}" oninput="spFlSet('label',this.value)">
+      <input class="fc" style="flex:2;min-width:130px" placeholder="https://..." value="${sbGrpEsc(fl.url||"")}" oninput="spFlSet('url',this.value)">
+      <button class="btn btn-sm btn-p" onclick="spFinLinkAdd()"><i class="ti ti-plus"></i> Enlace</button>
+      ${UI.emoOpen==="fl"?emoPicker("fl"):""}
+    </div>
+    ${spFinCfg()?`<div style="margin-top:6px;text-align:right"><button class="btn btn-sm" onclick="spFinReset()">Volver a las opciones de fábrica</button></div>`:""}
+  </div>`;
   const gruposHtml=`<div class="card" style="margin-bottom:10px;padding:10px 12px">
     <div style="font-weight:700;margin-bottom:4px;font-size:12px">📁 Grupos del sidebar</div>
     <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Un grupo es un botón plegable con el nombre que quieras (como «Finanzas»). Sumale accesos que ya tenés o enlaces externos nuevos. El grupo se ubica en una categoría y se puede mover como cualquier botón.</div>
@@ -43344,6 +44011,7 @@ function modSidebarPrefs(){
   return `<div class="ov" onclick="closeMod(event)"><div class="mod" onclick="event.stopPropagation()" style="width:580px;max-width:100%">
     <div class="mh"><div><h2>⚙️ Personalizar sidebar</h2><div class="mh-s">Solo se ve así para vos -- cada persona tiene su propio orden</div></div><button class="btn btn-g btn-sm" onclick="sidebarPrefsClose()"><i class="ti ti-x"></i></button></div>
     <div class="mc">
+      ${finCard}
       ${gruposHtml}
       ${ownLinksHtml}
       ${cats.map(catCard).join("")}
@@ -49092,6 +49760,7 @@ window.emoPick=(ctx,e)=>{
   if(k==="g")return spGrpUpd(id,{icon:e});
   if(k==="gl"){spGlSet(id,"icon",e);return render();}
   if(k==="ol"){UI.spOlIcon=e;return render();}
+  if(k==="fl"){spFlSet("icon",e);return render();}
   if(k==="hb"){if(UI.hbF)UI.hbF.icon=e;return render();}
 };
 function plEmoPicker(i){return emoPicker("ty:"+i);}
@@ -49752,7 +50421,8 @@ window.agNotify=(title,opts)=>{
 };
 window.pwaNotifPedir=async()=>{try{await Notification.requestPermission();}catch(e){}render();};
 // (Tanda 448) Número de versión visible en Mi cuenta, para comprobar que el sitio publicado tiene la última.
-const APP_BUILD="v622";
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-numonly")==="1"){const v=t.value.replace(/\D/g,"");if(v!==t.value)t.value=v;}},true);
+const APP_BUILD="v641";
 setTimeout(()=>{try{accPruneNow();}catch(e){}},8000); // (Tanda 558) borra del historial de accesos lo que pasó de 30 días
 function pwaCuentaHtml(){
   const inst=pwaStandalone();
@@ -49822,7 +50492,7 @@ function splitBtn(){return typeof window.__splitBtn==="function"?window.__splitB
 function dndBtn(){
   if(!ndRole())return"";
   const on=ndOn();
-  return `<button class="btn btn-g btn-sm btn-dnd${on?" dnd-on":""}" onclick="toggleDnd()" title="No molestar${on?" - activado: no salen avisos emergentes, pero la campana sigue sumando los nuevos":": no mostrar avisos emergentes (la campana sigue contando)"}" aria-label="No molestar" aria-pressed="${on}">🔕</button>`;
+  return `<button class="btn btn-g btn-sm btn-dnd${on?" dnd-on":""}" onclick="toggleDnd()" title="No molestar${on?" - activado: no salen avisos emergentes, pero la campana sigue sumando los nuevos":": no mostrar avisos emergentes (la campana sigue contando)"}" aria-label="No molestar" aria-pressed="${on}"><svg class="dnd-ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path class="dnd-sl" d="M3.5 3.5l17 17"/></svg></button>`;
 }
 window.toggleDnd=()=>{
   try{
@@ -50426,23 +51096,28 @@ function wlTones(){
   return{tint:rgb(mix([255,251,243],c,.07)),shadow:rgb(mix(c,[5,28,24],lum>.5?.85:.6)),rim:rgb(mix(c,[8,40,34],.7)),
     hi:rgb(mix(c,[255,255,255],.9)),light:rgb(mix(c,[255,255,255],.6)),deep:rgb(mix(c,[2,16,14],.62)),lum};
 }
-function wlLineSvg(text,uid){
+// (Tanda 625) pal: paleta de colores -> letra gruesa, de trazo redondeado y con degradé multicolor a lo largo de la palabra (sin vidrio). Sin pal = estilo de vidrio de siempre.
+const WL_PAL_A=["#13a08f","#6cc24a","#f4b400","#f68a1e","#ee4b2b","#d7263d","#ef5f93","#c2379d","#8e44ad","#3f6fe0"];
+const WL_PAL_B=["#f68a1e","#ee4b2b","#e83f5b","#f2709c","#c13b9b","#8e44ad","#3f6fe0","#13a08f","#5cbb4c","#f4b400"];
+function wlLineSvg(text,uid,pal){
   const L=wlLayout(text);if(!L.items.length)return null;
+  const FL=pal?'url(#wg'+uid+')':'#fff',MW=pal?14:8.5;let gdefs="";
   let parts="",defs="",hasDesc=false,hasAcc=false;
   L.items.forEach((it,i)=>{
     const g=it.g;
     if(/[gjpqyfzQ]/.test(it.c))hasDesc=true;
+    const FLi=pal?'url(#wg'+uid+'_'+i+')':'#fff';
     if(it.marks.length)hasAcc=true;
-    if(it.br)parts+='<path class="wl-br" d="'+it.br+'" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round"/>';
+    if(it.br)parts+='<path class="wl-br" d="'+it.br+'" fill="none" stroke="'+FL+'" stroke-width="'+(pal?8:6.6)+'" stroke-linecap="round"/>';
     const sd=g[4].map(s=>{let d="M"+s[0]+" "+s[1];for(let k=2;k<s.length;k+=2)d+="L"+s[k]+" "+s[k+1];return d;});
-    defs+='<mask id="wm'+uid+'_'+i+'" maskUnits="userSpaceOnUse" x="-10" y="-90" width="'+(g[0]+20)+'" height="150">'+sd.map(d=>'<path class="wl-mk" d="'+d+'" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>').join("")+'</mask>';
+    defs+='<mask id="wm'+uid+'_'+i+'" maskUnits="userSpaceOnUse" x="-10" y="-90" width="'+(g[0]+20)+'" height="150">'+sd.map(d=>'<path class="wl-mk" d="'+d+'" fill="none" stroke="#fff" stroke-width="'+MW+'" stroke-linecap="round" stroke-linejoin="round"/>').join("")+'</mask>';
     let clip="";
     if(it.c==="i"&&it.marks.length){defs+='<clipPath id="wc'+uid+'_'+i+'"><rect x="-10" y="-28" width="'+(g[0]+20)+'" height="70"/></clipPath>';clip=' clip-path="url(#wc'+uid+'_'+i+')"';}
-    parts+='<g transform="translate('+it.x.toFixed(1)+' 0)"><g class="wl-gl" mask="url(#wm'+uid+'_'+i+')"><g'+clip+'><path d="'+g[3]+'" fill="#fff" fill-rule="evenodd"/></g></g>'+
-      it.marks.map(m=>{const d=wlMarkPath(m,it);return d?'<path class="wl-mrk" d="'+d+'" fill="none" stroke="#fff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>':"";}).join("")+'</g>';
+    parts+='<g transform="translate('+it.x.toFixed(1)+' 0)"><g class="wl-gl" mask="url(#wm'+uid+'_'+i+')"><g'+clip+'><path d="'+g[3]+'" fill="'+FLi+'"'+(pal?' stroke="'+FLi+'" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"':'')+' fill-rule="evenodd"/></g></g>'+
+      it.marks.map(m=>{const d=wlMarkPath(m,it);return d?'<path class="wl-mrk" d="'+d+'" fill="none" stroke="'+FLi+'" stroke-width="'+(pal?8:6.8)+'" stroke-linecap="round" stroke-linejoin="round"/>':"";}).join("")+'</g>';
   });
   const y0=hasAcc?-70:-56,y1=hasDesc?34:8,x0=-6,x1=L.width+6;
-  const svg='<svg class="wl-svg" xmlns="http://www.w3.org/2000/svg" viewBox="'+x0+' '+y0+' '+(x1-x0)+' '+(y1-y0)+'" data-w="'+(x1-x0)+'" data-h="'+(y1-y0)+'"><defs>'+defs+'<radialGradient id="wp'+uid+'"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop class="wl-ps" offset=".38" stop-color="#e2b652" stop-opacity=".62"/><stop class="wl-ps" offset="1" stop-color="#e2b652" stop-opacity="0"/></radialGradient></defs><g filter="url(#wlGlass)">'+parts+'</g><circle class="wl-pen" r="7.5" cx="0" cy="0" fill="url(#wp'+uid+')" opacity="0"/></svg>';
+  const svg='<svg class="wl-svg" xmlns="http://www.w3.org/2000/svg" viewBox="'+x0+' '+y0+' '+(x1-x0)+' '+(y1-y0)+'" data-w="'+(x1-x0)+'" data-h="'+(y1-y0)+'"><defs>'+defs+(pal?L.items.map((it,i)=>'<linearGradient id="wg'+uid+'_'+i+'" gradientUnits="userSpaceOnUse" x1="'+(x0-it.x)+'" y1="-46" x2="'+(x1-it.x)+'" y2="14">'+pal.map((c,k)=>'<stop offset="'+(k/(pal.length-1)).toFixed(3)+'" stop-color="'+c+'"/>').join("")+'</linearGradient>').join(""):"")+(pal?'<linearGradient id="wg'+uid+'" gradientUnits="userSpaceOnUse" x1="'+x0+'" y1="-46" x2="'+x1+'" y2="14">'+pal.map((c,k)=>'<stop offset="'+(k/(pal.length-1)).toFixed(3)+'" stop-color="'+c+'"/>').join("")+'</linearGradient>':"")+'<radialGradient id="wp'+uid+'"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop class="wl-ps" offset=".38" stop-color="#e2b652" stop-opacity=".62"/><stop class="wl-ps" offset="1" stop-color="#e2b652" stop-opacity="0"/></radialGradient></defs><g filter="url(#'+(pal?'wlGlassRb':'wlGlass')+')">'+parts+'</g>'+(pal?'':'<circle class="wl-pen" r="7.5" cx="0" cy="0" fill="url(#wp'+uid+')" opacity="0"/>')+'</svg>';
   return{svg,w:x1-x0,h:y1-y0};
 }
 // (Tanda 269) Piezas compartidas por la bienvenida y los saludos de cumpleaños/fechas especiales/estaciones:
@@ -50472,6 +51147,22 @@ function wlFilterHtml(T){
     '<feColorMatrix in="sq1" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="sq2"/>'+
     '<feGaussianBlur in="src" stdDeviation="2.6" result="sb"/><feOffset in="sb" dx="1" dy="3" result="so"/>'+
     '<feFlood flood-color="'+T.shadow+'" flood-opacity=".26"/><feComposite in2="so" operator="in" result="sh"/>'+
+    '<feMerge><feMergeNode in="sh"/><feMergeNode in="body"/><feMergeNode in="sq2"/><feMergeNode in="sp2"/></feMerge>'+
+    '</filter>'+
+    // (Tanda 626) Cristal/agua para la letra de colores: conserva el degradé, con leve ondulación, cuerpo apenas translúcido, brillo de bisel arriba-izquierda,
+    // sombra de espesor abajo-derecha y un reflejo claro interior.
+    '<filter id="wlGlassRb" x="-6%" y="-16%" width="112%" height="132%" color-interpolation-filters="sRGB">'+
+    '<feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="7" result="nz"/>'+
+    '<feDisplacementMap in="SourceGraphic" in2="nz" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="src"/>'+
+    '<feComponentTransfer in="src" result="body"><feFuncA type="linear" slope="1"/></feComponentTransfer>'+
+    '<feGaussianBlur in="src" stdDeviation="1.7" result="bl"/>'+
+    '<feSpecularLighting in="bl" surfaceScale="4" specularConstant="1.05" specularExponent="34" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting>'+
+    '<feComposite in="sp" in2="src" operator="in" result="sp2"/>'+
+    '<feSpecularLighting in="bl" surfaceScale="5" specularConstant="1.1" specularExponent="16" lighting-color="#1a2a5a" result="sq"><feDistantLight azimuth="45" elevation="35"/></feSpecularLighting>'+
+    '<feComposite in="sq" in2="src" operator="in" result="sq1"/>'+
+    '<feColorMatrix in="sq1" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .45 0" result="sq2"/>'+
+    '<feGaussianBlur in="src" stdDeviation="3" result="sb"/><feOffset in="sb" dx="1.5" dy="3.5" result="so"/>'+
+    '<feColorMatrix in="so" type="matrix" values="0 0 0 0 .1  0 0 0 0 .16  0 0 0 0 .3  0 0 0 .28 0" result="sh"/>'+
     '<feMerge><feMergeNode in="sh"/><feMergeNode in="body"/><feMergeNode in="sq2"/><feMergeNode in="sp2"/></feMerge>'+
     '</filter></defs></svg>';
 }
@@ -50589,13 +51280,13 @@ function welcomeShow(name){
   if(document.getElementById("welcome-ov"))return;
   const T=wlTones();
   const ov=document.createElement("div");
-  ov.id="welcome-ov";ov.className="wl-ov"+(UI.dark?" wl-dark":"");
+  ov.id="welcome-ov";ov.className="wl-ov wl-rb"+(UI.dark?" wl-dark":"");
   const vw=window.innerWidth,vh=window.innerHeight;
   const wide=vw>=900&&vw/vh>=1.25;
   const nm=String(name||"").trim();
   let l1=null,l2=null;
-  if(wide&&nm){l1=wlLineSvg("Hola "+nm,"a");}
-  else{l1=wlLineSvg("Hola","a");l2=nm?wlLineSvg(nm,"b"):null;}
+  if(wide&&nm){l1=wlLineSvg("Hola "+nm,"a",WL_PAL_A.concat(WL_PAL_B));}
+  else{l1=wlLineSvg("Hola","a",WL_PAL_A);l2=nm?wlLineSvg(nm,"b",WL_PAL_B):null;}
   if(!l1&&!l2)return;
   const filt=wlFilterHtml(T);
   ov.innerHTML=filt+'<div class="wl-box">'+(l1?l1.svg:"")+(l2?l2.svg:"")+'</div>';
