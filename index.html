@@ -3329,7 +3329,8 @@ html.pane #ntfHub,html.pane .done-toast-stack,html.pane .area-ntf-stack,html.pan
 body.spl-on .main .content{margin:var(--spl-mt,32px) var(--spl-mr,0) 0 var(--spl-ml,0)}
 body.spl-aoff .main .content{visibility:hidden}
 /* (Tanda 624) En pantalla dividida: el menú lateral expandido queda por encima de las dos ventanas; la barra de arriba (modo oscuro, etc.) siempre visible; sin 2ª ventana no hay barra de títulos */
-body.spl-on .area-shell{z-index:61}
+/* (Tanda 763) Antes el area-shell subía a z-index 61 y quedaba POR ENCIMA de las ventanas divididas (z 60): los clics caían en la ventana principal y no abrían nada (solo funcionaba arrastrando). Ahora no crea capa propia; el menú expandido (.sb-hov, z 150) y la barra de arriba siguen por encima. */
+body.spl-on .area-shell{z-index:auto}
 @media (min-width:861px){
   body.spl-on.embed-full .topbar{animation:none!important;height:50px!important;min-height:50px!important;opacity:1!important;overflow:visible!important;pointer-events:auto!important;padding-top:0!important;padding-bottom:0!important;border-bottom-width:1px!important}
   body.spl-on.embed-full .fac-desay{height:calc((100vh - 68px)/var(--fz,1))!important}
@@ -5235,6 +5236,32 @@ html.bs-pop .sel-screen:not(.sel-screen-adm) .sel-cards .sel-card:nth-child(6){a
 <style id="selThemeZ">
 /* (Tanda 758) Al elegir un área, la barra superior fija (.sel-hero, z-index 2) tapaba el botón de modo oscuro (quedaba en z-index 1): ahora queda siempre por encima */
 .sel-screen .sel-theme-btn,.sel-screen .sel-x-btn{z-index:60!important}
+</style>
+<style id="cpq760">
+/* (Tanda 760) Flotante «Mes pagado» (cocheras mensuales): línea al pie con el conserje que marcó el pago */
+.cpq-by{padding:10px 20px 13px;border-top:1px solid var(--border);text-align:center;font-size:12px;color:var(--text2);border-radius:0 0 var(--r3) var(--r3)}
+.cpq-by b{color:var(--text);font-weight:800}
+.cpq-dates{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.cpq-dates label{flex:1 1 140px;display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--text2)}
+.cpq-dates input{font:inherit;font-size:13px;font-weight:600;padding:6px 8px;border:1px solid var(--border);border-radius:10px;background:var(--white);color:var(--text)}
+.cpq-dates input:disabled{opacity:.5}
+.cpq-by[oncontextmenu]{cursor:context-menu}
+</style>
+<style id="cochNew760">
+/* (Tanda 760) «Nuevo cliente» (antes «Nuevo abonado»): a la derecha de las solapas de Cocheras, mismo alto y estética de píldora, sin llamar tanto la atención */
+.coch-newbtn{position:relative;z-index:6;display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 22px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:0 6px 22px rgba(31,38,55,.16),inset 0 1px 1px rgba(255,255,255,.7);color:#14392a;font:800 14px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:transform .18s cubic-bezier(.34,1.4,.5,1),box-shadow .2s,background .2s}
+.coch-newic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#14392a,#2e5a45);color:#fff;font-size:18px;font-weight:700;line-height:1;box-shadow:0 3px 8px rgba(20,57,42,.3)}
+.coch-newbtn:hover{transform:translateY(-2px);background:rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(31,38,55,.2),inset 0 1px 1px rgba(255,255,255,.8)}
+.coch-newbtn:active{transform:scale(.98)}
+body.dark .coch-newbtn{background:rgba(40,46,52,.72);border-color:rgba(255,255,255,.16);color:#f2ead6;box-shadow:0 6px 22px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.08)}
+body.dark .coch-newbtn:hover{background:rgba(56,64,72,.85)}
+body.dark .coch-newic{background:linear-gradient(135deg,#27b59d,#1b7f6e)}
+</style>
+<style id="cochBonS760">
+/* (Tanda 760) Cliente bonificado para siempre: todo el flotante en tono gris (los meses de pago no se muestran) */
+.coch-card.cc2.cc-bonsiempre{background:#dfe2df!important;border-color:#c5cac5!important;box-shadow:0 2px 10px rgba(31,38,55,.05);filter:grayscale(.85) contrast(.96)}
+.coch-card.cc2.cc-bonsiempre .cc-ava{filter:grayscale(1);opacity:.85}
+body.dark .coch-card.cc2.cc-bonsiempre{background:#2a2d30!important;border-color:#3a3e42!important;filter:grayscale(.9)}
 </style>
 <style id="selOrb2"></style>
 </head>
@@ -17258,9 +17285,11 @@ window.parkPickSel=id=>{
   f.esp=f.esps[0]||"";render();
 };
 // (Tanda 650) Chip moderno de espacio: solo "#1" / "#2" identifica la cochera (1 = Saavedra 33, 2 = Narbondo 79) y luego el espacio.
-function cochEspChip(id,extra){const sp=C1[id]||C2[id];const n=C1[id]?1:2;const lbl=sp?sp.lbl:id;const full=n===1?"Cochera 1 · Saavedra 33":"Cochera 2 · Narbondo 79";
+// (Tanda 761) En los clientes de cocheras mensuales, un espacio con letra (1O, 2I...) muestra solo la letra (O, I); los S/N, MOTO, etc. quedan igual.
+function cochEspTxt(l){l=String(l==null?"":l);const m=l.match(/^[12]([A-ZÑ])$/);return m?m[1]:l;}
+function cochEspChip(id,extra){const sp=C1[id]||C2[id];const n=C1[id]?1:2;const lbl=sp?cochEspTxt(sp.lbl):id;const full=n===1?"Cochera 1 · Saavedra 33":"Cochera 2 · Narbondo 79";
   return `<span class="cc-sp" title="${full}${extra?" · "+extra:""}"><b class="n${n}">#${n}</b>${cnEsc(lbl)}${extra?`<small>· ${extra}</small>`:""}</span>`;}
-function cochEspLbl(id){const sp=C1[id]||C2[id];if(!sp)return id;return (C1[id]?'Cochera 1':'Cochera 2')+' · '+sp.lbl;}
+function cochEspLbl(id){const sp=C1[id]||C2[id];if(!sp)return id;return (C1[id]?'Cochera 1':'Cochera 2')+' · '+cochEspTxt(sp.lbl);}
 function cochVehsPats(c){
   const vs=(c.vehs&&c.vehs.length)?c.vehs.map(v=>({pat:v.pat,mm:((v.mar||'')+' '+(v.mod||'')).trim()})):String(c.veh||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({pat:x.split(' - ')[0],mm:''}));
   return vs.filter(v=>String(v.pat||'').trim());
@@ -23687,7 +23716,6 @@ function rRec(){
         ${UI.v==="muv"?`${sessionStorage.getItem("ch_admin_auth")==="1"?`<button class="btn btn-g btn-sm" onclick="openRendimiento()" style="font-weight:800">Rendimiento</button>`:""}${lavBtnHtml()}`:""}
         ${UI.v==="mant"?`<button class="btn btn-p btn-sm" onclick="openNewIss()"><i class="ti ti-plus"></i> Reportar problema</button>`:""}
         ${UI.v==="plan"?`<button class="btn btn-sm btn-danger-solid" onclick="if(confirm('¿Estás seguro? Esto resetea TODO: todas las habitaciones vuelven a sucio, se borran las asignaciones de mucama y blancos, se borran pasajeros/LCO y quedan todas libres. Solo el estado de las camas queda como está.'))resetearPasajeros()">Reestablecer sistema</button>`:""}
-        ${UI.v==="coch"&&(UI.cochTab||"ab")==="ab"?`<button class="btn btn-p btn-sm" onclick="openNewCo()">Nuevo abonado</button>`:""}
         ${UI.v==="coch"&&sessionStorage.getItem("ch_admin_auth")==="1"?`<button class="btn btn-g btn-sm" style="color:#c2410c;border-color:#fdba74" onclick="openCochAviso()" title="Dejar un aviso fijo (ej: aumentos) visible en esta solapa durante un rango de fechas">📢 ${D.cochAviso?"Editar aviso":"Nuevo aviso"}</button>`:""}
         ${UI.v==="coch"&&sessionStorage.getItem("ch_admin_auth")==="1"?`<button class="btn btn-g btn-sm" style="text-decoration:underline" onclick="enviarAvisoCocherasPrueba()" title="Manda por mail el aviso de cambio de clave marcado como PRUEBA, sin esperar al día 10">Enviar aviso de clave (prueba)</button>`:""}
         ${UI.v==="cte"?`<button class="btn btn-p btn-sm" onclick="openNewEmp()">Agregar empresa</button>`:""}
@@ -25703,7 +25731,7 @@ function modCons(){
 function modCo(){
   const f=UI.coF,isE=!!UI.editCo;
   return `<div class="ov" onclick="closeMod(event)"><div class="mod" onclick="event.stopPropagation()">
-    <div class="mh"><h2>${isE?"Editar abonado":"Nuevo abonado"}</h2><button class="btn btn-g btn-sm" onclick="closeMod()"><i class="ti ti-x"></i></button></div>
+    <div class="mh"><h2>${isE?"Editar abonado":"Nuevo cliente"}</h2><button class="btn btn-g btn-sm" onclick="closeMod()"><i class="ti ti-x"></i></button></div>
     <div class="mc">
       <div class="fg2"><div><span class="fl">Nombre</span><input class="fc" type="text" value="${f.nombre}" oninput="UI.coF.nombre=this.value"></div><div><span class="fl">N° Reserva</span><input class="fc" type="text" value="${f.rva}" oninput="UI.coF.rva=this.value"></div></div>
       <div class="fg2"><div><span class="fl">Teléfono</span><input class="fc" type="text" value="${f.tel}" oninput="UI.coF.tel=this.value"></div><div><span class="fl">Importe mensual</span><input class="fc" type="number" value="${f.imp}" oninput="UI.coF.imp=this.value"></div></div>
@@ -29441,7 +29469,7 @@ function cochClavesBarHtml(){
 }
 function cochSegHtml(tab){
   const i=tab==="claves"?1:0;
-  return `<div class="coch-bar"><div class="coch-seg" data-i="${i}"><span class="coch-seg-thumb"></span><button class="${i===0?"on":""}" onclick="cochSegGo('ab')">Alquileres mensuales</button><button class="${i===1?"on":""}" onclick="cochSegGo('claves')">🔑 Claves de acceso</button></div>${i===1?cochClavesBarHtml():""}</div>`;
+  return `<div class="coch-bar"><div class="coch-seg" data-i="${i}"><span class="coch-seg-thumb"></span><button class="${i===0?"on":""}" onclick="cochSegGo('ab')">Alquileres mensuales</button><button class="${i===1?"on":""}" onclick="cochSegGo('claves')">🔑 Claves de acceso</button></div>${i===1?cochClavesBarHtml():`<button type="button" class="coch-newbtn" onclick="openNewCo()"><span class="coch-newic">＋</span>Nuevo cliente</button>`}</div>`;
 }
 window.cochSegGo=k=>{
   const cur=UI.cochTab||"ab";if(k===cur||UI._cochBusy)return;
@@ -29554,9 +29582,66 @@ function cochPagoQHtml(){
   return `<div class="ov" style="z-index:10040" onclick="event.stopPropagation()"><div class="mod" onclick="event.stopPropagation()" style="max-width:400px">
     <div class="mh"><h2>Mes pagado</h2></div>
     <div class="mc"><div style="font-size:14px;margin-bottom:14px">Se marcó como pagado ${cnEsc(cochMesLargo(q.ym))}. ¿Querés imprimir un comprobante de pago?</div>
+    ${cochPagoFechasHtml(q)}
     <div class="mf"><button class="btn btn-sm" onclick="UI.cochPagoQ=null;render()">Ahora no</button><button class="btn btn-p btn-sm" onclick="cochPagoPreview('${q.id}','${q.ym}')">🖨️ Ver comprobante</button></div></div>
+    ${cochPagoQuienHtml(q)}
   </div></div>`;
 }
+// (Tanda 760) Quién marcó el pago: Recepción = el conserje que tiene la sesión; si se entra como administrador queda vacío y se escribe a mano (clic derecho sobre la línea de abajo del flotante).
+function cochPagoQuien(){return ROLE==="rec"?String(RNAME||"Recepción"):"";}
+function cochPagoQuienLeer(q){
+  const c=(D.coch||[]).find(x=>x.id===q.id);const cq=c&&c.cuotas&&c.cuotas[q.ym];if(!cq)return"";
+  if(cq.split&&Array.isArray(cq.parts)&&q.i!==undefined&&cq.parts[q.i]&&cq.parts[q.i].pagadoPor!==undefined)return String(cq.parts[q.i].pagadoPor||"");
+  return String(cq.pagadoPor||"");
+}
+function cochPagoQuienAdm(){return ROLE!=="rec"||isAdminAuth();}
+// (Tanda 760) El administrador también puede editar a mano la fecha de pago y la de facturación desde este flotante.
+function cochPagoFechasHtml(q){
+  if(!cochPagoQuienAdm())return"";
+  const c=(D.coch||[]).find(x=>x.id===q.id);const cq=c&&c.cuotas&&c.cuotas[q.ym];if(!cq)return"";
+  const pt=(cq.split&&Array.isArray(cq.parts)&&q.i!==undefined&&cq.parts[q.i])?cq.parts[q.i]:cq;
+  const blk=(pt.pagado&&pt.fc)&&!isAdminAuth();
+  const fp=/^\d{4}-\d{2}-\d{2}$/.test(pt.fechaPago||"")?pt.fechaPago:"",ff=/^\d{4}-\d{2}-\d{2}$/.test(pt.fcFecha||"")?pt.fcFecha:"";
+  return `<div class="cpq-dates"><label>Fecha de pago<input type="date" value="${fp}" ${blk?"disabled":""} onchange="cochPagoFechaSet('fechaPago',this.value)"></label><label>Fecha de facturación<input type="date" value="${ff}" ${pt.fc&&!blk?"":"disabled"} ${pt.fc?"":'title="Todavía no está marcado como facturado"'} onchange="cochPagoFechaSet('fcFecha',this.value)"></label></div>`;
+}
+window.cochPagoFechaSet=(field,val)=>{
+  const q=UI.cochPagoQ;if(!q||!val||!cochPagoQuienAdm())return;
+  const c=(D.coch||[]).find(x=>x.id===q.id);const cq=c&&c.cuotas&&c.cuotas[q.ym];
+  if(cq&&cq.split&&Array.isArray(cq.parts)&&q.i!==undefined)saveCuotaPart(q.id,q.ym,q.i,field,val);
+  else saveCuota(q.id,q.ym,field,val);
+};
+function cochPagoQuienHtml(q){
+  const nom=cochPagoQuienLeer(q),adm=cochPagoQuienAdm();
+  const txt=nom?`<b>${cnEsc(nom)}</b>`:`<span style="opacity:.6">${adm?"— (clic derecho para escribir el nombre)":"—"}</span>`;
+  return `<div id="cpqBy" class="cpq-by" ${adm?`oncontextmenu="return cochPagoQuienEdit(event)" title="Clic derecho para escribir el nombre"`:""}>Marcó el pago: ${txt}</div>`;
+}
+window.cochPagoQuienEdit=ev=>{
+  const q=UI.cochPagoQ;if(!q||!cochPagoQuienAdm())return true;
+  ev.preventDefault();ev.stopPropagation();
+  const el=document.getElementById("cpqBy");if(!el||el.querySelector("input"))return false;
+  const cur=cochPagoQuienLeer(q);
+  el.innerHTML=`Marcó el pago: <input id="cpqIn" type="text" maxlength="60" value="${cnEsc(cur)}" placeholder="Nombre del conserje" autocomplete="off" style="font:inherit;font-weight:700;text-align:center;border:none;border-bottom:1px solid currentColor;background:transparent;color:inherit;outline:none;width:60%">`;
+  const inp=document.getElementById("cpqIn");inp.focus();inp.select();
+  let done=false;
+  const fin=ok=>{if(done)return;done=true;if(ok)cochPagoNombreSet(q.id,q.ym,q.i,inp.value);else render();};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();fin(true);}else if(e.key==="Escape"){e.preventDefault();fin(false);}});
+  inp.addEventListener("blur",()=>fin(true));
+  return false;
+};
+window.cochPagoNombreSet=(id,ym,i,nom)=>{
+  nom=String(nom||"").trim().slice(0,60);
+  D.coch=(D.coch||[]).map(c=>{
+    if(c.id!==id)return c;
+    const cu={...(c.cuotas||{})};const q={...(cu[ym]||{})};
+    if(nom)q.pagadoPor=nom;else delete q.pagadoPor;
+    if(q.split&&Array.isArray(q.parts)&&i!==undefined&&q.parts[i]){q.parts=q.parts.map((x,k)=>{if(k!==i)return x;const y={...x};if(nom)y.pagadoPor=nom;else delete y.pagadoPor;return y;});}
+    cu[ym]=q;return {...c,cuotas:cu};
+  });
+  lsS(K.coch,D.coch);
+  const c=(D.coch||[]).find(x=>x.id===id);
+  try{logChange("Cochera "+(c&&c.nombre||"")+": "+ym+" pago marcado por "+(nom||"(sin nombre)")+" (escrito a mano)");}catch(e){}
+  render();
+};
 function cuotaRowsData(c,all){
   const cuotas=c.cuotas||{};
   const hoy=cochYmHoy();
@@ -29786,6 +29871,7 @@ function cochSplitAgg(q){
   const mx=(k)=>ps.reduce((a,p)=>p[k]&&String(p[k])>a?String(p[k]):a,"");
   nq.pagado=ps.every(p=>p.pagado);nq.fc=ps.every(p=>p.fc);
   if(nq.pagado){nq.fechaPago=mx("fechaPago")||nq.fechaPago;nq.pagadoTs=ps.reduce((a,p)=>Math.max(a,p.pagadoTs||0),0)||undefined;}else{delete nq.fechaPago;delete nq.pagadoTs;}
+  if(nq.pagado){const lp=ps.slice().sort((a,b)=>(b.pagadoTs||0)-(a.pagadoTs||0))[0];if(lp&&lp.pagadoPor)nq.pagadoPor=lp.pagadoPor;}else delete nq.pagadoPor; // (Tanda 760) quién marcó el pago
   if(nq.fc){nq.fcFecha=mx("fcFecha")||nq.fcFecha;nq.fcTs=ps.reduce((a,p)=>Math.max(a,p.fcTs||0),0)||undefined;}else{delete nq.fcFecha;delete nq.fcTs;}
   Object.keys(nq).forEach(k=>{if(nq[k]===undefined)delete nq[k];});
   return nq;
@@ -29844,8 +29930,8 @@ window.saveCuotaPart=(id,ym,i,field,val)=>{
     if(String(val).trim()!==""&&isFinite(nv)&&isFinite(base)&&base>0&&Math.abs(nv-base)>0.001&&!cochPrecioAdmin()&&!confirm("Vas a cambiar el importe de "+ym+" ("+lab+") para "+c0.nombre+": de $ "+cochMonto(base)+" a $ "+cochMonto(nv)+".\n\nEsto es solo para casos excepcionales (los precios los define Administración). ¿Confirmás el ajuste?")){render();return;}
   }
   const p={...p0,[field]:val};
-  if(field==="pagado"&&val===false){delete p.fechaPago;delete p.pagadoTs;}
-  if(field==="pagado"&&val===true&&!p0.pagado){p.pagadoTs=Date.now();if(!p.fechaPago)p.fechaPago=hoyISO();if(p.imp===undefined||p.imp==="")p.imp=String(cochUnitEf(c0,ym)||"");}
+  if(field==="pagado"&&val===false){delete p.fechaPago;delete p.pagadoTs;delete p.pagadoPor;}
+  if(field==="pagado"&&val===true&&!p0.pagado){p.pagadoTs=Date.now();p.pagadoPor=cochPagoQuien();if(!p.fechaPago)p.fechaPago=hoyISO();if(p.imp===undefined||p.imp==="")p.imp=String(cochUnitEf(c0,ym)||"");}
   if(field==="fc"&&val===true&&!p0.fc){p.fcTs=Date.now();if(!p.fcFecha)p.fcFecha=hoyISO();}
   if(field==="fc"&&val===false){delete p.fcFecha;delete p.fcTs;}
   const parts=q0.parts.map((x,k)=>k===i?p:x);
@@ -29856,7 +29942,7 @@ window.saveCuotaPart=(id,ym,i,field,val)=>{
   else if(field==="pagado"&&val===true)logChange("Cochera "+c0.nombre+": "+ym+" ("+lab+") marcado PAGADO");
   else if(field==="fc"&&val===true)logChange("Cochera "+c0.nombre+": "+ym+" ("+lab+") marcado FACTURADO");
   else if(field==="imp"&&val)logChange("Cochera "+c0.nombre+": cuota "+ym+" ("+lab+") cargada ($"+val+")");
-  if(field==="pagado"&&val===true&&!p0.pagado&&nq.pagado)UI.cochPagoQ={id,ym};
+  if(field==="pagado"&&val===true&&!p0.pagado&&nq.pagado)UI.cochPagoQ={id,ym,i};
   render();
 };
 function cuotaSplitRows(c,q,opt){
@@ -32561,8 +32647,7 @@ function vCochClaves(){
 function cochAreaHtml(){
   const tab=UI.cochTab||"ab";
   const adm=sessionStorage.getItem("ch_admin_auth")==="1";
-  const btns=(tab==="ab"?`<button class="btn btn-p btn-sm" onclick="openNewCo()">Nuevo abonado</button>`:"")
-    +(adm?`<button class="btn btn-g btn-sm" style="color:#c2410c;border-color:#fdba74" onclick="openCochAviso()" title="Dejar un aviso fijo (ej: aumentos) visible en esta solapa durante un rango de fechas">📢 ${D.cochAviso?"Editar aviso":"Nuevo aviso"}</button>`:"")
+  const btns=(adm?`<button class="btn btn-g btn-sm" style="color:#c2410c;border-color:#fdba74" onclick="openCochAviso()" title="Dejar un aviso fijo (ej: aumentos) visible en esta solapa durante un rango de fechas">📢 ${D.cochAviso?"Editar aviso":"Nuevo aviso"}</button>`:"")
     +(adm?`<button class="btn btn-g btn-sm" style="text-decoration:underline" onclick="enviarAvisoCocherasPrueba()" title="Manda por mail el aviso de cambio de clave marcado como PRUEBA">Enviar aviso de prueba</button>`:"");
   return `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0 10px 0 0;font-size:16px">🚗 Cocheras mensuales</h2>${btns}</div>`+vCoch();
 }
@@ -32582,22 +32667,18 @@ function vCochAbonados(){
   </div>`:"";
   if(!D.coch.length)return`${avisoHtml}<div style="text-align:center;padding:40px;color:var(--text3)"><i class="ti ti-car" style="font-size:28px;display:block;margin-bottom:8px"></i>Sin abonados</div>`;
   // Ítem 6 (tanda 24): 2 clientes/cocheras por fila -- grilla de 2 columnas (se apila a 1 en pantallas angostas).
-  const _esOtro=c=>c&&(c.grupo||cochBonif(c));
+  const _esOtro=c=>c&&(c.grupo||cochBonifTl(c,cochYmHoy())); // (Tanda 760) solo grupos y bonificados PARA SIEMPRE; con uno o varios meses puntuales bonificados el cliente sigue entre los regulares
   const regs=D.coch.filter(c=>!_esOtro(c)),otros=D.coch.filter(_esOtro);
   return `${avisoHtml}<div class="coch-grid">${regs.map(cochCardHtml).join("")}</div>${cochOtrosHtml(otros)}`;
 }
 // (Tanda 282) "Otros": grupos especiales y bonificados, al final del listado. Solo espacio y nombre; el detalle se ve al tocar el nombre.
 window.cochOtroTog=id=>{UI.cochOtroOpen=UI.cochOtroOpen||{};UI.cochOtroOpen[id]=!UI.cochOtroOpen[id];render();};
 function cochOtrosHtml(list){
+  // (Tanda 760) Grupos especiales y bonificados: ya no van minimizados; se muestran completos (con su flotante) en una fila debajo de la de los clientes comunes.
   if(!list.length)return"";
   const key=c=>{const e=cochEsps(c)[0]||"zzz";return e;};
   const ord=list.slice().sort((a,b)=>key(a).localeCompare(key(b),"es",{numeric:true})||String(a.nombre||"").localeCompare(String(b.nombre||""),"es"));
-  const abiertos=UI.cochOtroOpen||{};
-  return `<div style="margin-top:26px"><div style="font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Otros <span style="font-weight:400;text-transform:none;letter-spacing:0">(grupos especiales y bonificados)</span></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 18px;align-items:start">${ord.map(c=>{
-      const op=!!abiertos[c.id];
-      const esps=cochEsps(c).map(x=>cochEspChip(x)).join(" ");
-      return `<div style="${op?"grid-column:1/-1;":""}border-bottom:1px solid var(--border);padding:5px 2px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="display:inline-flex;gap:5px;flex-wrap:wrap">${esps||`<span class="cc-chip">Sin espacio</span>`}</span><button class="btn btn-g btn-sm" style="font-weight:700;font-size:13px" onclick="cochOtroTog('${c.id}')" title="Ver los datos">${cnEsc(c.nombre||"")} ${op?"▲":"▼"}</button></div>${op?`<div style="padding:8px 0 10px">${cochCardHtml(c)}</div>`:""}</div>`;}).join("")}</div></div>`;
+  return `<div class="coch-grid coch-grid-otros" style="margin-top:16px">${ord.map(cochCardHtml).join("")}</div>`;
 }
 // (Tanda 660) Vehículo: patente (monoespaciada) + marca/modelo + círculo relleno con el/los color(es) indicados (si se reconocen).
 const COCH_COLS={blanco:"#ffffff",negro:"#1b1b1d",gris:"#8d9399",plata:"#c3c7cc",plateado:"#c3c7cc",silver:"#c3c7cc",grafito:"#3b3f45",plomo:"#6b7076",rojo:"#d62828",azul:"#1f4fd1",marino:"#12306e",celeste:"#6ec3f2",verde:"#2f9e44",amarillo:"#f5c518",naranja:"#f08a1c",marron:"#7a4a24",cafe:"#6b4226",beige:"#d9c7a1",bordo:"#6d1428",vino:"#6d1428",dorado:"#c9a227",violeta:"#7b3fb0",lila:"#b08ad8",rosa:"#f27fae",rosado:"#f27fae",fucsia:"#d6249f",magenta:"#b5179e",champagne:"#e3d3a8",bronce:"#a8743b",turquesa:"#20b2aa",crema:"#f2e8c9",habano:"#a9783a"};
@@ -32643,7 +32724,8 @@ function cochCardHtml(c){
     const ini=(String(c.nombre||"").trim().charAt(0)||"🚗").toUpperCase();
     let hh=0;String(c.id||c.nombre||"").split("").forEach(ch=>{hh=(hh*31+ch.charCodeAt(0))%360;});
     const ava=`background:linear-gradient(135deg,hsl(${hh},52%,36%),hsl(${(hh+28)%360},58%,46%))`;
-    return `<div class="coch-card cc2${prevOpen?" cc-open":""}" style="margin-bottom:0">
+    const bonSiempre=!c.grupo&&cochBonifTl(c,cochYmHoy()); // (Tanda 760) bonificado PARA SIEMPRE (no un mes puntual): flotante gris y sin meses de pago
+    return `<div class="coch-card cc2${prevOpen?" cc-open":""}${bonSiempre?" cc-bonsiempre":""}" style="margin-bottom:0">
     <div class="cc-head">
       <div class="cc-ava" style="${ava}">${cnEsc(ini)}</div>
       <div class="cc-main">
@@ -32670,7 +32752,7 @@ function cochCardHtml(c){
     </div>
     ${c.grupo?"":(()=>{const fal=[!String(c.rva||"").trim()?"N° de reserva":"",!String(c.imp||"").trim()&&!cochBonif(c)?"importe":""].filter(Boolean);return fal.length?`<div class="co-pend" style="margin-top:10px">⏳ Falta cargar: ${fal.join(" e ")}</div>`:"";})()}
     ${(c.notas&&c.notas.length)?c.notas.map(n=>`<div class="cc-note">📝 ${cnEsc(n.txt)}${n.ts?` <span style="white-space:nowrap">· ${cnEsc(cnFmt(n.ts))}</span>`:""}</div>`).join(""):(c.nota?`<div class="cc-note">📝 ${cnEsc(c.nota)}</div>`:"")}
-    ${c.grupo?"":`<div class="cc-cuot" style="margin-top:12px">
+    ${(c.grupo||bonSiempre)?"":`<div class="cc-cuot" style="margin-top:12px">
       <div class="cc-cuot-h"><span>🗓️ Cuotas</span>
         <button class="btn btn-p btn-sm" onclick="openCuotas('${c.id}')">Ver cuotas (historial completo)</button>
       </div>
@@ -39173,7 +39255,7 @@ function coBonifHtml(){
 function modCo(){
   const f=UI.coF,isE=!!UI.editCo;
   return `<div class="ov" onclick="closeMod(event)"><div class="mod" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'&&event.target.tagName==='INPUT'&&event.target.type!=='checkbox'){event.preventDefault();saveCo()}" style="width:min(640px,calc(96vw/var(--fz,1)))">
-    <div class="mh"><h2>${isE?"Editar abonado":"Nuevo abonado"}</h2><button class="btn btn-g btn-sm" onclick="closeMod()"><i class="ti ti-x"></i></button></div>
+    <div class="mh"><h2>${isE?"Editar abonado":"Nuevo cliente"}</h2><button class="btn btn-g btn-sm" onclick="closeMod()"><i class="ti ti-x"></i></button></div>
     <div class="mc">
       <div class="cn-help" style="margin-bottom:8px">Los campos con <span style="color:var(--red)">*</span> son obligatorios.</div>
       ${UI.coErr?`<div class="cn-err" style="margin-bottom:8px">${cnEsc(UI.coErr)}</div>`:""}
@@ -41815,7 +41897,7 @@ function muHorarioMesHtml(soloLectura,datosOverride){
   const ym=francosCalYM();
   const [a,m]=ym.split("-").map(Number);
   // (Tanda 62 / ítem 12) celdasMesCompleto() -- ver comentario junto a esa función.
-  const celdas=celdasMesCompleto(a,m-1);
+  const celdas=celdasMesCompleto(a,m-1,true); // (Tanda 762) la semana de Mucamas empieza el lunes
   // (Tanda 62 / ítem 10) Antes el ancho de cada día escalaba con la cantidad de mucamas
   // (60+personal.length*42) -- un error de origen, porque las mucamas se apilan en filas DENTRO del
   // mismo día (verticalmente), no una al lado de la otra, así que el ancho de una celda no depende de
@@ -41830,7 +41912,7 @@ function muHorarioMesHtml(soloLectura,datosOverride){
     ${(soloLectura||datosOverride)?`<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="fr-pdf" onclick="francosDescargarPDF('mu'${datosOverride?",true":""})">⬇️ Descargar PDF (Mucamas)</button></div>`:""}
     <div style="overflow-x:auto">
     <div class="mu-grid" style="display:grid;grid-template-columns:repeat(7,minmax(${colW}px,1fr));gap:5px;min-width:${7*colW}px">
-      ${["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"].map((l,i)=>`<div class="mu-dow2"><span class="cf2-dl">${l}</span><span class="cf2-ds">${DOW_LBL[i]}</span></div>`).join("")}
+      ${["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"].map((l,i)=>`<div class="mu-dow2"><span class="cf2-dl">${l}</span><span class="cf2-ds">${DOW_LBL_LUN[i]}</span></div>`).join("")}
       ${celdas.map((c,ci)=>{
         const iso=c.iso;
         const esHoy=iso===hoyISO();
@@ -42068,7 +42150,7 @@ function buildFrancosPDF0(area,ym,usarPublicado){
   const mesLblCap=mesLbl.charAt(0).toUpperCase()+mesLbl.slice(1);
   // (Tanda 75 / ítem 1) El PDF de Conserjería arma la semana Lun-Dom (`lunes=true`), igual que la
   // pantalla (ver conserjeriaFrancosMesHtml()) -- Mucamas sigue Dom-Sáb, sin cambios.
-  const celdas=celdasMesCompleto(yy,mm-1,area!=="mu");
+  const celdas=celdasMesCompleto(yy,mm-1,true); // (Tanda 762) Conserjería y Mucamas: semana de lunes a domingo
   const filas=celdas.length/7;
   const pageW=842,pageH=595; // A4 horizontal, en pt
   // (Tanda 470) Estética del modelo adjunto: año chico arriba a la izquierda, mes grande en verde al centro, encabezado verde con los días,
@@ -42144,12 +42226,12 @@ function buildFrancosPDF0(area,ym,usarPublicado){
   // encabezado de los días (banda verde con las 2 esquinas de arriba redondeadas)
   fillRR(gridX,gridY-dowH,gridW,dowH,C_VERDE,{tl:1,tr:1});
   doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(255,255,255);
-  (area==="mu"?["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"]:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"]).forEach((l,i)=>doc.text(l,gridX+i*colW+colW/2,gridY-dowH/2+3.5,{align:"center"}));
+  (["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"]).forEach((l,i)=>doc.text(l,gridX+i*colW+colW/2,gridY-dowH/2+3.5,{align:"center"}));
 
   const drawCellFrame=(c,x,y,conFranco,hh,ii)=>{
     const rowH_=hh||rowH,idx=ii!==undefined?ii:Math.round(((y-gridY)/rowH_))*7+Math.round((x-gridX)/colW),col=idx%7,fila=Math.floor(idx/7);
     const ult=fila===filas-1;
-    const finde=area==="mu"?(col===0||col===6):(col>=5);
+    const finde=col>=5;
     // cuerpo (blanco o gris si es de otro mes); la fecha va en una pastilla en la esquina superior izquierda
     if(c.fueraDeMes)fillRR(x,y,colW,rowH_,C_OUT,{bl:ult&&col===0,br:ult&&col===6});
     // filetes verdes (derecha / abajo); el contorno exterior lo dibuja el marco
@@ -45485,7 +45567,10 @@ function modHist(){
   const fmtHora=t=>new Date(t).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
   const fmtDia=t=>{const d=new Date(t);const s=d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});return s.charAt(0).toUpperCase()+s.slice(1);};
   const roleColor={rec:"#1d7a6b",mu:"#854f0b",mant:"#a32d2d",ger:"#7c3aed",admin:"#0f2744",coord:"#0891b2"};
+  // (Tanda 760) El historial muestra solo cambios efectuados en el sistema: sin ingresos ni egresos (inicios/cierres de sesión, cierres automáticos por inactividad).
+  const _esAcceso=h=>/(cerr[oó]\s+sesi|sesi[oó]n\s+cerrada|inici[oó]\s+sesi|inicio\s+de\s+sesi|cierre\s+de\s+sesi|ingres[oó]\s+al\s+sistema|egres[oó])/i.test(String((h&&h.desc)||""));
   const hist=D.hist||[];
+  const histN=hist.filter(h=>!_esAcceso(h)).length;
   // (Tanda 38, ítem 10) Buscador de cambios por día exacto y/o por rango de hora, combinables entre
   // sí -- estado solo de UI (UI.histBusca*), no se persiste. El índice original de cada entrada
   // dentro de D.hist se conserva en `i` ANTES de filtrar/agrupar, porque restoreToEntry()/
@@ -45494,7 +45579,7 @@ function modHist(){
   const buscaDia=UI.histBuscaDia||"";
   const buscaHD=UI.histBuscaHD||"";
   const buscaHH=UI.histBuscaHH||"";
-  let filtered=hist.map((h,i)=>({h,i}));
+  let filtered=hist.map((h,i)=>({h,i})).filter(({h})=>!_esAcceso(h));
   if(buscaDia){
     filtered=filtered.filter(({h})=>{
       const d=new Date(h.t);
@@ -45532,6 +45617,7 @@ function modHist(){
     };
   }).filter(Boolean);
   if(!isAdminAuth)loginEntries=loginEntries.filter(le=>le.role==="rec");
+  loginEntries=[]; // (Tanda 760) los inicios/cierres de sesión ya no se muestran en el historial de cambios (siguen registrándose en D.muLogins)
   if(buscaDia){
     loginEntries=loginEntries.filter(le=>{
       const d=new Date(le.t);
@@ -45578,7 +45664,7 @@ function modHist(){
       </div>`;
   };
   return `<div class="ov" onclick="closeMod(event)"><div class="mod" onclick="event.stopPropagation()" style="max-width:560px;background:rgba(255,255,255,.92)">
-    <div class="mh"><div><h2>Historial de cambios</h2><div class="mh-s">${filtered.length} de ${hist.length} registro(s) · últimos primero</div></div><button class="btn btn-g btn-sm" onclick="closeMod()"><i class="ti ti-x"></i></button></div>
+    <div class="mh"><div><h2>Historial de cambios</h2><div class="mh-s">${filtered.length} de ${histN} registro(s) · últimos primero</div></div><button class="btn btn-g btn-sm" onclick="closeMod()"><i class="ti ti-x"></i></button></div>
     <div class="mc" style="max-height:calc(65vh/var(--fz,1));overflow-y:auto">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;background:var(--sand);border:1px solid var(--sand3);border-radius:var(--r);padding:8px 10px;margin-bottom:10px">
         <div><span class="fl" style="margin-bottom:3px">Día</span><input class="fc" type="date" style="padding:5px 8px;font-size:11px" value="${buscaDia}" onchange="UI.histBuscaDia=this.value;render()"></div>
@@ -45589,7 +45675,7 @@ function modHist(){
       ${grupos.length?grupos.map(g=>`<div style="margin-bottom:6px">
         <div style="font-size:10px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;background:var(--sand);border-radius:6px;padding:4px 8px;margin-bottom:2px">${g.dia}</div>
         ${g.items.map(row).join("")}
-      </div>`).join(""):`<div style="text-align:center;color:#5e6b7e;padding:30px;font-size:12px">${(hist.length||loginEntries.length)?"Ningún cambio coincide con la búsqueda":"Sin cambios registrados aún"}</div>`}
+      </div>`).join(""):`<div style="text-align:center;color:#5e6b7e;padding:30px;font-size:12px">${histN?"Ningún cambio coincide con la búsqueda":"Sin cambios registrados aún"}</div>`}
     </div>
   </div></div>`;
 }
@@ -47473,8 +47559,8 @@ window.saveCuota=(id,ym,field,val)=>{
     cuotas[ym]={...(cuotas[ym]||{}),[field]:val};
     if(field==="imp"){if(_ajuste)cuotas[ym].impAj={de:_ajuste.de,por:RNAME||"",ts:Date.now()};else delete cuotas[ym].impAj;}
     // (Tanda 276) Al marcar el mes como pagado se completa el importe (el vigente para ese mes) y la fecha de pago (hoy) si estaban vacíos.
-    if(field==="pagado"&&val===false){delete cuotas[ym].fechaPago;delete cuotas[ym].pagadoTs;}
-    if(field==="pagado"&&val===true&&!q0.pagado)cuotas[ym].pagadoTs=Date.now();
+    if(field==="pagado"&&val===false){delete cuotas[ym].fechaPago;delete cuotas[ym].pagadoTs;delete cuotas[ym].pagadoPor;}
+    if(field==="pagado"&&val===true&&!q0.pagado){cuotas[ym].pagadoTs=Date.now();cuotas[ym].pagadoPor=cochPagoQuien();}
     if(field==="fc"&&val===true&&!cuotas[ym].fcFecha)cuotas[ym].fcFecha=hoyISO();
     if(field==="fc"&&val===true&&!q0.fc)cuotas[ym].fcTs=Date.now();
     if(field==="fc"&&val===false){delete cuotas[ym].fcFecha;delete cuotas[ym].fcTs;}
@@ -53173,7 +53259,7 @@ window.agNotify=(title,opts)=>{
 window.pwaNotifPedir=async()=>{try{await Notification.requestPermission();}catch(e){}render();};
 // (Tanda 448) Número de versión visible en Mi cuenta, para comprobar que el sitio publicado tiene la última.
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-numonly")==="1"){const v=t.value.replace(/\D/g,"");if(v!==t.value)t.value=v;}},true);
-const APP_BUILD="v759";
+const APP_BUILD="v763";
 setTimeout(()=>{try{accPruneNow();}catch(e){}},8000); // (Tanda 558) borra del historial de accesos lo que pasó de 30 días
 function pwaCuentaHtml(){
   const inst=pwaStandalone();
