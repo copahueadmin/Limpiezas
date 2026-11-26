@@ -5104,6 +5104,25 @@ body.dark .sel-screen:not(.sel-screen-adm) .sel-cards .sel-card:not(.on) h3{colo
 body:not(.dark) .sel-bg .sel-c{opacity:.56!important}
 body:not(.dark) .sel-bg .sel-c::after{background:radial-gradient(70% 38% at 50% 2%,#e8e3d2,rgba(232,227,210,0) 100%),linear-gradient(180deg,#d6d0bd 0%,#c0b9a4 55%,#aea791 100%)}
 body:not(.dark) .sel-bg .sel-c::before{background:rgba(40,28,6,.5)}
+/* (Tanda 750) «Hay varios días sin francos»: a la derecha de «¿Algún franco pertenece a otro mes?», misma tipografía/tamaño; el detalle aparece al pasar el cursor (o al tocarlo en pantallas táctiles) */
+.fr-bar .fsf-pill{display:inline-flex;position:relative;margin:0!important;align-self:center}
+.fr-bar .fsf-pill .fsf-b2{background:#fff1f0;border-color:#fca5a5;color:#991b1b;box-shadow:0 2px 6px rgba(153,27,27,.12);gap:8px;display:inline-flex;align-items:center}
+.fr-bar .fsf-pill .fsf-b2:hover,.fr-bar .fsf-pill:focus-within .fsf-b2{background:#ffe4e1;box-shadow:0 5px 12px rgba(153,27,27,.2)}
+.fr-bar .fsf-pill .fsf-d{display:none;position:absolute;right:0;left:auto;top:calc(100% + 8px);z-index:80;width:max-content;max-width:min(460px,90vw);margin:0!important}
+.fr-bar .fsf-pill:hover .fsf-d,.fr-bar .fsf-pill:focus-within .fsf-d{display:block}
+.fr-bar .fsf-pill::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
+@media (max-width:700px){.fr-bar .fsf-pill .fsf-d{left:0;right:auto}}
+body.dark .fr-bar .fsf-pill .fsf-b2{background:#3a1a1a;border-color:#7f2a2a;color:#fecaca}
+/* (Tanda 750) «Últ. publicación»: mismo formato de botón que «¿Algún franco pertenece a otro mes?»; con «Publicar» visible el dato va dentro del propio botón, abajo (el botón se ensancha lo necesario) */
+.fr-otro.fr-pinfo{cursor:default;pointer-events:auto;box-sizing:border-box;height:36px;min-width:112px;padding:0 20px!important;font-size:13px!important;font-weight:700!important;display:inline-flex;align-items:center;justify-content:center;transform:none!important}
+.fr-otro.fr-pinfo:hover{background:#e6f6f0;transform:none!important;box-shadow:0 2px 6px rgba(29,122,107,.15)}
+body.dark .fr-otro.fr-pinfo:hover{background:#1f3a33}
+.fr-otro.fr-pinfo.no{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.fr-otro.fr-pinfo.no:hover{background:#fef3c7}
+.fr-pub{flex-direction:column!important;gap:1px;min-width:190px!important;line-height:1.05;padding:0 22px!important}
+.fr-pub .fr-pub-t{font-size:13px;font-weight:800;line-height:1.05}
+.fr-pub .fr-pub-s{font-size:9.5px;font-weight:600;opacity:.88;letter-spacing:.2px;line-height:1.05}
+.fr-bar:has(.fr-slot.p){margin-bottom:8px!important}
 </style>
 <style id="selOrb2"></style>
 </head>
@@ -17475,6 +17494,7 @@ function _renderOverlays(){
   // "🏖️ Vacaciones" de cada vista -- se agrega acá, igual que photoViewModal/notasModal arriba, en vez
   // de duplicar el dispatch adentro de cada función rXxx().
   if(UI.mod==="vacaciones"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modVacaciones());}
+  if(UI.mod==="frGuard"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modFrGuard());} // (Tanda 752)
   // (Tanda 473) Edición de un espacio del plano / de una habitación desde cualquier área (Gerencia, Administración, Coordinación, Recepción)
   if(UI.mod==="plEdit"){const _appEl=document.getElementById("app");if(_appEl&&!_appEl.querySelector('[data-ov="plEdit"]'))_appEl.insertAdjacentHTML("beforeend",modPlEdit());}
   if(UI.mod==="editRD"){const _appEl=document.getElementById("app");if(_appEl&&!_appEl.querySelector('[data-ov="editRD"]'))_appEl.insertAdjacentHTML("beforeend",modEditRD());}
@@ -22707,6 +22727,11 @@ window.addEventListener("resize",()=>{
   clearTimeout(_selFitTimer);
   _selFitTimer=setTimeout(()=>{ if(document.querySelector(".sel-screen"))fitSelScreenMobile(); },200);
 });
+(function(){ /* (Tanda 752) el aviso de francos sin publicar también corta la navegación del sidebar y el cierre de sesión */
+  const nav0=window.areaNavGo,ex0=window.exitRole;
+  if(typeof nav0==="function")window.areaNavGo=function(r,k){const a=arguments;if(frGuardActivo()&&!(UI.areaSec&&UI.areaSec[r]===k&&k==="personal")){frGuard(()=>nav0.apply(null,a));return;}return nav0.apply(null,a);};
+  if(typeof ex0==="function")window.exitRole=function(){const a=arguments;if(frGuardActivo()){frGuard(()=>ex0.apply(null,a));return;}return ex0.apply(null,a);};
+})();
 window.adminClose=()=>{UI.adminMode=null;UI.admErr='';sessionStorage.removeItem('ch_admin_auth');try{if(/^\/admin\/?$/i.test(location.pathname))history.replaceState(null,'','/');}catch(e){}render();};
 // (Tanda 721) Acceso a Administración: página propia en www.hotelcopahue.site/admin (netlify.toml / _redirects la sirven con el mismo index.html). Muestra directamente la ventana de usuario y clave.
 window.adminPathCheck=function(){
@@ -40731,9 +40756,18 @@ function frPubChipHtml(area){
   const fecha=pub?new Date(pub.ts).toLocaleString("es-AR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
   const quien=pub&&pub.by?" · "+String(pub.by).replace(/</g,"&lt;").replace(/"/g,"&quot;"):"";
   const dm=pub?(()=>{const d=new Date(pub.ts);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");})():"";
-  if(!pub)return `<span class="fr-chip no" title="Todavía no se publicó este calendario.${area==="cons"?" Recepción no ve estos francos hasta que publiques.":""}">Sin publicar</span>`;
-  if(pend)return `<span class="fr-chip no" title="Última publicación: ${fecha}${quien}.${area==="cons"?" Recepción sigue viendo la versión publicada anterior.":""}">Últ. publicación: ${dm}</span>`;
-  return `<span class="fr-chip ok" title="Publicado ${fecha}${quien}">Últ. publicación: ${dm}</span>`;
+  /* (Tanda 750) Mismo formato de botón que «¿Algún franco pertenece a otro mes?» (clase fr-otro). Con «Publicar» visible, el dato va DENTRO de ese botón (ver francosPubBtnHtml). */
+  if(!pub)return `<span class="fr-otro fr-pinfo no" title="Todavía no se publicó este calendario.${area==="cons"?" Recepción no ve estos francos hasta que publiques.":""}">Sin publicar</span>`;
+  return `<span class="fr-otro fr-pinfo ok" title="Publicado ${fecha}${quien}">Últ. publicación: ${dm}</span>`;
+}
+function francosPubBtnHtml(area){
+  const pub=francosPublicadoInfo(area);
+  const fecha=pub?new Date(pub.ts).toLocaleString("es-AR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  const quien=pub&&pub.by?" · "+String(pub.by).replace(/</g,"&lt;").replace(/"/g,"&quot;"):"";
+  const dm=pub?(()=>{const d=new Date(pub.ts);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");})():"";
+  const sub=pub?"Últ. publicación: "+dm:"Sin publicar";
+  const tip=pub?"Última publicación: "+fecha+quien+"."+(area==="cons"?" Recepción sigue viendo la versión publicada anterior.":""):"Todavía no se publicó este calendario."+(area==="cons"?" Recepción no ve estos francos hasta que publiques.":"");
+  return `<button class="fr-pub" onclick="francosPublicarAsk('${area}')" title="${tip}"><span class="fr-pub-t">Publicar</span><small class="fr-pub-s">${sub}</small></button>`;
 }
 function ferOrbHtml(ym){
   const L=feriadosAnio(ym.slice(0,4)).filter(x=>x.f.startsWith(ym));
@@ -40763,7 +40797,7 @@ function francosBarraHtml(tab){
   const lbl=new Date(a,m-1,1).toLocaleDateString("es-AR",{month:"long",year:"numeric"});
   const conMes=area!=="mant";
   const mesModo=!!UI.cfMesModo;
-  const pubBtn=pend?`<button class="fr-pub" onclick="francosPublicarAsk('${area}')">Publicar</button>`:"";
+  const pubBtn=pend?francosPubBtnHtml(area):"";
   const descBtn=conMes?`<button class="fr-otro fr-desc" onclick="francosDescargarPDF('${area}')" title="Descargar el calendario en PDF (${area==="cons"?"Recepción":"Mucamas"})">Descargar</button>`:"";
   return `<div class="fr-bar">
     ${conMes?`<div class="fr-nav"><button class="btn btn-g btn-sm" onclick="francosCalMesMover(-1)"><i class="ti ti-chevron-left"></i></button><b>${lbl.charAt(0).toUpperCase()+lbl.slice(1)}</b><button class="btn btn-g btn-sm" onclick="francosCalMesMover(1)"><i class="ti ti-chevron-right"></i></button></div>`:""}
@@ -40774,8 +40808,9 @@ function francosBarraHtml(tab){
       <small title="Guardado automático: los cambios se guardan solos">✓ Auto</small>
     </div>
     ${(conMes&&area==="cons")?`<button class="fr-otro${mesModo?" on":""}" onclick="cfMesModoToggle()">${mesModo?"Listo":"¿Algún franco pertenece a otro mes?"}</button>`:""}
+    ${(conMes&&area==="cons"&&!mesModo)?frSinFrancoBannerHtml():""}
     <div class="fr-right">
-      ${descBtn}<div class="fr-slot${pend?" p":""}">${pubBtn}${frPubChipHtml(area)}</div>
+      ${descBtn}<div class="fr-slot${pend?" p":""}">${pubBtn}${pend?"":frPubChipHtml(area)}</div>
     </div>
   </div>`;
 }
@@ -41461,7 +41496,7 @@ function conserjeriaFrancosMesHtml(soloLectura,datosOverride,filtroPersonaId){
   const mesModo=editable&&!!UI.cfMesModo;
   const mvEnt=mv?(((fuente&&fuente[mv.fecha])||[])[mv.idx]||null):null;
   const mesNomCap=ym2=>{const [yy,mm]=ym2.split("-").map(Number);const n=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][mm-1]||"";return n.charAt(0).toUpperCase()+n.slice(1)+(yy!==a?" "+yy:"");};
-  return `<div class="cf-hintrow">${soloLectura?`<span style="font-size:11px;color:var(--text3)">Tocá un día para ver quién tiene franco y quién lo cubre.</span>`:""}${editable?frSinFrancoBannerHtml():""}</div>
+  return `<div class="cf-hintrow">${soloLectura?`<span style="font-size:11px;color:var(--text3)">Tocá un día para ver quién tiene franco y quién lo cubre.</span>`:""}</div>
     ${editable?"":francosMesNavHtml()}
     ${(filtroPersonaId||editable)?"":`<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="fr-pdf" onclick="francosDescargarPDF('cons'${datosOverride?",true":""})">⬇️ Descargar PDF (Recepción)</button></div>`}
     ${mv&&mvEnt?`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fef3c7;border:1.5px solid #d97706;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px;font-weight:700;color:#7c2d12">↔ Moviendo el franco de ${nombreDe(mvEnt.personId).toUpperCase()}: tocá el día destino (o arrastralo hasta ahí).${UI.cfMoveMsg?`<span style="color:#b91c1c">${UI.cfMoveMsg}</span>`:""}<button class="btn btn-g btn-sm" style="margin-left:auto" onclick="cfMoverCancel()">Cancelar</button></div>`:""}
@@ -41913,7 +41948,7 @@ function buildFrancosPDF0(area,ym,usarPublicado){
     // sola vez para toda la hoja según cuántas mucamas hay, para que ninguna fila quede más apretada
     // que otra.
     const perLineH=Math.max(9,Math.min(22,(rowH-dayNumH-4)/Math.max(personal.length,1)));
-    const fs=Math.max(7,Math.min(14,perLineH*0.72));
+    const fs=Math.max(7,Math.min(11.5,perLineH*0.62)); // (Tanda 752) texto de mucamas más chico (antes tope 14 y 0.72)
     // (Tanda 153) Misma idea que fuenteCons más abajo: si usarPublicado, los horarios explícitos salen
     // de la FOTO publicada (D.francosPublicado.mu.data) en vez de D.muHorarioFechas en vivo.
     const fechasOverrideMu=usarPublicado?((D.francosPublicado&&D.francosPublicado.mu&&D.francosPublicado.mu.data)||{}):undefined;
@@ -41962,7 +41997,7 @@ function buildFrancosPDF0(area,ym,usarPublicado){
     // (Tanda 470) El nombre de quien tiene franco lleva SIEMPRE el mismo tamaño en todas las celdas del mes (NAME0). Lo que se adapta es el alto de cada
     // fila (las filas con más texto crecen y las demás se acomodan) y los comentarios están limitados (FR_NOTA_MAX). Solo si un mes extremo no entrara
     // ni así, se achica el tamaño de TODOS los nombres por igual.
-    const NAME0=21,LH=8.2,PADB=6,maxW=colW-10;
+    const NAME0=17.5,LH=8.2,PADB=6,maxW=colW-10; // (Tanda 752) nombre más chico (antes 21; «cubre» y demás detalles lo siguen en proporción)
     const wTxt=(t,fo,st,fs)=>{doc.setFont(fo,st);doc.setFontSize(fs);return doc.getTextWidth(t);};
     const mkc=(c,nl)=>{
       const entradas=(fuenteCons&&fuenteCons[c.iso])||[];
@@ -42078,6 +42113,32 @@ function francosHayCambiosSinPublicar(area){
   const pub=francosPublicadoInfo(area);
   if(!pub)return true;
   try{return JSON.stringify(francosFuenteViva(area)||{})!==JSON.stringify(pub.data||{});}catch(e){return true;}
+}
+// (Tanda 752) Aviso «Francos sin publicar»: al salir de Francos (Volver, cambiar de solapa, otra sección del sidebar, cerrar sesión) con cambios sin publicar,
+// sale un aviso («Se guardarán pero no estarán vigentes») con el botón «Desestimar» (abajo a la derecha) que deja continuar; tocar afuera del aviso hace lo mismo.
+function frPendReal(area){
+  const live=francosFuenteViva(area)||{};
+  if(!francosPublicadoInfo(area))return Object.keys(live).length>0; // nunca publicado: solo si ya hay algo cargado
+  return francosHayCambiosSinPublicar(area);
+}
+function frGuardActivo(areas){
+  try{
+    if(!(ROLE==="coord"||ROLE==="admin"))return false;
+    if(!(UI.areaSec&&UI.areaSec[ROLE]==="personal"&&UI.persSub==="francos"))return false;
+    return (areas||["cons","mu","mant"]).some(a=>frPendReal(a));
+  }catch(e){return false;}
+}
+window.frGuard=(fn,areas)=>{
+  if(frGuardActivo(areas)){UI.frGuardFn=fn;UI.mod="frGuard";render();return;}
+  fn();
+};
+window.frGuardOk=()=>{const fn=UI.frGuardFn;UI.frGuardFn=null;UI.mod=null;if(typeof fn==="function")fn();else render();};
+window.frTabGo=(t)=>{const cur=(UI.francosTab&&UI.francosTab!=="cal")?UI.francosTab:"cons";if(t===cur){render();return;}frGuard(()=>{UI.francosTab=t;render();},[cur]);};
+function modFrGuard(){
+  return `<div class="ov" onclick="frGuardOk()"><div class="mod" onclick="event.stopPropagation()" style="max-width:420px">
+    <div class="mh"><div><h2>⚠️ Francos sin publicar</h2><div class="mh-s">Se guardarán pero no estarán vigentes</div></div></div>
+    <div class="mc"><div class="mf" style="justify-content:flex-end"><button class="btn btn-sm btn-p" onclick="frGuardOk()">Desestimar</button></div></div>
+  </div></div>`;
 }
 window.francosPublicar=(area)=>{
   const prev=francosPublicadoInfo(area);
@@ -42267,7 +42328,7 @@ function frSinFrancoBannerHtml(){
   al.forEach(x=>{let g=porPersona.find(p=>p.id===x.id);if(!g){g={id:x.id,nombre:x.nombre,tandas:[],max:0};porPersona.push(g);}g.tandas.push(x);g.max=Math.max(g.max,x.dias);});
   porPersona.sort((a,b)=>b.max-a.max);
   const filas=porPersona.map(g=>`<div class="fsf-p"><span class="fsf-n">${cnEsc(g.nombre)}</span><span class="fsf-t">${g.tandas.map(x=>`<span class="fsf-c" title="${x.dias} días seguidos sin franco"><b>${x.dias} días</b> · ${frFechaLbl(x.desde)} al ${frFechaLbl(x.hasta)}</span>`).join("")}</span></div>`).join("");
-  return `<div class="fsf-w"><button type="button" class="fsf-b" onclick="frSinFToggle()" aria-expanded="${open}"><span>⚠️ Hay varios días sin francos</span><span class="fsf-n2">${porPersona.length}</span><span class="fsf-ar">${open?"▴":"▾"}</span></button>${open?`<div class="fsf-d"><div class="fsf-h">${porPersona.length===1?"1 conserje queda":porPersona.length+" conserjes quedan"} ${FR_MAX_SIN_FRANCO} días o más seguidos sin franco:</div>${filas}</div>`:""}</div>`;
+  return `<div class="fsf-w fsf-pill"><button type="button" class="fr-otro fsf-b2" aria-haspopup="true"><span>⚠️ Hay varios días sin francos</span><span class="fsf-n2">${porPersona.length}</span></button><div class="fsf-d"><div class="fsf-h">${porPersona.length===1?"1 conserje queda":porPersona.length+" conserjes quedan"} ${FR_MAX_SIN_FRANCO} días o más seguidos sin franco:</div>${filas}</div></div>`;
 }
 function francosPublicarBtnHtml(area){
   const pub=francosPublicadoInfo(area);
@@ -42428,7 +42489,7 @@ window.persGo=(k)=>{
   render();
   try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){}
 };
-window.persBack=()=>{UI.persSub=null;render();};
+window.persBack=()=>{frGuard(()=>{UI.persSub=null;render();});};
 function persLandingBodyHtml(kind,cards,topRow){
   const nPend=(()=>{try{return fpPend().length;}catch(e){return 0;}})();
   const items=[
@@ -42480,16 +42541,16 @@ function personalFrancosSectionHtml(){
   // Gerencia para este mismo par de botones (ver rGer()) -- y se sacan de adentro de Francos para no
   // duplicarlos.
   const francosCard=()=>`<div class="card" style="margin-bottom:20px">
-      ${UI.persSub==="francos"?"":`<div style="display:flex;align-items:center;justify-content:space-between;${francosOpen?"margin-bottom:12px":""};cursor:pointer" onclick="UI.francosOpen=${francosOpen?"false":"true"};render()">
+      ${`<div style="display:flex;align-items:center;justify-content:space-between;${francosOpen?"margin-bottom:12px":""};cursor:pointer" onclick="UI.francosOpen=${francosOpen?"false":"true"};render()">
         <h3 style="margin:0">🗓️ Francos${fpPend().length?` <span class="pp-badge" title="Solicitudes de día libre pendientes">${fpPend().length}</span>`:""}</h3>
         <span style="pointer-events:none;font-size:15px;color:var(--text3)">${francosOpen?"▴":"▾"}</span>
       </div>`}
       ${francosOpen?`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <div class="ftabs" style="margin-bottom:0">
-            <div class="ft ${tab==="cons"?"on":""}" onclick="UI.francosTab='cons';render()">Conserjería${fpPend("cons").length?` <span class="pp-badge" style="margin-left:4px">${fpPend("cons").length}</span>`:""}</div>
-            <div class="ft ${tab==="mu"?"on":""}" onclick="UI.francosTab='mu';render()">Mucamas${fpPend("mu").length?` <span class="pp-badge" style="margin-left:4px">${fpPend("mu").length}</span>`:""}</div>
-            <div class="ft ${tab==="mant"?"on":""}" onclick="UI.francosTab='mant';render()">Mantenimiento${fpPend("mant").length?` <span class="pp-badge" style="margin-left:4px">${fpPend("mant").length}</span>`:""}</div>
+            <div class="ft ${tab==="cons"?"on":""}" onclick="frTabGo('cons')">Conserjería${fpPend("cons").length?` <span class="pp-badge" style="margin-left:4px">${fpPend("cons").length}</span>`:""}</div>
+            <div class="ft ${tab==="mu"?"on":""}" onclick="frTabGo('mu')">Mucamas${fpPend("mu").length?` <span class="pp-badge" style="margin-left:4px">${fpPend("mu").length}</span>`:""}</div>
+            <div class="ft ${tab==="mant"?"on":""}" onclick="frTabGo('mant')">Mantenimiento${fpPend("mant").length?` <span class="pp-badge" style="margin-left:4px">${fpPend("mant").length}</span>`:""}</div>
           </div>
         </div>
       </div>
@@ -42581,9 +42642,9 @@ function francosSoloLecturaHtml(){
     ${francosOpen?`<div style="font-size:11px;color:var(--text3);margin-bottom:10px">🔒 Modo solo lectura -- para cargar o modificar francos/horarios, contactá a Coordinación o Administración.</div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
       <div class="ftabs" style="margin-bottom:0">
-        <div class="ft ${tab==="cons"?"on":""}" onclick="UI.francosTab='cons';render()">Conserjería</div>
-        <div class="ft ${tab==="mu"?"on":""}" onclick="UI.francosTab='mu';render()">Mucamas</div>
-        <div class="ft ${tab==="mant"?"on":""}" onclick="UI.francosTab='mant';render()">Mantenimiento</div>
+        <div class="ft ${tab==="cons"?"on":""}" onclick="frTabGo('cons')">Conserjería</div>
+        <div class="ft ${tab==="mu"?"on":""}" onclick="frTabGo('mu')">Mucamas</div>
+        <div class="ft ${tab==="mant"?"on":""}" onclick="frTabGo('mant')">Mantenimiento</div>
       </div>
       <button class="fr-fer-btn${UI.feriadosOpen?" on":""}" onclick="UI.feriadosOpen=${UI.feriadosOpen?"false":"true"};render()">🎌 Feriados nacionales y fechas especiales</button>
     </div>
@@ -52865,7 +52926,7 @@ window.agNotify=(title,opts)=>{
 window.pwaNotifPedir=async()=>{try{await Notification.requestPermission();}catch(e){}render();};
 // (Tanda 448) Número de versión visible en Mi cuenta, para comprobar que el sitio publicado tiene la última.
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-numonly")==="1"){const v=t.value.replace(/\D/g,"");if(v!==t.value)t.value=v;}},true);
-const APP_BUILD="v749";
+const APP_BUILD="v752";
 setTimeout(()=>{try{accPruneNow();}catch(e){}},8000); // (Tanda 558) borra del historial de accesos lo que pasó de 30 días
 function pwaCuentaHtml(){
   const inst=pwaStandalone();
