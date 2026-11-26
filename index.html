@@ -5263,6 +5263,23 @@ body.dark .coch-newic{background:linear-gradient(135deg,#27b59d,#1b7f6e)}
 .coch-card.cc2.cc-bonsiempre .cc-ava{filter:grayscale(1);opacity:.85}
 body.dark .coch-card.cc2.cc-bonsiempre{background:#2a2d30!important;border-color:#3a3e42!important;filter:grayscale(.9)}
 </style>
+<style id="muFit764">
+/* (Tanda 764) Francos de mucamas: renglones más finos; el alto (--mur) lo ajusta muFit() para que el mes entero entre en la ventana */
+@media (min-width:601px){
+  .mu-grid .mu-cell .mu-rows input.fc{height:var(--mur,30px)!important;min-height:var(--mur,30px)!important;font-size:clamp(10px,calc(var(--mur,30px)*.46),14px)!important;padding-top:0!important;padding-bottom:0!important;line-height:1!important}
+  .mu-grid .mu-cell .mu-ini{height:var(--mur,30px)!important;line-height:var(--mur,30px)!important;font-size:clamp(12px,calc(var(--mur,30px)*.7),22px)!important}
+  .mu-grid .mu-cell .mu-ini2{font-size:clamp(10px,calc(var(--mur,30px)*.5),16px)!important}
+  .mu-grid .mu-cell .mu-rows{gap:2px!important}
+  .mu-grid .mu-cell .mu-band2{font-size:clamp(11px,calc(var(--mur,30px)*.55),15px)!important}
+  .mu-grid .mu-cell{padding:3px!important}
+  .mu-grid .mu-cell .mu-rows input.fc{font-size:clamp(9px,calc(var(--mur,30px)*.46),14px)!important}
+}
+@container (min-width:100px) and (max-width:159px){
+  .mu-cell .mu-band2{position:absolute!important;left:0;top:0;bottom:0;margin:0!important;width:24px;border-radius:6px 0 0 6px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px!important;padding:0!important}
+  .mu-cell .mu-dnm{display:none!important}
+  .mu-cell .mu-rows{margin-left:26px}
+}
+</style>
 <style id="selOrb2"></style>
 </head>
 <body>
@@ -15951,7 +15968,7 @@ function cochBonifApply(id,ym,on,perm){
 // La solicitud vive en el cliente (c.bonifReq={id,ym,perm,ts,by,estado:'pend'|'ok'|'no',resBy,resTs,visto}), así se sincroniza sola.
 // Al aprobarse: se activa la bonificación y, si había importe, pasa a $0 (el anterior queda en c.impPrev y se restaura al desactivarla)
 // y el campo "Importe mensual" queda bloqueado mientras esté bonificado.
-function cochCanApprove(){return ROLE==="admin"||ROLE==="coord";}
+function cochCanApprove(){return ROLE==="admin"||ROLE==="coord"||sessionStorage.getItem("ch_admin_auth")==="1";} // (Tanda 764) también el administrador que entra por el acceso de Admin desde Recepción
 function cochImpLocked(c){return !!c&&cochBonifTl(c,cochYmHoy());}
 function cochBonifSyncImp(id){
   const cur=cochYmHoy();
@@ -17648,6 +17665,7 @@ function _renderOverlays(){
     }catch(e){}
   }
   try{cfFitCov();}catch(e){} // (Tanda 754)
+  try{muFit();}catch(e){} // (Tanda 764)
   try{frTabSlide();}catch(e){}
   if(UI.mod==="frGuard"){const _appEl=document.getElementById("app");if(_appEl)_appEl.insertAdjacentHTML("beforeend",modFrGuard());} // (Tanda 752)
   // (Tanda 473) Edición de un espacio del plano / de una habitación desde cualquier área (Gerencia, Administración, Coordinación, Recepción)
@@ -29577,11 +29595,100 @@ window.cochPagoPreview=(id,ym)=>{
   const {base64,filename}=buildCochPagoPDF(c,ym);
   pdfPrevOpen({title:"Comprobante de pago — "+cochMesLargo(ym),b64:base64,filename,print:true});
 };
+// (Tanda 768) Desde el flotante «Mes pagado» se puede marcar también «Facturado»: toma la MISMA fecha que el pago.
+function cochPagoPt(q){
+  const c=(D.coch||[]).find(x=>x.id===q.id);const cq=c&&c.cuotas&&c.cuotas[q.ym];if(!cq)return null;
+  return (cq.split&&Array.isArray(cq.parts)&&q.i!==undefined&&cq.parts[q.i])?cq.parts[q.i]:cq;
+}
+function cochPagoFcHtml(q){
+  const pt=cochPagoPt(q);if(!pt)return"";
+  if(pt.fc){
+    const m=String(pt.fcFecha||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return `<div class="cpq-fc on" style="font-size:13px;margin:-4px 0 12px;font-weight:700;color:var(--green,#1f9d6b)">✔ Facturado${m?" · "+m[3]+"/"+m[2]:""}</div>`;
+  }
+  return `<label class="cpq-fc" style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:-4px 0 12px;cursor:pointer"><input type="checkbox" onchange="cochPagoFcSet(this.checked)" style="width:18px;height:18px"> Se facturó <span style="font-weight:400;opacity:.65;font-size:12px">(con la misma fecha del pago)</span></label>`;
+}
+window.cochPagoFcSet=on=>{
+  const q=UI.cochPagoQ;if(!q||!on)return;
+  const pt0=cochPagoPt(q);if(!pt0||pt0.fc)return;
+  const c0=(D.coch||[]).find(x=>x.id===q.id);
+  const split=!!(c0&&c0.cuotas&&c0.cuotas[q.ym]&&c0.cuotas[q.ym].split&&Array.isArray(c0.cuotas[q.ym].parts)&&q.i!==undefined);
+  if(split)saveCuotaPart(q.id,q.ym,q.i,"fc",true);else saveCuota(q.id,q.ym,"fc",true);
+  // La fecha de facturación = la fecha de pago (el guardado de arriba usa «hoy» por defecto).
+  const pt=cochPagoPt(q);if(!pt||!pt.fc||!pt.fechaPago||pt.fcFecha===pt.fechaPago)return;
+  D.coch=D.coch.map(c=>{
+    if(c.id!==q.id)return c;
+    const cu={...(c.cuotas||{})};let qq={...(cu[q.ym]||{})};
+    if(split&&Array.isArray(qq.parts)){qq=cochSplitAgg({...qq,parts:qq.parts.map((x,k)=>k===q.i?{...x,fcFecha:x.fechaPago||x.fcFecha}:x)});}
+    else qq.fcFecha=qq.fechaPago||qq.fcFecha;
+    cu[q.ym]=qq;return {...c,cuotas:cu};
+  });
+  lsS(K.coch,D.coch);render();
+};
+// (Tanda 768) CARGA ÚNICA de la planilla «Control - Cochera Mensual» (jun. 2025 – nov. 2026) para 3 clientes mensuales.
+// Solo se aplica a un cliente cuyo apellido y nombre coincidan con la planilla (sin importar mayúsculas, tildes ni orden), y solo a los meses
+// que NO tienen ya un pago/facturación cargados (nunca pisa nada). Una vez aplicada, el cliente queda marcado (planImp768) y no se vuelve a tocar.
+const COCH_PLAN768=[{"n":"Morales Manuel","m":[["2025-06",140000,"Giuliano","2025-07-04",1],["2025-07",140000,"Giuliano","2025-07-04",1],["2025-08",140000,"Milagros","2025-08-01",1],["2025-09",170000,"Lara","2025-09-03",1],["2025-10",170000,"Giuliano","2025-10-10",1],["2025-11",170000,"Milagros","2025-11-08",1],["2025-12",170000,"Lara","2025-12-11",1],["2026-01",190000,"Giuli","2026-01-02",1],["2026-03",190000,"Giuli","2026-03-05",1],["2026-04",190000,"Giuli","2026-04-06",1],["2026-05",210000,"Fran","2026-05-06",1],["2026-06",210000,"Fran","2026-06-09",1],["2026-07",210000,"Fran","2026-07-08",1],["2026-08",230000,"Flor","2026-08-05",1],["2026-09",230000,"Fran","2026-09-05",1],["2026-10",230000,"Mica","2026-10-11",1],["2026-11",260000,"Cami","2026-11-08",1]]},{"n":"Valente José María","m":[["2025-06",45000,"Giuliano","2025-06-03",1],["2025-07",45000,"Giuliano","2025-07-03",1],["2025-08",45000,"Giuliano","2025-08-02",1],["2025-09",45000,"Milagros","2025-09-03",1],["2025-10",45000,"Giuliano","2025-10-02",1],["2025-11",45000,"Giuliano","2025-11-03",1],["2025-12",45000,"Giuli","2025-12-02",1],["2026-01",45000,"Diego","2026-01-05",0],["2026-02",45000,"Lara","2026-02-05",1],["2026-03",45000,"Giuliano","2026-03-03",1],["2026-04",45000,"Giuli","2026-03-27",1],["2026-05",45000,"Fran","2026-04-21",1],["2026-06",45000,"Flori","2026-06-05",1],["2026-07",45000,"Fran","2026-06-24",1],["2026-08",45000,"Fran","2026-08-04",1],["2026-09",45000,"Mica","2026-09-16",1],["2026-10",45000,"Fran","2026-10-02",1],["2026-11",45000,"Cami","2026-11-02",1]]},{"n":"Marengo José","m":[["2025-06",70000,"Lara","2025-06-17",1],["2025-07",70000,"Giuliano","2025-07-03",1],["2025-08",70000,"Milagros","2025-08-05",1],["2025-09",85000,"Lara","2025-09-02",1],["2025-10",85000,"Milagros","2025-10-01",1],["2025-11",185000,"Giuliano","2025-11-17",1],["2025-12",0,"Giuliano","2025-11-17",1],["2026-01",80000,"Diego","2026-01-05",0],["2026-02",95000,"Diego","2026-01-28",0],["2026-03",95000,"Diego","2026-03-11",1],["2026-04",95000,"Diego","2026-04-07",1],["2026-05",105000,"Diego","2026-05-04",1],["2026-06",105000,"Ivan","2026-06-08",1],["2026-07",105000,"Fran","2026-07-01",1],["2026-08",105000,"Fran","2026-08-06",1],["2026-09",115000,"Diego","2026-08-31",1],["2026-10",115000,"Fran","2026-10-06",1],["2026-11",130000,"Fran","2026-11-04",1]]}];
+function cochNormNom(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).sort().join(" ");}
+function cochPlanClaves(c){const a=[];if(c.nom||c.ape)a.push(cochNormNom((c.ape||"")+" "+(c.nom||"")));if(c.nombre)a.push(cochNormNom(c.nombre));return a;}
+function cochPlanPend(){
+  const usados={};
+  return (D.coch||[]).some(c=>{
+    if(c.planImp768||c.grupo)return false;
+    const cl=cochPlanClaves(c);
+    const r=COCH_PLAN768.find(x=>cl.includes(cochNormNom(x.n))&&!usados[x.n]);
+    if(r){usados[r.n]=1;return true;}return false;
+  });
+}
+function cochImportarPlanillaRun(){
+  const usados={};const logs=[];
+  (D.coch||[]).forEach(c=>{if(c.planImp768){COCH_PLAN768.forEach(x=>{if(cochPlanClaves(c).includes(cochNormNom(x.n)))usados[x.n]=1;});}});
+  D.coch=(D.coch||[]).map(c=>{
+    if(c.planImp768||c.grupo)return c;
+    const cl=cochPlanClaves(c);
+    const r=COCH_PLAN768.find(x=>cl.includes(cochNormNom(x.n))&&!usados[x.n]);
+    if(!r)return c;
+    usados[r.n]=1;
+    const cuotas={...(c.cuotas||{})};let n=0,salt=0;
+    r.m.forEach(([ym,imp,rec,fp,fc])=>{
+      const q0=cuotas[ym]||{};
+      if(q0.pagado||q0.fc||q0.fechaPago||q0.split||(Array.isArray(q0.parts)&&q0.parts.length)){salt++;return;}
+      try{if(cochBonif(c,ym)){salt++;return;}}catch(e){}
+      const ts=Date.parse(fp+"T12:00:00")||Date.now();
+      const q={...q0,pagado:true,fechaPago:fp,pagadoTs:ts,pagadoPor:rec};
+      if(q.imp===undefined||q.imp==="")q.imp=String(imp);
+      if(fc){q.fc=true;q.fcFecha=fp;q.fcTs=ts;}
+      cuotas[ym]=q;n++;
+    });
+    logs.push("Cochera "+(c.nombre||r.n)+": carga de la planilla de control: "+n+" mes(es) marcados como pagados"+(salt?" ("+salt+" ya tenían datos y no se tocaron)":""));
+    return {...c,cuotas,planImp768:true};
+  });
+  if(logs.length){lsS(K.coch,D.coch);logs.forEach(l=>{try{logChange(l);}catch(e){}});}
+}
+let _cipBusy=0;
+function cochImportarPlanilla(){
+  try{
+    if(window.__PANE||!Array.isArray(D.coch)||!D.coch.length||!cochPlanPend())return;
+    // En línea: primero se trae la versión de la nube (para no subir datos viejos encima de los nuevos) y recién después se aplica.
+    if(fsDB&&!window._cipNubeOk){
+      if(Date.now()-_cipBusy<30000)return;
+      _cipBusy=Date.now();
+      fsDB.collection("estado").doc(K.coch).get({source:"server"}).then(snap=>{
+        if(snap&&snap.exists)applySnapshotData(K.coch,snap.data());
+        window._cipNubeOk=true;
+        if(cochPlanPend()){cochImportarPlanillaRun();try{render();}catch(e){}}
+      }).catch(()=>{});
+      return;
+    }
+    cochImportarPlanillaRun();
+  }catch(e){console.warn("cochImportarPlanilla",e);}
+}
 function cochPagoQHtml(){
   const q=UI.cochPagoQ;if(!q)return"";
   return `<div class="ov" style="z-index:10040" onclick="event.stopPropagation()"><div class="mod" onclick="event.stopPropagation()" style="max-width:400px">
     <div class="mh"><h2>Mes pagado</h2></div>
     <div class="mc"><div style="font-size:14px;margin-bottom:14px">Se marcó como pagado ${cnEsc(cochMesLargo(q.ym))}. ¿Querés imprimir un comprobante de pago?</div>
+    ${cochPagoFcHtml(q)}
     ${cochPagoFechasHtml(q)}
     <div class="mf"><button class="btn btn-sm" onclick="UI.cochPagoQ=null;render()">Ahora no</button><button class="btn btn-p btn-sm" onclick="cochPagoPreview('${q.id}','${q.ym}')">🖨️ Ver comprobante</button></div></div>
     ${cochPagoQuienHtml(q)}
@@ -29607,8 +29714,11 @@ function cochPagoFechasHtml(q){
 window.cochPagoFechaSet=(field,val)=>{
   const q=UI.cochPagoQ;if(!q||!val||!cochPagoQuienAdm())return;
   const c=(D.coch||[]).find(x=>x.id===q.id);const cq=c&&c.cuotas&&c.cuotas[q.ym];
-  if(cq&&cq.split&&Array.isArray(cq.parts)&&q.i!==undefined)saveCuotaPart(q.id,q.ym,q.i,field,val);
-  else saveCuota(q.id,q.ym,field,val);
+  const pt0=cochPagoPt(q)||{};const arrastra=field==="fechaPago"&&pt0.fc&&pt0.fcFecha&&pt0.fcFecha===pt0.fechaPago;
+  const sp=!!(cq&&cq.split&&Array.isArray(cq.parts)&&q.i!==undefined);
+  const sv=(f,v)=>sp?saveCuotaPart(q.id,q.ym,q.i,f,v):saveCuota(q.id,q.ym,f,v);
+  sv(field,val);
+  if(arrastra)sv("fcFecha",val); // (Tanda 768) la facturación seguía la fecha del pago: sigue acompañándola
 };
 function cochPagoQuienHtml(q){
   const nom=cochPagoQuienLeer(q),adm=cochPagoQuienAdm();
@@ -32748,9 +32858,9 @@ function cochCardHtml(c){
     <div class="cc-info">
       ${esps.length?`<div class="cc-grp"><span class="cc-lbl" title="Espacios de cochera">🅿️</span>${esps.map(e=>cochEspChip(e,parkEnUso(e)?"a la espera":"")).join("")}</div>`:""}
       ${vehs.length?`<div class="cc-grp"><span class="cc-lbl" title="Vehículos">🚗</span>${vehs.map(cochVehHtml).join("")}</div>`:""}
-      <div class="cc-grp"><span class="cc-lbl" title="Teléfonos de contacto">📞</span><span class="cc-ct cc-ct-main" title="Cliente principal">${cnEsc(c.nombre||"")}${c.tel?` <span style="color:var(--text3)">· ${cnEsc(c.tel)}</span>`:""}</span>${(c.contactos||[]).map(x=>`<span class="cc-ct">${cnEsc((x.nom+" "+x.ape).trim())}${x.tel?` <span style="color:var(--text3)">· ${cnEsc(x.tel)}</span>`:""}</span>`).join("")}</div>
+      <div class="cc-grp"><span class="cc-lbl" title="Teléfonos de contacto">📞</span><span class="cc-ct cc-ct-main" title="Cliente principal">${cnEsc(c.nombre||"")}${c.tel?` <span style="color:var(--text3)">· ${cnEsc(c.tel)}</span>`:""}${c.tel2?` <span style="color:var(--text3)">· ${cnEsc(c.tel2)}</span>`:""}</span>${(c.contactos||[]).map(x=>`<span class="cc-ct">${cnEsc((x.nom+" "+x.ape).trim())}${x.tel?` <span style="color:var(--text3)">· ${cnEsc(x.tel)}</span>`:""}</span>`).join("")}</div>
     </div>
-    ${c.grupo?"":(()=>{const fal=[!String(c.rva||"").trim()?"N° de reserva":"",!String(c.imp||"").trim()&&!cochBonif(c)?"importe":""].filter(Boolean);return fal.length?`<div class="co-pend" style="margin-top:10px">⏳ Falta cargar: ${fal.join(" e ")}</div>`:"";})()}
+    ${c.grupo?"":(()=>{const fal=[(!String(c.rva||"").trim()&&!bonSiempre)?"N° de reserva":"",!String(c.imp||"").trim()&&!cochBonif(c)?"importe":""].filter(Boolean);return fal.length?`<div class="co-pend" style="margin-top:10px">⏳ Falta cargar: ${fal.join(" e ")}</div>`:"";})()}
     ${(c.notas&&c.notas.length)?c.notas.map(n=>`<div class="cc-note">📝 ${cnEsc(n.txt)}${n.ts?` <span style="white-space:nowrap">· ${cnEsc(cnFmt(n.ts))}</span>`:""}</div>`).join(""):(c.nota?`<div class="cc-note">📝 ${cnEsc(c.nota)}</div>`:"")}
     ${(c.grupo||bonSiempre)?"":`<div class="cc-cuot" style="margin-top:12px">
       <div class="cc-cuot-h"><span>🗓️ Cuotas</span>
@@ -39172,7 +39282,7 @@ function modCons(){
 // opcionales n° de reserva, modelo/color del vehiculo e importe. Se pueden cargar contactos adicionales con las mismas exigencias.
 // Compatibilidad: c.nombre = "Nombre Apellido", c.tel y c.email = del titular, c.veh = lineas "patente - modelo - color".
 const coBlankVeh=()=>({pat:"",mar:"",mod:"",col:""});
-const coNewPerson=()=>({id:uid()+"_"+Math.random().toString(36).slice(2,6),nom:"",ape:"",dni:"",tel:"",email:""});
+const coNewPerson=()=>({id:uid()+"_"+Math.random().toString(36).slice(2,6),nom:"",ape:"",dni:"",tel:"",tel2:"",email:""});
 function coParseVehs(str){
   const r=String(str||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(" - ").map(x=>x.trim());return {pat:p[0]||"",mar:"",mod:p[1]||"",col:p.slice(2).join(" - ")};});
   return r.length?r:[coBlankVeh()];
@@ -39223,10 +39333,11 @@ function coPersonHtml(who){
   const p=coP(who);if(!p)return"";
   const bad=k=>UI.coMiss&&UI.coMiss[who+"|"+k]?" bad":"";
   const rq=`<span style="color:var(--red)">*</span>`;
-  const NUM=k=>k==="dni"||k==="tel";
+  const NUM=k=>k==="dni"||k==="tel"||k==="tel2";
   const inp=(k,lbl,type,extra)=>`<div><span class="fl">${lbl}${(k==="nom"&&who===-1)?" "+rq:""}</span><input class="fc${bad(k)}" type="${type||"text"}" ${extra||""} value="${cnEsc(p[k]||"")}" oninput="${NUM(k)?"this.value=this.value.replace(/\\D/g,'');":""}coSet(${who},'${k}',this.value)"></div>`;
   return `<div class="fg2">${inp("nom","Nombre")}${inp("ape","Apellido")}</div>
       <div class="fg2">${inp("dni","DNI","text",'inputmode="numeric" maxlength="10" placeholder="Solo números"')}${inp("tel","Teléfono","text",'inputmode="numeric" maxlength="15" placeholder="Solo números"')}</div>
+      ${who===-1?`<div class="fg2">${inp("tel2","2.º teléfono de contacto (opcional)","text",'inputmode="numeric" maxlength="15" placeholder="Solo números"')}<div></div></div>`:""}
       <div class="fg">${inp("email","Email (para avisarle cuando vence el alquiler)","email",'inputmode="email" placeholder="nombre@correo.com"')}</div>`;
 }
 function coVehsHtml(){
@@ -39266,6 +39377,7 @@ function modCo(){
       <div class="fg2"><div><span class="fl">N° Reserva</span><input class="fc" type="text" inputmode="numeric" placeholder="Solo números" value="${cnEsc(f.rva||"")}" oninput="this.value=this.value.replace(/\\D/g,'');UI.coF.rva=this.value"></div><div><span class="fl">Importe mensual${((f.esps||[]).length>1&&!f.bonif&&!f.impLock)?" (por espacio)":""}</span><input class="fc" type="text" inputmode="decimal" placeholder="$ 0" value="${cnEsc(f.impLock?"0":coImpShow(f.imp))}" ${f.impLock?'readonly title="Bonificado: el importe queda en $0 y bloqueado" style="opacity:.7;cursor:not-allowed"':(UI.editCo&&!cochPrecioAdmin()&&Number(f.imp)>0)?'readonly title="Los precios los define Administración" style="opacity:.7;cursor:not-allowed"':'oninput="coImpIn(this)"'}>${(!f.impLock&&UI.editCo&&!cochPrecioAdmin()&&Number(f.imp)>0)?`<div style="font-size:10px;color:var(--text3);margin-top:3px">Los precios los define Administración. Para un caso excepcional, ajustá la cuota de ese mes en "Cuotas".</div>`:""}${((f.esps||[]).length>1&&!f.bonif&&!f.impLock&&Number(f.imp)>0)?`<div style="font-size:11px;margin-top:3px;color:var(--text3)"><i>${f.imp?"$ "+cochMonto(f.imp)+" × "+(f.esps||[]).length+" espacios = ":"Total con "+(f.esps||[]).length+" espacios: "}${f.imp?"<b style=\"font-style:normal;color:var(--text)\">$ "+cochMonto(Number(f.imp)*(f.esps||[]).length)+"</b>":""}</i> · el total de cada mes se puede ajustar en «Cuotas».</div>`:""}</div></div>
       `}
       ${coEspHtml()}
+      ${f.grupo?`<div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:default;opacity:.85"><input type="checkbox" checked disabled style="width:18px;height:18px;accent-color:var(--teal);flex-shrink:0"><span><b>🎁 Bonificado</b> <span style="color:var(--text3)">(los grupos especiales no pagan: quedan siempre bonificados)</span></span></label></div>`:""}
       ${f.grupo?"":`${coBonifHtml()}
       <div class="co-sec">Vehículos</div>
       ${coVehsHtml()}
@@ -41477,6 +41589,31 @@ function pwAttr(show){
   return `type="${(show||ok)?"text":"password"}" data-pwm="${show?0:1}" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocapitalize="off" spellcheck="false"`;
 }
 window.pwApply=function(inp,show){try{inp.setAttribute("data-pwm",show?"0":"1");inp.type=(show||pwMaskOk())?"text":"password";}catch(e){}};
+// (Tanda 764) Francos de mucamas (armado): el alto de cada renglón se calcula para que TODO el mes entre en la ventana sin scroll (tope 32 px, mínimo 14 px).
+window.muFit=function(){
+  const g=document.querySelector(".mu-grid");if(!g)return;
+  if(window.innerWidth<=600){g.style.removeProperty("--mur");return;}
+  const n=Math.max(1,(typeof D!=="undefined"&&D.mu&&D.mu.length)||1);
+  const cells=g.querySelectorAll(".mu-cell").length;if(!cells)return;
+  const sem=Math.ceil(cells/7);
+  const sc=g.closest(".content")||document.scrollingElement||document.documentElement;
+  const scTop=(sc===document.scrollingElement||sc===document.documentElement)?0:sc.getBoundingClientRect().top;
+  const top=g.getBoundingClientRect().top-scTop+(sc.scrollTop||0);
+  const vh=(sc===document.scrollingElement||sc===document.documentElement)?window.innerHeight:sc.clientHeight;
+  const z=(typeof FIT_Z==="number"&&FIT_Z>0)?FIT_Z:1;
+  const avail=vh/z-top-14;
+  const hdr=(g.querySelector(".mu-dow2")||{offsetHeight:30}).offsetHeight||30;
+  const gap=4;
+  // el «relleno» de cada día (banda con la fecha, padding, bordes) se mide con un alto provisional
+  g.style.setProperty("--mur","24px");
+  const c0=g.querySelector(".mu-cell"),r0=c0&&c0.querySelector(".mu-rows");
+  const over=(c0&&r0)?Math.max(0,c0.getBoundingClientRect().height-r0.getBoundingClientRect().height):16;
+  const cellH=(avail-hdr-gap*sem)/sem;
+  let mur=Math.floor((cellH-over-(n-1)*2)/n);
+  mur=Math.max(14,Math.min(32,mur));
+  g.style.setProperty("--mur",mur+"px");
+};
+window.addEventListener("resize",()=>{clearTimeout(window._muFitT);window._muFitT=setTimeout(()=>{try{muFit();}catch(e){}},120);});
 window.cfFitCov=function(){
   try{
     const mob=window.matchMedia("(max-width:700px)").matches;
@@ -46057,7 +46194,7 @@ window.openEditCo=id=>{
   const _vs=(c.vehs&&c.vehs.length?"":(c.veh||""))+"\n"+(c.contactos||[]).map(x=>x.veh||"").join("\n");
   const _base=(c.vehs&&c.vehs.length)?c.vehs.map(v=>({pat:v.pat||"",mar:v.mar||"",mod:v.mod||"",col:v.col||""})):[];
   const _seen={};const _vh=[..._base,...(String(_vs).trim()?coParseVehs(_vs):[])].filter(v=>{const k=(v.pat||"").replace(/[\s-]/g,"").toUpperCase();if(!k)return false;if(_seen[k])return false;_seen[k]=1;return true;});
-  UI.coF={id:c.id,nom:sp.nom,ape:sp.ape,dni:String(c.dni||"").replace(/\D/g,""),tel:String(c.tel||"").replace(/\D/g,""),email:c.email||"",vehs:_vh.length?_vh.map(v=>({...v,pat:String(v.pat||"").replace(/\s/g,"")})):[coBlankVeh()],rva:String(c.rva||"").replace(/\D/g,""),imp:c.imp||"",esp:cochEsps(c)[0]||"",esps:cochEsps(c).slice(),grupo:!!c.grupo,bonif:c.grupo?false:cochBonif(c),bonifPend:!!(c.bonifReq&&c.bonifReq.estado==="pend"),impLock:cochImpLocked(c),
+  UI.coF={id:c.id,nom:sp.nom,ape:sp.ape,dni:String(c.dni||"").replace(/\D/g,""),tel:String(c.tel||"").replace(/\D/g,""),tel2:String(c.tel2||"").replace(/\D/g,""),email:c.email||"",vehs:_vh.length?_vh.map(v=>({...v,pat:String(v.pat||"").replace(/\s/g,"")})):[coBlankVeh()],rva:String(c.rva||"").replace(/\D/g,""),imp:c.imp||"",esp:cochEsps(c)[0]||"",esps:cochEsps(c).slice(),grupo:!!c.grupo,bonif:c.grupo?false:cochBonif(c),bonifPend:!!(c.bonifReq&&c.bonifReq.estado==="pend"),impLock:cochImpLocked(c),
     notas:(c.notas&&c.notas.length)?c.notas.map(n=>({id:n.id,txt:n.txt||"",ts:n.ts||null})):(String(c.nota||"").trim()?[{id:uid()+"_n",txt:c.nota,ts:null}]:[]),
     contactos:(c.contactos||[]).map(x=>({id:x.id||uid(),nom:x.nom||"",ape:x.ape||"",dni:String(x.dni||"").replace(/\D/g,""),tel:String(x.tel||"").replace(/\D/g,""),email:x.email||""}))};
   UI.coErr="";UI.coMiss=null;UI.mod="co";render();
@@ -47471,7 +47608,7 @@ window.saveCons=()=>{
 window.saveCo=()=>{
   const f=UI.coF;if(!f)return;
   // (Tanda 282) Grupo especial: solo nombre (y espacios/notas); sin datos de contacto ni pago.
-  if(f.grupo)Object.assign(f,{contactos:[],vehs:[coBlankVeh()],bonif:false,imp:"",rva:"",dni:"",tel:"",email:""});
+  if(f.grupo)Object.assign(f,{contactos:[],vehs:[coBlankVeh()],bonif:false,imp:"",rva:"",dni:"",tel:"",tel2:"",email:""});
   const miss={};let n=0;
   const t=v=>String(v==null?"":v).trim();
   const chk=(who,p)=>{
@@ -47480,6 +47617,7 @@ window.saveCo=()=>{
     if(who!==-1&&!t(p.nom)){miss[who+"|nom"]=1;n++;}
     if(t(p.dni)&&!/^\d{6,10}$/.test(t(p.dni))){miss[who+"|dni"]=1;n++;}
     if(t(p.tel)&&!/^\d{6,15}$/.test(t(p.tel))){miss[who+"|tel"]=1;n++;}
+    if(who===-1&&t(p.tel2)&&!/^\d{6,15}$/.test(t(p.tel2))){miss[who+"|tel2"]=1;n++;}
     if(t(p.email)&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t(p.email))){miss[who+"|email"]=1;n++;}
   };
   f.contactos=(f.contactos||[]).filter(c=>["nom","ape","dni","tel","email"].some(k=>t(c[k])));
@@ -47493,9 +47631,9 @@ window.saveCo=()=>{
   if(n){UI.coMiss=miss;UI.coErr="Revisá los campos marcados en rojo. Solo el nombre es obligatorio; lo demás es opcional, pero si lo completás tiene que ser válido (DNI y teléfono solo números, email correcto, patente de 6 o 7 caracteres).";render();return;}
   for(const _e of (f.esps||[])){const _ot=(D.coch||[]).find(c=>cochEsps(c).includes(_e)&&c.id!==UI.editCo);if(_ot){UI.coErr="El espacio "+cochEspLbl(_e)+" ya está asignado a "+(_ot.nombre||"otro cliente")+". Quitalo o elegí otro.";render();return;}}
   UI.coMiss=null;UI.coErr="";
-  const person=p=>({nom:t(p.nom),ape:t(p.ape),dni:t(p.dni),tel:t(p.tel),email:t(p.email)});
+  const person=p=>({nom:t(p.nom),ape:t(p.ape),dni:t(p.dni),tel:t(p.tel),tel2:t(p.tel2),email:t(p.email)});
   const tit=person(f);
-  const rec={esp:(f.esps||[])[0]||"",esps:(f.esps||[]).slice(),grupo:!!f.grupo,nom:tit.nom,ape:tit.ape,nombre:(tit.nom+" "+tit.ape).trim(),dni:tit.dni,tel:tit.tel,email:tit.email,veh:coVehStr(f.vehs),vehs:f.vehs.filter(v=>String(v.pat||"").replace(/\s/g,"")).map(v=>({pat:String(v.pat).replace(/\s/g,"").toUpperCase(),mar:String(v.mar||"").trim(),mod:String(v.mod||"").trim(),col:String(v.col||"").trim()})),rva:t(f.rva).replace(/\D/g,""),imp:t(f.imp),
+  const rec={esp:(f.esps||[])[0]||"",esps:(f.esps||[]).slice(),grupo:!!f.grupo,nom:tit.nom,ape:tit.ape,nombre:(tit.nom+" "+tit.ape).trim(),dni:tit.dni,tel:tit.tel,tel2:tit.tel2,email:tit.email,veh:coVehStr(f.vehs),vehs:f.vehs.filter(v=>String(v.pat||"").replace(/\s/g,"")).map(v=>({pat:String(v.pat).replace(/\s/g,"").toUpperCase(),mar:String(v.mar||"").trim(),mod:String(v.mod||"").trim(),col:String(v.col||"").trim()})),rva:t(f.rva).replace(/\D/g,""),imp:t(f.imp),
     notas:(f.notas||[]).filter(n=>t(n.txt)).map(n=>({id:n.id,txt:t(n.txt),ts:n.ts||Date.now()})),
     contactos:(f.contactos||[]).map(c=>({id:c.id||uid(),...person(c)}))};
   rec.nota=rec.notas.map(n=>n.txt).join(" | "); // compatibilidad con vistas que leen c.nota
@@ -47507,6 +47645,8 @@ window.saveCo=()=>{
     // (Tanda 279) Recepción no cambia el importe base de un cliente que ya tiene precio: eso lo define Administración.
     if(_c0&&!cochPrecioAdmin()&&Number(_c0.imp)>0)rec.imp=_c0.imp;
     D.coch=D.coch.map(c=>c.id===UI.editCo?{...c,...rec,id:UI.editCo}:c);
+    // (Tanda 766) Si quien guarda puede aprobar (admin / coordinación) y el cliente tenía una solicitud de bonificación pendiente, se aprueba sola.
+    try{const _cc=D.coch.find(c=>c.id===UI.editCo);if(cochCanApprove()&&_cc&&_cc.bonifReq&&_cc.bonifReq.estado==="pend")cochBonifResolve(UI.editCo,true);}catch(e){}
   }else{
     const _nid=uid(),_dir=cochCanApprove();
     D.coch=[...D.coch,{...rec,id:_nid,pagos:[],bonifTl:(f.bonif&&_dir)?[{ym:cochYmHoy(),on:true}]:[]}];
@@ -49944,6 +50084,7 @@ setInterval(function(){try{checkShift();}catch(e){}},20000);
 try{removeExternalStockRefsOnce();}catch(e){}
 try{migrarInsumosALotesOnce();}catch(e){}
 try{migrarInsumosPackAUnidades();}catch(e){}
+try{cochImportarPlanilla();}catch(e){}
 try{checkResetDiario();checkCheckoutAutoRefresh();checkRecordatorios();recMailCheck();tarifCovCheck();tarifPresAuto();checkTareasProg();checkCocheraDia10();checkClaveCochAviso();checkNoShow();ntfDeferredCheck();checkCochRepAviso();checkCochPrecios();checkInformeShiftReminder();checkBlancosReport();checkLavaderoAviso();checkSpecialDateMidnight();checkSeasonMidnight();}catch(e){}
 try{checkInformeSnap();}catch(e){}
 setInterval(function(){try{checkInformeSnap();}catch(e){}},60000);
@@ -53259,7 +53400,7 @@ window.agNotify=(title,opts)=>{
 window.pwaNotifPedir=async()=>{try{await Notification.requestPermission();}catch(e){}render();};
 // (Tanda 448) Número de versión visible en Mi cuenta, para comprobar que el sitio publicado tiene la última.
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-numonly")==="1"){const v=t.value.replace(/\D/g,"");if(v!==t.value)t.value=v;}},true);
-const APP_BUILD="v763";
+const APP_BUILD="v768";
 setTimeout(()=>{try{accPruneNow();}catch(e){}},8000); // (Tanda 558) borra del historial de accesos lo que pasó de 30 días
 function pwaCuentaHtml(){
   const inst=pwaStandalone();
@@ -53641,6 +53782,7 @@ function render(){
   if(!window._cjKeeping&&document.getElementById("cjTbl")){try{cjRenderKeep();return;}catch(e){window._cjKeeping=false;console.warn("cjRenderKeep",e);}}
   document.body.classList.remove("kiosk-cop");
   try{migrarInsumosPackAUnidades();}catch(e){}
+  try{cochImportarPlanilla();}catch(e){}
   const r=_render255orig.apply(this,arguments);
   try{const _o=!!document.getElementById("cjTbl");if(_o&&!window._cjWasOpen){window._cjWasOpen=true;cjCenterToday();}else if(!_o)window._cjWasOpen=false;}catch(e){} // (Tanda 572) al entrar a Control de cajas: centrado en el día en curso
   try{stkFocusCheck();}catch(e){}
