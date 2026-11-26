@@ -65,3 +65,17 @@
 # así la primera vez, si hay muchas facturas viejas, salen escalonadas). Usa las mismas variables de entorno que send-probation-alerts.js.
 [functions."send-overdue-invoices"]
   schedule = "17 */3 * * *"
+
+
+# (Tanda 721) Acceso a Administración: https://www.hotelcopahue.site/admin  (se sirve el mismo index.html; la app muestra directo la ventana de usuario y clave).
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin/"
+  to = "/index.html"
+  status = 200
+  force = true
