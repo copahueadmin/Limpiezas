@@ -5613,6 +5613,30 @@ html:not(.lg-settle) body.pl-bg:not(.dark):not(.ac-big) .topbar{
   background:linear-gradient(90deg,rgba(247,245,238,.93) 0%,rgba(242,244,243,.93) 52%,rgba(238,242,246,.93) 100%)!important}
 html:not(.lg-settle) body.pl-bg:not(.dark):not(.ac-big) .sb{
   background:linear-gradient(180deg,rgba(247,245,238,.94) 0%,rgba(242,244,243,.94) 55%,rgba(238,242,246,.94) 100%)!important}
+
+/* (Tanda 820) Cuentas corrientes: «Agregar cargos» más ancho y con texto en contraste; «Verificar mes» más angosto con fondo del mismo tono al 20 % de opacidad (80 % de transparencia) */
+.cc-sumrow .cc-addbtn.cc-ab2{flex:0 0 136px!important;width:136px!important;background:linear-gradient(135deg,#0b5c4e 0%,#157f6b 100%)!important;border-color:#0b5c4e!important;color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.cc-sumrow .cc-addbtn.cc-ab2 span,.cc-sumrow .cc-addbtn.cc-ab2 .ti{color:#fff!important}
+.cc-sumrow .cc-addbtn.cc-ab2 .cc-ult{color:#fff!important;opacity:.95;font-weight:700}
+.cc-sumrow .cc-addbtn.cc-vfy{flex:0 0 92px!important;width:92px!important;min-width:0!important;box-sizing:border-box;padding:6px 6px;background:rgba(39,181,157,.20)!important;border:1.5px solid var(--teal2)!important;color:#0b5c4e!important}
+.cc-sumrow .cc-addbtn.cc-vfy span,.cc-sumrow .cc-addbtn.cc-vfy .ti{color:#0b5c4e!important}
+body.dark .cc-sumrow .cc-addbtn.cc-vfy,body.dark .cc-sumrow .cc-addbtn.cc-vfy span,body.dark .cc-sumrow .cc-addbtn.cc-vfy .ti{color:#9be3c8!important}
+
+/* (Tanda 821) Animaciones de entrada más livianas: los botones de área y los usuarios aparecen solo con opacidad y movimiento (sin desenfoque animado ni vidrio esmerilado mientras se mueven), más rápido y sin trabarse. El aspecto final no cambia. */
+@keyframes selEmerge{0%{opacity:0;transform:translateY(8px) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes selCardIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+html.bs-pop .sel-screen:not(.sel-screen-adm) .sel-cards .sel-card{animation:selEmerge .3s cubic-bezier(.2,.85,.3,1) backwards!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:transform,opacity}
+html.bs-pop .sel-screen:not(.sel-screen-adm) .sel-cards .sel-card:nth-child(2){animation-delay:.03s!important}
+html.bs-pop .sel-screen:not(.sel-screen-adm) .sel-cards .sel-card:nth-child(3){animation-delay:.06s!important}
+html.bs-pop .sel-screen:not(.sel-screen-adm) .sel-cards .sel-card:nth-child(4){animation-delay:.09s!important}
+html.bs-pop .sel-screen:not(.sel-screen-adm) .sel-cards .sel-card:nth-child(5){animation-delay:.12s!important}
+html.bs-pop .sel-screen:not(.sel-screen-adm) .sel-cards .sel-card:nth-child(6){animation-delay:.15s!important}
+.sel-in .sel-card{animation-duration:.25s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.sel-gone{filter:none!important;transition:opacity .15s ease,transform .15s ease!important}
+.sel-focus::before{animation:none!important}
+.sel-arrive>.sel-wash{animation-duration:.4s!important}
+.sel-arrive .sel-names{animation-duration:.25s!important;animation-delay:.08s!important}
+.sel-arrive .sel-names .sel-name{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 <style id="selOrb2"></style>
 </head>
@@ -5957,7 +5981,7 @@ var done=false;
 /* (Tanda 714) El fondo de colores es UNO solo (#live-bg) y sigue funcionando debajo de la pantalla inicial y del Inicio, sin cortes: al terminar solo se desvanece el logo con «Iniciando» y aparecen los botones. */
 var H=document.documentElement;H.classList.add("bs-on","bs-bg");try{if(sessionStorage.getItem("ch_role"))H.classList.add("bs-restore");}catch(e){}
 setTimeout(function(){H.classList.remove("bs-on");H.classList.remove("bs-restore");},15000);
-window.bootSplashHide=function(){if(done)return;done=true;var w=Math.max(0,3300-(Date.now()-t0));setTimeout(function(){H.classList.remove("bs-on");H.classList.add("bs-pop");setTimeout(function(){H.classList.remove("bs-pop");},1500);sp.classList.add("bs-out");setTimeout(function(){H.classList.remove("bs-bg");H.classList.remove("bs-restore");if(sp.parentNode)sp.parentNode.removeChild(sp);},1000);},w);};
+window.bootSplashHide=function(){if(done)return;done=true;var w=Math.max(0,2000-(Date.now()-t0));setTimeout(function(){H.classList.remove("bs-on");H.classList.add("bs-pop");setTimeout(function(){H.classList.remove("bs-pop");},900);sp.classList.add("bs-out");setTimeout(function(){H.classList.remove("bs-bg");H.classList.remove("bs-restore");if(sp.parentNode)sp.parentNode.removeChild(sp);},1000);},w);};
 setTimeout(window.bootSplashHide,20000);
 })();
 </script>
@@ -18713,6 +18737,8 @@ function rSel(){
     </div>
   </div>`;
   UI.selBackAnim=false;UI.selEnterAnim=false;
+  // (Tanda 821) Terminada la animación de entrada se quitan las clases de animación (así vuelve el vidrio esmerilado de los botones sin que nada se repita).
+  clearTimeout(window._selAnT);window._selAnT=setTimeout(()=>{try{document.querySelectorAll('.sel-screen.sel-arrive').forEach(e=>e.classList.remove('sel-arrive'));document.querySelectorAll('.sel-cards.sel-in').forEach(e=>e.classList.remove('sel-in'));}catch(e){}},750);
   if(askClave) setTimeout(()=>{var e=document.getElementById('rol-clave');if(e)e.focus();},50);
   // (Tanda 119) Ajustes que solo tienen efecto en celular (fitSelScreenMobile() chequea el mismo
   // media query "(max-width:480px)" y no hace nada si no aplica) -- ver la función junto a
@@ -54262,7 +54288,7 @@ window.agNotify=(title,opts)=>{
 window.pwaNotifPedir=async()=>{try{await Notification.requestPermission();}catch(e){}render();};
 // (Tanda 448) Número de versión visible en Mi cuenta, para comprobar que el sitio publicado tiene la última.
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-numonly")==="1"){const v=t.value.replace(/\D/g,"");if(v!==t.value)t.value=v;}},true);
-const APP_BUILD="v819";
+const APP_BUILD="v821";
 setTimeout(()=>{try{accPruneNow();}catch(e){}},8000); // (Tanda 558) borra del historial de accesos lo que pasó de 30 días
 function pwaCuentaHtml(){
   const inst=pwaStandalone();
