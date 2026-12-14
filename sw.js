@@ -3,7 +3,7 @@
    - Librerías y tipografías externas (Firebase, Google Fonts, iconos): se guardan y se refrescan en segundo plano.
    - NO toca Firestore, las funciones de Netlify (/.netlify/*) ni ninguna llamada que no sea GET: los datos siempre salen directo a la red.
    Para forzar que todos descarguen una versión nueva de este archivo, cambiar VERSION. */
-const VERSION = "copahue-v1";
+const VERSION = "copahue-v2";
 const SHELL_KEY = "/__app-shell";
 const STATIC_HOSTS = ["www.gstatic.com", "fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
 const PRECACHE = [
@@ -41,7 +41,11 @@ async function networkFirstShell(req) {
     const r = await withTimeout(fetch(req), 8000);
     if (r && r.ok && r.type === "basic") { c.put(SHELL_KEY, r.clone()); return r; }
     // El sistema cambia la direccion (/inicio, /roomings...) sin recargar; si el servidor no conoce esa ruta, se abre igual la app guardada.
-    if (r && r.status === 404) { const hit404 = await c.match(SHELL_KEY); if (hit404) return hit404; }
+    // (Tanda 827) Antes devolvia aca la copia guardada (que podia ser vieja) y por eso «Actualizar» seguia mostrando lo mismo. Ahora se pide la pagina principal "/" a la red (sin cache) y recien si eso falla se usa la guardada.
+    if (r && r.status === 404) {
+      try { const fresh = await withTimeout(fetch("/", { cache: "no-cache" }), 8000); if (fresh && fresh.ok && !fresh.redirected) { c.put(SHELL_KEY, fresh.clone()); return fresh; } } catch (_) {}
+      const hit404 = await c.match(SHELL_KEY); if (hit404) return hit404;
+    }
     return r;
   } catch (_) {
     const hit = await c.match(SHELL_KEY);
