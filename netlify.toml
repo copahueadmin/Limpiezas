@@ -79,3 +79,10 @@
   to = "/index.html"
   status = 200
   force = true
+
+# (Tanda 848) Cualquier otra dirección (ej. /recaudaciones, /roomings) abre el sistema: la app lee la dirección y lleva a esa sección una vez iniciada la sesión.
+# Los archivos que existen (sw.js, manifest, icons, funciones) se siguen sirviendo normalmente.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
