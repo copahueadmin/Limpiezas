@@ -154,41 +154,95 @@ function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// Mismo remitente y misma cuenta de Resend que ya usa send-email.js (Tanda 26) -- acá se llama
-// directo (sin pasar por ese archivo) porque esta función no recibe pedidos HTTP de nadie, la
-// dispara sola el scheduler.
-async function sendBirthdayEmail(resendKey, to, nombreCorto, edad) {
+// (Tanda 876) El mail NO lleva adjuntos: las imágenes van EN el cuerpo, publicadas en el propio sitio (carpeta /mail del
+// deploy: cumple-1.jpg, cumple-2.jpg, cumple-3.jpg y logo-copahue.png) y enlazadas por URL. Así se ven directo al abrir el
+// mail y no aparecen como archivos adjuntos. La dirección del sitio sale de la variable de entorno MAIL_IMG_BASE (opcional,
+// por ejemplo https://mi-sitio.netlify.app) o, si no está, de las variables que Netlify completa solo (URL / DEPLOY_PRIME_URL).
+function imgBase() {
+  const b = process.env.MAIL_IMG_BASE || process.env.URL || process.env.DEPLOY_PRIME_URL || (process.env.SITE_NAME ? "https://" + process.env.SITE_NAME + ".netlify.app" : "");
+  return String(b).replace(/\/+$/, "");
+}
+
+// Varios modelos para no repetir nunca el mismo saludo: 3 diseños visuales x 7 textos. Cada persona arranca en un punto
+// distinto (según su id) y, como el modelo se corre uno por año (y 3 y 7 no tienen divisores en común), la misma persona
+// no recibe el mismo diseño ni el mismo texto dos años seguidos, y la combinación completa no se repite en 21 años.
+const BANNERS = [
+  { img: "cumple-1.jpg", color: "#6d28d9", bg: "#f6eef3", glow: "rgba(109,40,217,.14)", sep: "#ec4899,#fbbf24", close: "#9a1b5a" },
+  { img: "cumple-2.jpg", color: "#4338ca", bg: "#eef0fb", glow: "rgba(67,56,202,.14)", sep: "#6366f1,#f472b6", close: "#4338ca" },
+  { img: "cumple-3.jpg", color: "#9a1b5a", bg: "#fbeff1", glow: "rgba(154,27,90,.14)", sep: "#f0508f,#ffb05a", close: "#9a1b5a" },
+];
+// Cada texto: [titulo, edad con número, edad sin número, párrafo 1, párrafo 2]
+const TEXTOS = [
+  ["¡Feliz cumpleaños, {n}!", "Hoy cumplís <strong>{e} años</strong> y empieza un nuevo año de tu vida.", "Hoy empieza un nuevo año de tu vida.",
+   "Te deseamos que sea un año lleno de salud, de alegría y de momentos que quieras guardar para siempre. Que cada proyecto que te propongas encuentre su camino y que nunca te falten motivos para sonreír.",
+   "Que este nuevo año de vida te traiga paz, buenos momentos y todos tus sueños cumplidos."],
+  ["¡Hoy brillás vos, {n}!", "Hoy cumplís <strong>{e} años</strong> y el equipo entero quiere festejarlo con vos.", "Hoy es tu día y el equipo entero quiere festejarlo con vos.",
+   "Ojalá este nuevo año te sorprenda con cosas lindas, con gente querida cerca y con tiempo para hacer lo que más te gusta.",
+   "Que la pases hermoso hoy y que cada día del año que empieza tenga un poquito de esta fiesta."],
+  ["¡Felicidades, {n}!", "Cumplís <strong>{e} años</strong> y estrenás un año nuevo de vida.", "Estrenás un año nuevo de vida.",
+   "Te deseamos mucha salud, mucho amor y la tranquilidad de saber que sos una persona muy querida en este equipo.",
+   "Que todo lo que soñás para este año se vaya haciendo realidad, paso a paso."],
+  ["¡Que lo disfrutes, {n}!", "Hoy sumás <strong>{e} años</strong> de historias y empezás un capítulo nuevo.", "Hoy empezás un capítulo nuevo de tu historia.",
+   "Que este año te regale días tranquilos, buenas noticias, risas de las que duelen la panza y abrazos de los que valen.",
+   "Hoy te toca a vos: disfrutalo, te lo merecés."],
+  ["¡Un día para celebrarte, {n}!", "Hoy cumplís <strong>{e} años</strong> y es un gran momento para mirar todo lo que lograste.", "Hoy es un gran momento para mirar todo lo que lograste.",
+   "Te deseamos un año con metas cumplidas, con proyectos que te entusiasmen y con la alegría de compartirlos con quienes querés.",
+   "Gracias por tu esfuerzo y por tu forma de ser: hacés mejor cada día de este hotel."],
+  ["¡Feliz día, {n}!", "Hoy cumplís <strong>{e} años</strong>: que sean el comienzo de un año inolvidable.", "Que este sea el comienzo de un año inolvidable.",
+   "Que no te falten la salud, los buenos momentos ni las ganas de seguir creciendo. Que cada mañana de este nuevo año de vida te encuentre con una sonrisa.",
+   "Esperamos que hoy te mimen mucho y que te sientas tan querido como lo sos."],
+  ["¡Muchas felicidades, {n}!", "Hoy cumplís <strong>{e} años</strong> y empieza un año lleno de posibilidades.", "Hoy empieza un año lleno de posibilidades.",
+   "Te deseamos que cada sueño que tenés en mente vaya encontrando su lugar, que la alegría te acompañe a todos lados y que la vida te siga sorprendiendo para bien.",
+   "Que tengas un año luminoso, tranquilo y lleno de cosas lindas."],
+];
+function hashId(str) {
+  let h = 0;
+  const t = String(str || "");
+  for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+async function sendBirthdayEmail(resendKey, to, nombreCorto, edad, personId, anio) {
   const nombreSeguro = escapeHtml(nombreCorto);
-  const edadHtml =
-    edad && edad > 0
-      ? `Hoy cumplís <strong>${edad} años</strong> -- ¡y en Hotel Copahue lo festejamos con vos!`
-      : "¡Que tengas un día espectacular!";
-  const html = `<div style="font-family:Helvetica,Arial,sans-serif;background:#fdf6ec;padding:32px 16px">
-  <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)">
-    <div style="background:linear-gradient(135deg,#0f766e,#134e4a);padding:28px 24px;text-align:center">
-      <div style="font-size:40px;line-height:1">🎉🎂🎈</div>
-      <div style="color:#fff;font-weight:800;font-size:22px;margin-top:6px">¡Feliz cumpleaños, ${nombreSeguro}!</div>
+  const h = hashId(personId);
+  const anioN = Number(anio) || new Date().getFullYear();
+  const bn = BANNERS[(h + anioN) % BANNERS.length];
+  const tx = TEXTOS[(h + anioN) % TEXTOS.length];
+  const base = imgBase();
+  const edadHtml = edad && edad > 0 ? tx[1].replace("{e}", String(edad)) : tx[2];
+  const titulo = tx[0].replace("{n}", nombreSeguro);
+  const imgHero = base ? `<img src="${base}/mail/${bn.img}" alt="¡Feliz cumpleaños!" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0">` : "";
+  const imgLogo = base ? `<div style="padding:6px 24px 26px;text-align:center"><img src="${base}/mail/logo-copahue.png" alt="Hotel Copahue Junín" width="170" style="display:inline-block;width:170px;max-width:60%;height:auto;border:0"></div>` : "";
+  const html = `<div style="font-family:Helvetica,Arial,sans-serif;background:${bn.bg};padding:28px 12px">
+  <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px ${bn.glow}">
+    ${imgHero}
+    <div style="padding:30px 30px 8px;text-align:center">
+      <div style="font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.25;font-weight:700;color:${bn.color}">${titulo}</div>
+      <div style="width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,${bn.sep});margin:14px auto 0"></div>
     </div>
-    <div style="padding:26px 24px;color:#1f2937;font-size:15px;line-height:1.55">
+    <div style="padding:20px 34px 30px;color:#3b2f45;font-size:16px;line-height:1.65;text-align:center">
       <p style="margin:0 0 14px">${edadHtml}</p>
-      <p style="margin:0 0 14px">De parte de todo el equipo de <strong>Hotel Copahue</strong>, esperamos que pases un día muy lindo junto a quienes más querés.</p>
-      <p style="margin:0;font-weight:700;color:#0f766e">¡Feliz día! 🎁</p>
+      <p style="margin:0 0 14px">${tx[3]}</p>
+      <p style="margin:0 0 14px">${tx[4]}</p>
+      <p style="margin:22px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-style:italic;color:${bn.close}">Gracias por ser parte del equipo Copahue <span style="font-style:normal;color:#e11d48">&#10084;&#65039;</span></p>
     </div>
-    <div style="background:#f4f1ea;padding:14px 24px;text-align:center;font-size:11px;color:#9ca3af">Hotel Copahue Junín S.R.L.</div>
+    ${imgLogo}
+    <div style="background:#faf3f7;padding:14px 24px;text-align:center;font-size:11px;color:#a08ca0">Hotel Copahue Junín S.R.L.</div>
   </div>
 </div>`;
-  const text = `¡Feliz cumpleaños, ${nombreCorto}! ${edad && edad > 0 ? `Hoy cumplís ${edad} años. ` : ""}De parte de todo el equipo de Hotel Copahue, ¡que la pases muy lindo!`;
+  const text = `${titulo.replace(/&[a-z]+;/g, "")} ${(edad && edad > 0 ? tx[1].replace("{e}", String(edad)) : tx[2]).replace(/<[^>]+>/g, "")} ${tx[3]} ${tx[4]} Gracias por ser parte del equipo Copahue ❤️`;
   const resp = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: "Hotel Copahue <informes@hotelcopahue.com>",
       to: [to],
-      subject: `🎉 ¡Feliz cumpleaños, ${nombreCorto}!`,
+      subject: `¡Feliz cumpleaños, ${nombreCorto}!`,
       text,
       html,
     }),
   });
+  if (!resp.ok) { try { console.warn("Resend rechazó el mail de cumpleaños:", await resp.text()); } catch (e) {} }
   return resp.ok;
 }
 
@@ -229,7 +283,8 @@ exports.handler = async () => {
     const resultados = [];
     for (const p of personal) {
       const ficha = fichas && fichas[p.id];
-      if (!ficha || !ficha.nacimiento || !ficha.email) continue;
+      const destino = ficha ? String(ficha.emailPersonal || ficha.email || "").trim() : ""; // el saludo va al correo PERSONAL; si no tiene, al laboral
+      if (!ficha || !ficha.nacimiento || !destino) continue;
       const partes = String(ficha.nacimiento).split("-");
       if (partes.length !== 3) continue;
       const bYear = parseInt(partes[0], 10), bMonth = parseInt(partes[1], 10), bDay = parseInt(partes[2], 10);
@@ -244,8 +299,8 @@ exports.handler = async () => {
       // palabra del nombre completo, como ya se hacía.
       const apodo = (p.apodo || "").trim();
       const nombreCorto = apodo || (p.nombre || "").trim().split(" ")[0] || p.nombre || "";
-      const ok = await sendBirthdayEmail(resendKey, ficha.email, nombreCorto, edad > 0 ? edad : null);
-      resultados.push({ id: p.id, email: ficha.email, enviado: ok });
+      const ok = await sendBirthdayEmail(resendKey, destino, nombreCorto, edad > 0 ? edad : null, p.id, yToday);
+      resultados.push({ id: p.id, email: destino, enviado: ok });
       if (ok) enviadosNuevo[p.id] = yToday;
     }
 

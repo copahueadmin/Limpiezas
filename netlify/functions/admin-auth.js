@@ -5,18 +5,20 @@
 // que la persona escribe a esta función, que lo compara contra datos guardados SOLO en las variables de entorno de Netlify
 // (Site settings → Environment variables). Nada de eso está en el HTML ni en GitHub.
 //
-// Variables de entorno (se generan con "generador_acceso_admin.html", que corre en tu computadora sin enviar nada a ningún lado):
-//   ADMIN_USER            usuario de administrador (el que quieras; no es secreto por sí solo, pero no está en el código)
-//   ADMIN_PASS_HASH       "pbkdf2-sha256$<vueltas>$<sal base64>$<hash base64>"  → la clave NUNCA se guarda, solo su huella con sal
-//   ADMIN_TOTP_SECRET     clave base32 del autenticador (Google Authenticator / Microsoft Authenticator / Authy): código de 6 dígitos
-//   ADMIN_SESSION_SECRET  texto largo al azar con el que se firman las sesiones (si cambia, se cierran todas las sesiones de admin)
+// (Tanda 871) Ahora puede haber VARIAS personas con acceso, cada una con su usuario y su clave, y SIN autenticador (el código de 6 dígitos
+// pasó a ser opcional). Variable de entorno (se genera con "generador_acceso_admin.html", que corre en tu computadora sin enviar nada):
+//   ADMIN_USERS           lista en JSON: [{"u":"usuario","h":"pbkdf2-sha256$<vueltas>$<sal>$<hash>"}, ...]  → las claves NUNCA se guardan, solo su huella con sal
+// Opcionales:
+//   ADMIN_SESSION_SECRET  texto al azar extra para firmar las sesiones (no hace falta). Las sesiones siempre se firman también con la lista de usuarios: al agregar/quitar a alguien se cierran todas.
+//   ADMIN_REQUIRE_CODE    "1" + ADMIN_TOTP_SECRET → vuelve a pedir el código de 6 dígitos del autenticador además de la clave.
+// Compatibilidad (v864-v870): ADMIN_USER + ADMIN_PASS_HASH (+ ADMIN_TOTP_SECRET) siguen funcionando; si NO hay ADMIN_USERS y hay ADMIN_TOTP_SECRET, el código sigue siendo obligatorio.
 //
-// Medidas: huella lenta (PBKDF2-SHA256, 600.000 vueltas) · segundo factor obligatorio (TOTP, con anti-repetición del mismo código) ·
+// Medidas: huella lenta (PBKDF2-SHA256, 600.000 vueltas) · segundo factor opcional (TOTP, con anti-repetición del mismo código) ·
 // comparaciones en tiempo constante · demora fija ante cada intento · bloqueo progresivo por IP y global tras intentos fallidos ·
 // sesiones firmadas (HMAC-SHA256) que vencen a las 8 hs · solo acepta pedidos del propio sitio · mensajes de error genéricos (no dice si
 // falló el usuario, la clave o el código).
 //
-// Acciones (POST JSON): {action:"status"} · {action:"login",user,pass,code} · {action:"verify",token} · {action:"reauth",token,pass}
+// Acciones (POST JSON): {action:"status"} · {action:"login",user,pass,code?} · {action:"verify",token} · {action:"reauth",token,pass}
 const crypto = require("crypto");
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -92,11 +94,34 @@ function readToken(token, secret) {
     return p;
   } catch (e) { return null; }
 }
-function cfg() {
-  const c = { user: process.env.ADMIN_USER, hash: process.env.ADMIN_PASS_HASH, totp: process.env.ADMIN_TOTP_SECRET, secret: process.env.ADMIN_SESSION_SECRET };
-  c.ok = !!(c.user && c.hash && c.totp && c.secret && String(c.secret).length >= 32);
-  return c;
+function parseUsers() {
+  const list = [];
+  const raw = process.env.ADMIN_USERS;
+  if (raw) {
+    try {
+      const a = JSON.parse(raw);
+      if (Array.isArray(a)) for (const x of a) {
+        const u = String((x && (x.u || x.user)) || "").trim(), h = String((x && (x.h || x.hash)) || "").trim();
+        if (u && h) list.push({ u, h });
+      }
+    } catch (e) { /* JSON mal pegado: queda sin usuarios y se informa como "sin configurar" */ }
+  }
+  if (process.env.ADMIN_USER && process.env.ADMIN_PASS_HASH) list.push({ u: String(process.env.ADMIN_USER).trim(), h: String(process.env.ADMIN_PASS_HASH).trim() });
+  return list;
 }
+function cfg() {
+  const users = parseUsers();
+  const totp = process.env.ADMIN_TOTP_SECRET || "";
+  const needCode = !!totp && (!process.env.ADMIN_USERS || process.env.ADMIN_REQUIRE_CODE === "1");
+  // La clave de firma de sesiones se deriva SIEMPRE también de la lista de usuarios: al agregar/quitar/cambiar a alguien, las sesiones abiertas dejan de valer.
+  const secret = users.length ? crypto.createHash("sha256").update("copahue-admin-session|" + (process.env.ADMIN_SESSION_SECRET || "") + "|" + (process.env.ADMIN_USERS || "") + "|" + (process.env.ADMIN_PASS_HASH || "")).digest("hex") : "";
+  return { users, totp, needCode, secret, ok: users.length > 0 && String(secret).length >= 32 };
+}
+function findUser(c, name) {
+  const n = String(name || "").trim().toLowerCase();
+  return c.users.find((x) => x.u.toLowerCase() === n) || null;
+}
+const DUMMY_HASH = "pbkdf2-sha256$600000$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
 function clientIp(event) {
   const h = event.headers || {};
   return String(h["x-nf-client-connection-ip"] || h["client-ip"] || (h["x-forwarded-for"] || "").split(",")[0] || "?").trim();
@@ -120,22 +145,24 @@ exports.handler = async (event) => {
   const c = cfg();
   const action = String(b.action || "");
 
-  if (action === "status") return out(200, { ok: true, configured: c.ok });
-  if (!c.ok) return out(200, { ok: false, configured: false, error: "El acceso de administrador todavía no está configurado en Netlify." });
+  if (action === "status") return out(200, { ok: true, configured: c.ok, needCode: c.needCode, users: c.users.length });
+  if (!c.ok) return out(200, { ok: false, configured: false, error: "El acceso de administrador todavía no está configurado en Netlify." , needCode: false });
 
   if (action === "verify") {
     const p = readToken(b.token, c.secret);
-    return out(200, { ok: !!p, exp: p ? p.exp : 0 });
+    return out(200, { ok: !!p, exp: p ? p.exp : 0, user: p ? p.usr : "" });
   }
 
   const ip = clientIp(event), now = Date.now();
   prune(now);
 
   if (action === "reauth") {                              // volver a pedir la clave antes de acciones delicadas (ej. reestablecer usuarios)
-    if (!readToken(b.token, c.secret)) return out(200, { ok: false, error: "Sesión vencida" });
+    const tk = readToken(b.token, c.secret);
+    if (!tk) return out(200, { ok: false, error: "Sesión vencida" });
     if (now < lockedUntil) return out(429, { ok: false, error: "Demasiados intentos. Probá más tarde." });
     await sleep(500);
-    const ok = await pbkdf2Verify(b.pass, c.hash);
+    const me = findUser(c, tk.usr);
+    const ok = await pbkdf2Verify(b.pass, me ? me.h : DUMMY_HASH) && !!me;
     if (!ok) { gFails.push(now); fails.set(ip, [...(fails.get(ip) || []), now]); if (gFails.length >= MAX_GLOBAL) lockedUntil = now + LOCK_MS; }
     return out(200, { ok });
   }
@@ -146,16 +173,20 @@ exports.handler = async (event) => {
       return out(429, { ok: false, error: "Demasiados intentos. Esperá unos minutos antes de volver a probar." });
     }
     await sleep(700 + Math.floor(Math.random() * 300));  // demora fija ante cada intento (frena fuerza bruta y mide igual acierto o error)
-    const userOk = safeEq(String(b.user || "").trim(), c.user);
-    const passOk = await pbkdf2Verify(b.pass, c.hash);   // siempre se calcula, aunque el usuario esté mal
-    const ctr = totpCheck(c.totp, b.code);
-    const codeOk = ctr >= 0 && ctr > lastTotpCounter;    // un mismo código no sirve dos veces
-    if (userOk && passOk && codeOk) {
-      lastTotpCounter = ctr;
+    const me = findUser(c, b.user);
+    const passOk = await pbkdf2Verify(b.pass, me ? me.h : DUMMY_HASH) && !!me;   // siempre se calcula, aunque el usuario esté mal (mismo tiempo)
+    let codeOk = true, ctr = -1;
+    if (c.needCode) {
+      const given = String(b.code || "").replace(/\s+/g, "");
+      ctr = totpCheck(c.totp, given);
+      codeOk = ctr >= 0 && ctr > lastTotpCounter;      // un mismo código no sirve dos veces
+    }
+    if (passOk && codeOk) {
+      if (c.needCode) lastTotpCounter = ctr;
       fails.delete(ip);
       const exp = now + SESSION_MS;
-      const token = sign({ sub: "admin", iat: now, exp, jti: b64u(crypto.randomBytes(12)) }, c.secret);
-      return out(200, { ok: true, token, exp });
+      const token = sign({ sub: "admin", usr: me.u, iat: now, exp, jti: b64u(crypto.randomBytes(12)) }, c.secret);
+      return out(200, { ok: true, token, exp, user: me.u });
     }
     gFails.push(now); fails.set(ip, [...(fails.get(ip) || []), now]);
     if (gFails.length >= MAX_GLOBAL) lockedUntil = now + LOCK_MS;
@@ -164,4 +195,4 @@ exports.handler = async (event) => {
   return out(400, { ok: false, error: "Acción desconocida" });
 };
 // para pruebas
-exports._t = { totpAt, base32Decode, pbkdf2Verify, readToken, sign };
+exports._t = { totpAt, base32Decode, pbkdf2Verify, readToken, sign, parseUsers, cfg };

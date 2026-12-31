@@ -84,7 +84,8 @@ self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const c of all) { if ("focus" in c) { try { await c.focus(); return; } catch (_) {} } }
+    const key = e.notification && e.notification.data && e.notification.data.key;
+    for (const c of all) { if ("focus" in c) { try { await c.focus(); if (key) c.postMessage({ osnClick: key }); return; } catch (_) {} } }
     if (self.clients.openWindow) await self.clients.openWindow("/");
   })());
 });
