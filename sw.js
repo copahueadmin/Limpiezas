@@ -89,3 +89,21 @@ self.addEventListener("notificationclick", (e) => {
     if (self.clients.openWindow) await self.clients.openWindow("/");
   })());
 });
+
+/* (v875) Avisos con la app cerrada (Web Push). Si la app está abierta y a la vista no se muestra nada (ya se ve adentro); si no, aparece como notificación del sistema. */
+self.addEventListener("push", (e) => {
+  e.waitUntil((async () => {
+    let d = {};
+    try { d = e.data ? e.data.json() : {}; } catch (_) { try { d = { body: e.data.text() }; } catch (__) {} }
+    const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    if (all.some((c) => c.visibilityState === "visible")) return;
+    await self.registration.showNotification(d.title || "Hotel Copahue", {
+      body: d.body || "",
+      tag: d.tag || "copahue-push",
+      renotify: true,
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      data: { url: d.url || "/", push: 1 }
+    });
+  })());
+});

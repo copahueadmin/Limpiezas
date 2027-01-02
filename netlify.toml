@@ -86,3 +86,14 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# (v875) Avisos con la app cerrada (Web Push): cada 2 minutos revisa el registro de notificaciones (habitación lista, problema reportado, etc.)
+# y manda un aviso a los dispositivos suscriptos de Recepción/Mantenimiento. Gratis. Necesita la variable VAPID_PRIVATE_KEY (ver push-avisos.js).
+# push-sub.js (alta/baja de dispositivos) no lleva horario: la llama la app.
+[functions."push-avisos"]
+  schedule = "*/2 * * * *"
+
+# (v876) Agenda: manda por mail los avisos/alertas/recordatorios que cada persona programó en su Agenda, a la hora elegida (hora de Argentina).
+# Corre cada 5 minutos; usa FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY y RESEND_API_KEY (las mismas variables de siempre). No repite nunca un mail (ch_agendaenviados).
+[functions."send-agenda-emails"]
+  schedule = "*/5 * * * *"
